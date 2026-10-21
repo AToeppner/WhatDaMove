@@ -32,6 +32,9 @@ const OPENING: ChatMessage = {
 
 const REPLY_DELAY_MS = 1500;
 const INTRO_DELAY_MS = 1000;
+const STORAGE_KEY = "wdm_save_chat";
+
+type StorageChoice = "save" | "skip";
 
 function wait(ms: number) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -60,6 +63,7 @@ export function ChatApp() {
   const [sending, setSending] = useState(false);
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [storageChoice, setStorageChoice] = useState<StorageChoice | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const sendingRef = useRef(false);
@@ -73,6 +77,11 @@ export function ChatApp() {
 
   useEffect(() => {
     inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved === "save" || saved === "skip") setStorageChoice(saved);
   }, []);
 
   useEffect(() => {
@@ -98,6 +107,8 @@ export function ChatApp() {
     setMessages([{ ...OPENING, id: newId() }]);
     setDraft("");
     setError(null);
+    setStorageChoice(null);
+    sessionStorage.removeItem(STORAGE_KEY);
     setSending(false);
     sendingRef.current = false;
     setTyping(true);
@@ -114,6 +125,10 @@ export function ChatApp() {
   async function sendMessage() {
     const text = draft.trim();
     if (!text || sendingRef.current) return;
+    if (!storageChoice) {
+      setError("Choose whether this chat is saved before you send.");
+      return;
+    }
 
     if (text.length > MAX_MESSAGE_CHARS) {
       setError(`Keep it under ${MAX_MESSAGE_CHARS} characters. Your draft is still in the box.`);
@@ -145,7 +160,7 @@ export function ChatApp() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, saveChat: storageChoice === "save" }),
       });
       const payload = (await response.json().catch(() => null)) as {
         reply?: unknown;
@@ -228,7 +243,14 @@ export function ChatApp() {
   });
 }
 
-function onSubmit(event: FormEvent) {
+  function chooseStorage(choice: StorageChoice) {
+    sessionStorage.setItem(STORAGE_KEY, choice);
+    setStorageChoice(choice);
+    setError(null);
+    inputRef.current?.focus();
+  }
+
+  function onSubmit(event: FormEvent) {
     event.preventDefault();
     void sendMessage();
   }
@@ -324,14 +346,43 @@ function onSubmit(event: FormEvent) {
         className="shrink-0 border-t border-white/8 bg-background px-4 py-4 sm:px-6"
       >
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+          {storageChoice ? null : (
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3 text-sm leading-6">
+              <p>
+                This is a class project. OpenAI reads each message to write the reply. If you agree, this chat is
+                saved so the class and instructor can review it. Raw chats are deleted 30 days after the final
+                presentation. You can use the chat without saving it.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => chooseStorage("save")}
+                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                >
+                  Save this chat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => chooseStorage("skip")}
+                  className="rounded-xl border border-white/15 px-3 py-2 text-sm text-foreground"
+                >
+                  Don’t save
+                </button>
+              </div>
+            </div>
+          )}
           {error ? (
             <p className="text-sm text-red-300" role="alert">
               {error}
             </p>
           ) : (
             <p className="text-xs text-muted">
-              Messages stay in this tab until you reset. Press Enter to send, Shift+Enter
-              for a new line.
+              {storageChoice === "save"
+                ? "This chat is saved for the class pilot. "
+                : storageChoice === "skip"
+                  ? "This chat is not saved. "
+                  : ""}
+              Press Enter to send, Shift+Enter for a new line.
             </p>
           )}
           <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-panel px-3 py-2 focus-within:border-accent/50">
@@ -351,7 +402,7 @@ function onSubmit(event: FormEvent) {
             />
             <button
               type="submit"
-              disabled={sending || typing || !draft.trim()}
+              disabled={sending || typing || !draft.trim() || !storageChoice}
               className="mb-1 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send

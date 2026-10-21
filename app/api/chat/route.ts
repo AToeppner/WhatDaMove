@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS } from "@/lib/chat-limits";
+import { saveChatTurn } from "@/lib/chat-log";
 import { recommendationTranscript } from "@/lib/recommendations";
 import { costOf, createPlannerReply, type ChatTurn } from "@/lib/planner";
 import { decideTurn } from "@/lib/readiness";
@@ -72,7 +73,9 @@ export async function POST(request: Request) {
   try {
     const cookie = request.headers.get("cookie")?.match(/(?:^|;\s*)wdm_session=([^;]+)/)?.[1];
     sessionId = await ensureSession(cookie);
-    const messages = parseMessages(await request.json());
+    const body = await request.json();
+    const messages = parseMessages(body);
+    const saveChat = Boolean(body && typeof body === "object" && (body as { saveChat?: unknown }).saveChat === true);
     const decision = decideTurn(messages);
     await rememberPlan(sessionId, decision.state);
     console.info(JSON.stringify({ event: "planning_state", state: decision.state }));
@@ -90,7 +93,7 @@ export async function POST(request: Request) {
         spentUsd: Number(spent.toFixed(6)),
       }),
     );
-    const body = result.reply
+    const responseBody = result.reply
       ? { reply: result.reply }
       : {
           lead: result.lead,
@@ -99,7 +102,24 @@ export async function POST(request: Request) {
             content: recommendationTranscript(card),
           })),
         };
-    return withSession(NextResponse.json(body), sessionId);
+    if (saveChat) {
+      const assistantTexts = result.reply
+        ? [result.reply]
+        : [result.lead, ...result.recommendations.map((card) => recommendationTranscript(card))].filter(
+            (text): text is string => Boolean(text && text.trim()),
+          );
+      await saveChatTurn({
+        sessionId,
+        turnIndex: messages.filter((message) => message.role === "user").length,
+        userText: messages[messages.length - 1]?.content ?? "",
+        assistantTexts,
+        model: result.model,
+        estimatedCost: result.model === "gpt-6-luna" ? spent : null,
+        inputTokens: result.usage?.inputTokens ?? null,
+        outputTokens: result.usage?.outputTokens ?? null,
+      });
+    }
+    return withSession(NextResponse.json(responseBody), sessionId);
   } catch (error) {
     if (reserved && sessionId) {
       const status = error instanceof ChatGuardError ? error.status : 0;
