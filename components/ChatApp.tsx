@@ -33,8 +33,16 @@ const OPENING: ChatMessage = {
 const REPLY_DELAY_MS = 1500;
 const INTRO_DELAY_MS = 1000;
 const STORAGE_KEY = "wdm_save_chat";
+const EMAIL_KEY = "wdm_pilot_email";
 
 type StorageChoice = "save" | "skip";
+type EmailChoice = "skip" | string;
+
+function cleanEmail(value: string) {
+  const email = value.trim().toLowerCase();
+  if (!email || email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  return email;
+}
 
 function wait(ms: number) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -64,6 +72,8 @@ export function ChatApp() {
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [storageChoice, setStorageChoice] = useState<StorageChoice | null>(null);
+  const [emailChoice, setEmailChoice] = useState<EmailChoice | null>(null);
+  const [emailDraft, setEmailDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const sendingRef = useRef(false);
@@ -82,6 +92,8 @@ export function ChatApp() {
   useEffect(() => {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     if (saved === "save" || saved === "skip") setStorageChoice(saved);
+    const email = sessionStorage.getItem(EMAIL_KEY);
+    if (email === "skip" || (email && cleanEmail(email))) setEmailChoice(email);
   }, []);
 
   useEffect(() => {
@@ -108,7 +120,10 @@ export function ChatApp() {
     setDraft("");
     setError(null);
     setStorageChoice(null);
+    setEmailChoice(null);
+    setEmailDraft("");
     sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(EMAIL_KEY);
     setSending(false);
     sendingRef.current = false;
     setTyping(true);
@@ -127,6 +142,10 @@ export function ChatApp() {
     if (!text || sendingRef.current) return;
     if (!storageChoice) {
       setError("Choose whether this chat is saved before you send.");
+      return;
+    }
+    if (storageChoice === "save" && !emailChoice) {
+      setError("Add an email or choose Skip.");
       return;
     }
 
@@ -160,7 +179,11 @@ export function ChatApp() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, saveChat: storageChoice === "save" }),
+        body: JSON.stringify({
+          messages: history,
+          saveChat: storageChoice === "save",
+          email: storageChoice === "save" && emailChoice && emailChoice !== "skip" ? emailChoice : undefined,
+        }),
       });
       const payload = (await response.json().catch(() => null)) as {
         reply?: unknown;
@@ -246,6 +269,25 @@ export function ChatApp() {
   function chooseStorage(choice: StorageChoice) {
     sessionStorage.setItem(STORAGE_KEY, choice);
     setStorageChoice(choice);
+    setError(null);
+    inputRef.current?.focus();
+  }
+
+  function submitEmail() {
+    const email = cleanEmail(emailDraft);
+    if (!email) {
+      setError("Enter an email, or choose Skip.");
+      return;
+    }
+    sessionStorage.setItem(EMAIL_KEY, email);
+    setEmailChoice(email);
+    setError(null);
+    inputRef.current?.focus();
+  }
+
+  function skipEmail() {
+    sessionStorage.setItem(EMAIL_KEY, "skip");
+    setEmailChoice("skip");
     setError(null);
     inputRef.current?.focus();
   }
@@ -371,6 +413,47 @@ export function ChatApp() {
               </div>
             </div>
           )}
+          {storageChoice === "save" && !emailChoice ? (
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3 text-sm leading-6">
+              <p>
+                Add an email so the class can tell this pilot chat apart and contact you about the project. You can
+                skip it. The email is deleted with the chat, 30 days after the final presentation.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <label htmlFor="pilot-email" className="sr-only">
+                  Email
+                </label>
+                <input
+                  id="pilot-email"
+                  type="email"
+                  value={emailDraft}
+                  onChange={(event) => setEmailDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      submitEmail();
+                    }
+                  }}
+                  placeholder="you@email.com"
+                  className="min-w-48 flex-1 rounded-xl border border-white/15 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted"
+                />
+                <button
+                  type="button"
+                  onClick={submitEmail}
+                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                >
+                  Save email
+                </button>
+                <button
+                  type="button"
+                  onClick={skipEmail}
+                  className="rounded-xl border border-white/15 px-3 py-2 text-sm text-foreground"
+                >
+                  Skip
+                </button>
+              </div>
+            </div>
+          ) : null}
           {error ? (
             <p className="text-sm text-red-300" role="alert">
               {error}
@@ -402,7 +485,13 @@ export function ChatApp() {
             />
             <button
               type="submit"
-              disabled={sending || typing || !draft.trim() || !storageChoice}
+              disabled={
+                sending ||
+                typing ||
+                !draft.trim() ||
+                !storageChoice ||
+                (storageChoice === "save" && !emailChoice)
+              }
               className="mb-1 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send

@@ -12,3 +12,11 @@ create table if not exists public.messages (
 );
 
 alter table public.messages enable row level security;
+
+create table if not exists public.sessions (
+  session_id uuid primary key,
+  email text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.sessions enable row level security;

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS } from "@/lib/chat-limits";
-import { saveChatTurn } from "@/lib/chat-log";
+import { cleanPilotEmail, saveChatTurn, saveSessionEmail } from "@/lib/chat-log";
 import { recommendationTranscript } from "@/lib/recommendations";
 import { costOf, createPlannerReply, type ChatTurn } from "@/lib/planner";
 import { decideTurn } from "@/lib/readiness";
@@ -76,6 +76,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const messages = parseMessages(body);
     const saveChat = Boolean(body && typeof body === "object" && (body as { saveChat?: unknown }).saveChat === true);
+    const email = saveChat ? cleanPilotEmail((body as { email?: unknown }).email) : null;
     const decision = decideTurn(messages);
     await rememberPlan(sessionId, decision.state);
     console.info(JSON.stringify({ event: "planning_state", state: decision.state }));
@@ -118,6 +119,7 @@ export async function POST(request: Request) {
         inputTokens: result.usage?.inputTokens ?? null,
         outputTokens: result.usage?.outputTokens ?? null,
       });
+      if (email) await saveSessionEmail(sessionId, email);
     }
     return withSession(NextResponse.json(responseBody), sessionId);
   } catch (error) {
