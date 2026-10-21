@@ -1,0 +1,351 @@
+import { decideTurn } from "@/lib/readiness";
+import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
+import { applySpokenBridges, assembleRecommendations, recommendationBridge } from "@/lib/recommendations";
+import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
+import { chooseRecommendationVenues, eligibleVenues, resolveVenuePick } from "@/lib/venues";
+
+const now = new Date("2026-10-15T19:00:00Z");
+const failures: string[] = [];
+
+function check(name: string, actual: unknown, expected: unknown) {
+  const left = JSON.stringify(actual);
+  const right = JSON.stringify(expected);
+  if (left !== right) failures.push(`${name}\n  got ${left}\n  want ${right}`);
+}
+
+const drinksNight = decideTurn(
+  [{ role: "user", content: "I want to go out this friday with 4 friends for drinks" }],
+  now,
+);
+check("drinks night party", drinksNight.state.partySize, 4);
+check("drinks night date", drinksNight.state.dateText, "Friday");
+check("drinks night resolved", drinksNight.state.resolvedDate, "2026-10-16");
+check("drinks night activity", drinksNight.state.activity, "drinks");
+check("drinks night does not ask the day", drinksNight.askFor === "date", false);
+check("drinks night does not ask the count", drinksNight.askFor === "party", false);
+check("drinks night does not ask the outing", drinksNight.askFor === "outing", false);
+check("drinks night can ask the drink style", drinksNight.choices.includes("drinks"), true);
+check(
+  "known night cannot be asked again",
+  acceptQuestion("What night do you want to go out?", drinksNight.state, "outing"),
+  false,
+);
+check(
+  "known count cannot be asked again",
+  acceptQuestion("How many friends are going?", drinksNight.state, "outing"),
+  false,
+);
+const ofMyFriends = extractPlanningState(
+  [{ role: "user", content: "Going out this Friday with 4 of my friends for drinks" }],
+  now,
+);
+check("of my friends counts", ofMyFriends.partySize, 4);
+check("of my friends is drinks", ofMyFriends.activity, "drinks");
+
+const parentsDinner = decideTurn(
+  [{ role: "user", content: "I want to do dinner with my parents this thursday" }],
+  new Date("2026-10-21T18:55:00-04:00"),
+);
+check("parents dinner activity", parentsDinner.state.activity, "dinner");
+check("parents dinner company", parentsDinner.state.company, "parents");
+check("parents dinner day", parentsDinner.state.resolvedDate, "2026-10-22");
+check("parents dinner still needs a count", parentsDinner.askFor, "party");
+check(
+  "parents dinner keeps the day",
+  composeFollowUp(parentsDinner.state, parentsDinner.askFor!, parentsDinner.userTurns).includes(
+    "dinner with your parents on Thursday",
+  ),
+  true,
+);
+const lunchForThree = decideTurn(
+  [{ role: "user", content: "Lunch tomorrow downtown for 3" }],
+  new Date("2026-10-21T18:55:00-04:00"),
+);
+check("lunch for 3 counts", lunchForThree.state.partySize, 3);
+check("lunch for 3 is tomorrow", lunchForThree.state.resolvedDate, "2026-10-22");
+check("lunch for 3 does not ask the count", lunchForThree.askFor === "party", false);
+check(
+  "lunch for 3 says tomorrow",
+  composeFollowUp(lunchForThree.state, lunchForThree.askFor!, lunchForThree.userTurns).includes("lunch tomorrow"),
+  true,
+);
+const sushiFamily = decideTurn([{ role: "user", content: "Sushi on Friday with the family" }], now);
+check("sushi is the cuisine", sushiFamily.state.cuisine, "sushi");
+check("sushi keeps Friday", sushiFamily.state.dateText, "Friday");
+check(
+  "sushi phrase order",
+  composeFollowUp(sushiFamily.state, sushiFamily.askFor!, sushiFamily.userTurns).includes("sushi with your family on Friday"),
+  true,
+);
+
+const sixFriends = [{ role: "user" as const, content: "Hi I want to go out with 6 friends on Friday" }];
+const sixDecision = decideTurn(sixFriends, now);
+check("six friends party", sixDecision.state.partySize, 6);
+check("six friends does not re-ask party", sixDecision.askFor, "outing");
+check(
+  "six friends reply",
+  composeFollowUp(sixDecision.state, sixDecision.askFor!, sixDecision.userTurns).endsWith(
+    "you want to go out with your friends on Friday for 6 people. What kind of outing do you want: dinner, drinks, or something else?",
+  ),
+  true,
+);
+const bareSix = decideTurn(
+  [
+    { role: "user", content: "I want to go out on Friday" },
+    { role: "assistant", content: "How many people are going?" },
+    { role: "user", content: "6" },
+  ],
+  now,
+);
+check("bare six is the party", bareSix.state.partySize, 6);
+check("bare six moves on", bareSix.askFor === "party", false);
+const repeated = decideTurn(
+  [
+    { role: "user", content: "I want to go out on Friday" },
+    { role: "assistant", content: "How many people are going?" },
+    { role: "user", content: "not sure yet" },
+  ],
+  now,
+);
+check("does not ask party twice", repeated.askFor === "party", false);
+
+const friday = [{ role: "user" as const, content: "I want to go out with my 21+ friends on Friday" }];
+const fridayDecision = decideTurn(friday, now);
+check("friday mode", fridayDecision.mode, "ask");
+check("friday ask", fridayDecision.askFor, "party");
+check("friday party", fridayDecision.state.partySize, null);
+check("friday age", fridayDecision.state.minimumAge, "21+");
+check("friday date", fridayDecision.state.resolvedDate, "2026-10-16");
+const fridayBody = "you want somewhere 21+ to go out with your friends on Friday. How many people are going?";
+const fridayReply = composeFollowUp(fridayDecision.state, fridayDecision.askFor!, fridayDecision.userTurns);
+const fridayNext = composeFollowUp(fridayDecision.state, fridayDecision.askFor!, fridayDecision.userTurns + 1);
+check("friday body", fridayReply.endsWith(fridayBody), true);
+check("friday next body", fridayNext.endsWith(fridayBody), true);
+check("friday opener", ACKNOWLEDGEMENTS.includes(fridayReply.slice(0, fridayReply.indexOf(",")) as (typeof ACKNOWLEDGEMENTS)[number]), true);
+check("friday opener changes", fridayReply.slice(0, fridayReply.indexOf(",")) === fridayNext.slice(0, fridayNext.indexOf(",")), false);
+
+const corrected = extractPlanningState(
+  [...friday, { role: "user", content: "Make it Saturday for 4 people, $40 each" }],
+  now,
+);
+check("corrected date", corrected.dateText, "Saturday");
+check("corrected party", corrected.partySize, 4);
+check("corrected basis", corrected.budgetBasis, "per_person");
+check("corrected total", corrected.budgetGroupTotal, 160);
+check("corrected resolved", corrected.resolvedDate, "2026-10-17");
+
+const resized = extractPlanningState(
+  [...friday, { role: "user", content: "4 people" }, { role: "user", content: "actually 6 people" }],
+  now,
+);
+check("resized party", resized.partySize, 6);
+
+const each = extractPlanningState(
+  [{ role: "user", content: "Dinner Friday for 4 people, $60 each" }],
+  now,
+);
+check("each total", each.budgetGroupTotal, 240);
+check("each basis", each.budgetBasis, "per_person");
+
+const group = extractPlanningState(
+  [{ role: "user", content: "Dinner Friday for 4 people, $60 for everyone" }],
+  now,
+);
+check("group total", group.budgetGroupTotal, 60);
+check("group basis", group.budgetBasis, "group");
+
+const bare = decideTurn([{ role: "user", content: "Dinner on Friday for 4 people, budget $60" }], now);
+check("bare ask", bare.askFor, "budget");
+check("bare basis", bare.state.budgetBasis, null);
+check("bare total", bare.state.budgetGroupTotal, null);
+
+const weekend = decideTurn([{ role: "user", content: "I want dinner with friends this weekend" }], now);
+check("weekend mode", weekend.mode, "ask");
+check("weekend ask", weekend.askFor, "date");
+check("weekend resolved", weekend.state.resolvedDate, null);
+const weekendReply = composeFollowUp(weekend.state, weekend.askFor!, weekend.userTurns);
+check(
+  "weekend body",
+  weekendReply.endsWith("you want dinner with your friends this weekend. Which day, Saturday or Sunday?"),
+  true,
+);
+
+const conflict = extractPlanningState(
+  [{ role: "user", content: "Alex is free 6pm to 8pm. Sam is free 9pm to 11pm." }],
+  now,
+);
+check("conflict", conflict.scheduleConflict, true);
+check(
+  "conflict reply",
+  composeFollowUp(conflict, "date"),
+  "There isn’t a time everyone listed can make. Should we try another day?",
+);
+
+const overlap = extractPlanningState(
+  [{ role: "user", content: "Alex is free 6pm to 9pm. Sam is free 7pm to 10pm." }],
+  now,
+);
+check("overlap", overlap.scheduleOverlap, "7pm-9pm");
+check("overlap conflict", overlap.scheduleConflict, false);
+
+const numeric = extractPlanningState([{ role: "user", content: "Dinner on 10/18/2026" }], now);
+check("numeric date", numeric.resolvedDate, "2026-10-18");
+
+const downtown = chooseRecommendationVenues("I want a restaurant located downtown");
+check("downtown has matches", downtown.length > 0, true);
+check(
+  "downtown stays off milledge",
+  downtown.every((venue) => !String(venue.facts.address).toLowerCase().includes("milledge")),
+  true,
+);
+check(
+  "downtown restaurants serve food",
+  downtown.every((venue) => /restaurant|cafe|food/.test(venue.kind)),
+  true,
+);
+const mexican = chooseRecommendationVenues("Dinner with my family, Mexican tacos");
+check("mexican has three", mexican.length, 3);
+const vague = chooseRecommendationVenues("I want to go out with my friends");
+check("vague stays at two or fewer", vague.length <= 2, true);
+const names = mexican.map((venue) => venue.name);
+check(
+  "second bridge",
+  recommendationBridge(1, names),
+  `If ${names[0]} doesn’t sound like the move to you, try ${names[1]}.`,
+);
+check("third bridge", recommendationBridge(2, names), `If neither of those is the move, try ${names[2]}.`);
+const cards = assembleRecommendations(
+  mexican,
+  extractPlanningState([{ role: "user", content: "Dinner Friday at 7pm" }], now),
+);
+check("first has no bridge", cards[0].bridge, null);
+check("second names the first", cards[1].bridge, `If ${names[0]} doesn’t sound like the move to you, try ${names[1]}.`);
+check("card has address", Boolean(cards[0].address), true);
+check("card lists features", cards[0].features.length > 0, true);
+const bourbon = assembleRecommendations(
+  chooseRecommendationVenues("Bourbon Cellar"),
+  extractPlanningState([{ role: "user", content: "Drinks on Friday" }], now),
+)[0];
+check("bourbon address", bourbon.address, "146 E Clayton St, Athens, GA 30601");
+check("bourbon feature", bourbon.features.includes("Bourbon"), true);
+check("bourbon price stays out of features", bourbon.features.some((feature) => feature.includes("$")), false);
+check("bourbon description uses the take", bourbon.description.includes("Classier and calmer atmosphere"), true);
+
+const sixState = sixDecision.state;
+check("luna may ask the outing", acceptQuestion("Friday with six friends, got it. Dinner, drinks, or both?", sixState), true);
+check("luna cannot re-ask the count", acceptQuestion("How many people are going?", sixState), false);
+check("luna cannot book", acceptQuestion("Want me to book a table?", sixState), false);
+check("two questions are rejected", acceptQuestion("Dinner? And what time?", sixState), false);
+check("lead with a question is rejected", acceptLead("Want Mexican?"), false);
+const spoken = applySpokenBridges(cards, [
+  `If ${cards[0].name} doesn’t sound like the move to you, try ${cards[1].name}.`,
+  "Try somewhere I invented.",
+]);
+check("spoken bridge kept", spoken[1].bridge?.includes(cards[1].name), true);
+check("invented bridge dropped", spoken[2].bridge, cards[2].bridge);
+
+const dinnerAsk = decideTurn([{ role: "user", content: "Dinner on Friday for 4 friends" }], now);
+check("dinner offers location", dinnerAsk.choices.includes("location"), true);
+check("dinner offers cuisine", dinnerAsk.choices.includes("cuisine"), true);
+check("dinner offers both room questions", dinnerAsk.choices.includes("service") && dinnerAsk.choices.includes("room"), true);
+check("dinner does not offer drinks", dinnerAsk.choices.includes("drinks"), false);
+check(
+  "location fallback",
+  composeFollowUp(dinnerAsk.state, "location", dinnerAsk.userTurns).includes("anywhere in Athens"),
+  true,
+);
+const dinnerDowntown = decideTurn(
+  [
+    { role: "user", content: "Dinner on Friday for 4 friends" },
+    {
+      role: "assistant",
+      content: "Do yall have a location preference? Downtown, Milledge, Normaltown, Five Points, campus, or anywhere in Athens?",
+    },
+    { role: "user", content: "Downtown" },
+  ],
+  now,
+);
+check("downtown closes location", dinnerDowntown.choices.includes("location"), false);
+check("downtown still offers price", dinnerDowntown.choices.includes("price"), true);
+check(
+  "price fallback",
+  composeFollowUp(dinnerDowntown.state, "price", 1).includes("mid-range meal") &&
+    composeFollowUp(dinnerDowntown.state, "price", 1).includes("you and your friends"),
+  true,
+);
+const dinnerReady = decideTurn(
+  [
+    { role: "user", content: "Dinner on Friday for 4 friends" },
+    {
+      role: "assistant",
+      content: "Do yall have a location preference? Downtown, Milledge, Normaltown, Five Points, campus, or anywhere in Athens?",
+    },
+    { role: "user", content: "Downtown" },
+    {
+      role: "assistant",
+      content: "What would you and your friends prefer: a budget meal, a mid-range meal, an upscale meal, or no preference on price?",
+    },
+    { role: "user", content: "A budget meal" },
+  ],
+  now,
+);
+check("ready to propose", dinnerReady.mode, "propose");
+const oneRoom = decideTurn(
+  [
+    { role: "user", content: "Dinner on Friday for 4 friends" },
+    { role: "assistant", content: "Do you want a sit-down dinner, somewhere casual, or no preference?" },
+    { role: "user", content: "Somewhere casual" },
+  ],
+  now,
+);
+check("one room question closes the other", oneRoom.choices.includes("service") || oneRoom.choices.includes("room"), false);
+const alreadyNarrow = decideTurn(
+  [{ role: "user", content: "Dinner on Friday for 4 friends downtown, something expensive" }],
+  now,
+);
+check("stated price and place stay open for other questions", alreadyNarrow.mode, "ask");
+check("stated place is not asked again", alreadyNarrow.choices.includes("location"), false);
+check("stated price is not asked again", alreadyNarrow.choices.includes("price"), false);
+const drinksAsk = decideTurn([{ role: "user", content: "Drinks on Friday for 4 friends downtown" }], now);
+check("drinks ask style", drinksAsk.choices.includes("drinks"), true);
+check("drinks skip the food question", drinksAsk.choices.includes("cuisine"), false);
+const capped = decideTurn(
+  Array.from({ length: 5 }, () => ({ role: "user" as const, content: "Dinner on Friday for 4 friends" })),
+  now,
+);
+check("fifth turn proposes", capped.mode, "propose");
+const downtownPool = eligibleVenues("I want a restaurant located downtown");
+check("downtown pool is a real choice", downtownPool.length > 2, true);
+check(
+  "downtown pool excludes milledge and bars",
+  downtownPool.every(
+    (venue) => !String(venue.facts.address).toLowerCase().includes("milledge") && /restaurant|cafe|food/.test(venue.kind),
+  ),
+  true,
+);
+check("rejected id is dropped", resolveVenuePick(["not_a_place", downtownPool[0]?.id], downtownPool), null);
+check(
+  "luna order is kept",
+  resolveVenuePick([downtownPool[1]?.id, downtownPool[0]?.id], downtownPool)?.map((venue) => venue.id),
+  [downtownPool[1]?.id, downtownPool[0]?.id],
+);
+check(
+  "price question must offer the tiers",
+  acceptQuestion("Want something fancy?", dinnerDowntown.state, "price"),
+  false,
+);
+check(
+  "exact price question is accepted",
+  acceptQuestion(
+    "What would you and your friends prefer: a budget meal, a mid-range meal, an upscale meal, or no preference on price?",
+    dinnerDowntown.state,
+    "price",
+  ),
+  true,
+);
+
+if (failures.length > 0) {
+  console.error(failures.join("\n\n"));
+  process.exit(1);
+}
+console.log("planning checks passed");

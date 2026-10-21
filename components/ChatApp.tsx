@@ -1,0 +1,364 @@
+"use client";
+
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { Wordmark } from "@/components/Wordmark";
+import { INVITE_MESSAGE, MAX_MESSAGE_CHARS, OPENING_MESSAGE } from "@/lib/chat-limits";
+
+type Role = "assistant" | "user";
+
+type ChatMessage = {
+  id: string;
+  role: Role;
+  content: string;
+  kind?: "recommendation";
+  name?: string;
+  bridge?: string | null;
+  description?: string;
+  features?: string[];
+  address?: string | null;
+  href?: string | null;
+  linkLabel?: string | null;
+};
+
+function newId() {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+const OPENING: ChatMessage = {
+  id: "opening",
+  role: "assistant",
+  content: OPENING_MESSAGE,
+};
+
+const REPLY_DELAY_MS = 1500;
+const INTRO_DELAY_MS = 1000;
+
+function wait(ms: number) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function TypingIndicator() {
+  return (
+    <article
+      className="mr-8 self-start rounded-2xl border border-white/8 bg-panel/70 px-4 py-3"
+      aria-live="polite"
+      aria-label="WhatDaMove is typing"
+    >
+      <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted">WhatDaMove</p>
+      <span className="flex h-3 items-end gap-1" aria-hidden="true">
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:0ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:150ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:300ms]" />
+      </span>
+    </article>
+  );
+}
+
+export function ChatApp() {
+  const [messages, setMessages] = useState<ChatMessage[]>([OPENING]);
+  const [draft, setDraft] = useState("");
+  const [sending, setSending] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const sendingRef = useRef(false);
+  const sessionRef = useRef(0);
+  const introTimer = useRef<number | null>(null);
+  useEffect(() => {
+    const node = listRef.current;
+    if (!node) return;
+    node.scrollTop = node.scrollHeight;
+  }, [messages, sending, typing]);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const session = sessionRef.current;
+    setTyping(true);
+    introTimer.current = window.setTimeout(() => {
+      if (sessionRef.current !== session) return;
+      setTyping(false);
+      setMessages((current) => {
+        if (current.some((message) => message.content === INVITE_MESSAGE)) return current;
+        return [...current, { id: newId(), role: "assistant", content: INVITE_MESSAGE }];
+      });
+    }, INTRO_DELAY_MS);
+    return () => {
+      if (introTimer.current) window.clearTimeout(introTimer.current);
+    };
+  }, []);
+
+  async function resetSession() {
+    sessionRef.current += 1;
+    if (introTimer.current) window.clearTimeout(introTimer.current);
+    const session = sessionRef.current;
+    setMessages([{ ...OPENING, id: newId() }]);
+    setDraft("");
+    setError(null);
+    setSending(false);
+    sendingRef.current = false;
+    setTyping(true);
+    await fetch("/api/session", { method: "POST" });
+    if (sessionRef.current !== session) return;
+    introTimer.current = window.setTimeout(() => {
+      if (sessionRef.current !== session) return;
+      setTyping(false);
+      setMessages((current) => [...current, { id: newId(), role: "assistant", content: INVITE_MESSAGE }]);
+    }, INTRO_DELAY_MS);
+    inputRef.current?.focus();
+  }
+
+  async function sendMessage() {
+    const text = draft.trim();
+    if (!text || sendingRef.current) return;
+
+    if (text.length > MAX_MESSAGE_CHARS) {
+      setError(`Keep it under ${MAX_MESSAGE_CHARS} characters. Your draft is still in the box.`);
+      return;
+    }
+
+    const userMessage: ChatMessage = {
+      id: newId(),
+      role: "user",
+      content: text,
+    };
+
+    if (introTimer.current) {
+      window.clearTimeout(introTimer.current);
+      introTimer.current = null;
+    }
+    const session = sessionRef.current;
+    setError(null);
+    sendingRef.current = true;
+    setSending(true);
+    setTyping(true);
+    setDraft("");
+    const history = [...messages, userMessage]
+      .slice(-16)
+      .map((message) => ({ role: message.role, content: message.content }));
+    setMessages((current) => [...current, userMessage]);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        reply?: unknown;
+        lead?: unknown;
+        error?: unknown;
+        recommendations?: unknown;
+      } | null;
+      const recommendations = recommendationMessages(payload?.recommendations);
+      const lead = typeof payload?.lead === "string" ? payload.lead.trim() : "";
+      const reply = typeof payload?.reply === "string" ? payload.reply.trim() : "";
+      if (!response.ok || (recommendations.length === 0 && !reply)) {
+        const message =
+          payload && typeof payload.error === "string"
+            ? payload.error
+            : "Couldn’t send that. Your draft is still here—try again.";
+        throw new Error(message);
+      }
+      const next: ChatMessage[] = [];
+      if (lead) next.push({ id: newId(), role: "assistant", content: lead });
+      if (reply) next.push({ id: newId(), role: "assistant", content: reply });
+      next.push(...recommendations);
+      for (const message of next) {
+        if (sessionRef.current !== session) return;
+        setTyping(true);
+        await wait(REPLY_DELAY_MS);
+        if (sessionRef.current !== session) return;
+        setMessages((current) => [...current, message]);
+      }
+    } catch (caught) {
+      const fallback = "Couldn’t send that. Your draft is still here—try again.";
+      const message = caught instanceof Error ? caught.message : "";
+      setError(message.includes("draft") ? message : fallback);
+      setDraft(text);
+      setMessages((current) => current.filter((message) => message.id !== userMessage.id));
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+      if (sessionRef.current === session) setTyping(false);
+      inputRef.current?.focus();
+    }
+  }
+
+  function recommendationMessages(value: unknown): ChatMessage[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const card = entry as {
+      name?: unknown;
+      bridge?: unknown;
+      description?: unknown;
+      features?: unknown;
+      address?: unknown;
+      content?: unknown;
+      href?: unknown;
+      linkLabel?: unknown;
+    };
+    if (typeof card.name !== "string") return [];
+    const features = Array.isArray(card.features)
+      ? card.features.filter((feature): feature is string => typeof feature === "string" && feature.trim().length > 0)
+      : [];
+    const description = typeof card.description === "string" ? card.description.trim() : "";
+    const address = typeof card.address === "string" ? card.address.trim() : "";
+    if (!description && features.length === 0 && !address) return [];
+    const content = typeof card.content === "string" && card.content.trim() ? card.content.trim() : card.name;
+    return [
+      {
+        id: newId(),
+        role: "assistant" as const,
+        kind: "recommendation" as const,
+        content,
+        name: card.name,
+        bridge: typeof card.bridge === "string" ? card.bridge : null,
+        description,
+        features,
+        address: address || null,
+        href: typeof card.href === "string" ? card.href : null,
+        linkLabel: typeof card.linkLabel === "string" ? card.linkLabel : null,
+      },
+    ];
+  });
+}
+
+function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    void sendMessage();
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      void sendMessage();
+    }
+  }
+
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
+      <header className="relative flex shrink-0 items-center gap-3 border-b border-white/8 py-3 pl-4 pr-12 sm:pl-6">
+        <Wordmark className="h-8 w-8 shrink-0 text-accent" />
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium tracking-tight">WhatDaMove</p>
+          <p className="truncate text-xs text-muted">Make it out the group chat</p>
+        </div>
+        <button
+          type="button"
+          onClick={resetSession}
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/6 hover:text-foreground"
+          aria-label="Reset conversation"
+          title="Reset"
+        >
+          <span className="text-lg leading-none" aria-hidden="true">
+            ×
+          </span>
+        </button>
+      </header>
+
+      <div
+        ref={listRef}
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 sm:px-6"
+        role="log"
+        aria-live="polite"
+        aria-label="Conversation"
+      >
+        {messages.map((message) =>
+          message.kind === "recommendation" ? (
+            <article
+              key={message.id}
+              className="w-full rounded-xl border border-accent/50 bg-panel px-4 py-4 text-sm leading-6"
+            >
+              {message.bridge ? <p className="mb-3 text-foreground">{message.bridge}</p> : null}
+              <h2 className="text-base font-medium text-accent">{message.name}</h2>
+              {message.description ? <p className="mt-2 whitespace-pre-wrap">{message.description}</p> : null}
+              {message.features && message.features.length > 0 ? (
+                <p className="mt-3">
+                  <span className="text-muted">Features: </span>
+                  {message.features.join(", ")}
+                </p>
+              ) : null}
+              {message.address ? (
+                <p className="mt-1">
+                  <span className="text-muted">Address: </span>
+                  {message.address}
+                </p>
+              ) : null}
+              {message.href ? (
+                <a
+                  href={message.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-block text-xs text-accent underline-offset-2 hover:underline"
+                >
+                  {message.linkLabel || "Source"}
+                </a>
+              ) : null}
+            </article>
+          ) : (
+            <article
+              key={message.id}
+              className={
+                message.role === "user"
+                  ? "ml-8 self-end rounded-2xl bg-panel px-4 py-3 text-sm leading-6"
+                  : "mr-8 self-start rounded-2xl border border-white/8 bg-panel/70 px-4 py-3 text-sm leading-6"
+              }
+            >
+              <p className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted">
+                {message.role === "user" ? "You" : "WhatDaMove"}
+              </p>
+              <p className="whitespace-pre-wrap">{message.content}</p>
+            </article>
+          ),
+        )}
+        {typing ? <TypingIndicator /> : null}
+      </div>
+
+      <form
+        onSubmit={onSubmit}
+        className="shrink-0 border-t border-white/8 bg-background px-4 py-4 sm:px-6"
+      >
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+          {error ? (
+            <p className="text-sm text-red-300" role="alert">
+              {error}
+            </p>
+          ) : (
+            <p className="text-xs text-muted">
+              Messages stay in this tab until you reset. Press Enter to send, Shift+Enter
+              for a new line.
+            </p>
+          )}
+          <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-panel px-3 py-2 focus-within:border-accent/50">
+            <label htmlFor="message" className="sr-only">
+              Message
+            </label>
+            <textarea
+              id="message"
+              ref={inputRef}
+              rows={1}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={onKeyDown}
+              disabled={sending || typing}
+              placeholder="What’s the move?"
+              className="max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2 text-sm leading-6 outline-none placeholder:text-muted disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={sending || typing || !draft.trim()}
+              className="mb-1 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Send
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}

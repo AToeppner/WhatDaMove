@@ -1,0 +1,920 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "WhatDaMove Athens fallback venues",
+  "created_on": "2026-10-14",
+  "coverage": "12 user-selected venues. Partial verified records; not live inventory.",
+  "verification_policy": {
+    "only_verified_facts_are_factual": true,
+    "null_means_unknown": true,
+    "source_checked_date_is_not_live_availability": true,
+    "exclude_unverified_records": true,
+    "never_invent_three_options": true,
+    "prices_require_dated_source_or_explicit_assumption": true
+  },
+  "venues": [
+    {
+      "id": "zz_simones",
+      "name": "ZZ & Simone’s",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.zzandsimones.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "cuisine": [
+          "Italian"
+        ],
+        "wine_list": true,
+        "address": "1540 S Lumpkin Street Suite 4, Athens, GA 30605",
+        "reservation_url": "https://www.zzandsimones.com/reservations",
+        "reservation_provider": "Resy",
+        "online_reservation_party_max": 8,
+        "menu_url": "https://www.zzandsimones.com/menus"
+      },
+      "sources": [
+        {
+          "url": "https://www.zzandsimones.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, Italian wine offering and menu references"
+        },
+        {
+          "url": "https://www.zzandsimones.com/menus",
+          "checked_on": "2026-10-14",
+          "supports": "Italian restaurant identity"
+        },
+        {
+          "url": "https://www.zzandsimones.com/reservations",
+          "checked_on": "2026-10-14",
+          "supports": "Resy handoff and parties up to eight; larger groups contact venue"
+        }
+      ],
+      "price_per_person_usd": null,
+      "hours": {
+        "dinner": {
+          "Sunday-Thursday": "17:00-21:00",
+          "Friday-Saturday": "17:00-22:00"
+        },
+        "Sunday brunch": "10:30-14:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "requires_confirmation": [
+        "Current hours and date-specific availability",
+        "Price and group suitability",
+        "Dietary and accessibility requirements"
+      ],
+      "user_tags": [
+        "fancy Italian",
+        "parents dinner"
+      ]
+    },
+    {
+      "id": "ahi_hibachi_poke",
+      "name": "Ahi Hibachi & Poke",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.ahihibachi.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "174 E Clayton St, Athens, GA 30601",
+        "cuisine": [
+          "Japanese",
+          "hibachi",
+          "poke"
+        ],
+        "vegetarian_options_listed": true,
+        "service": [
+          "carryout",
+          "delivery"
+        ],
+        "menu_url": "https://www.ahihibachi.com/"
+      },
+      "user_tags": [
+        "cheap student food ",
+        "Good Value for money",
+        "Student local favorite"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitathensga.com/listing/ahi-hibachi-&-poke/2807/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, Japanese food, vegetarian options, lunch/dinner and carryout/delivery"
+        },
+        {
+          "url": "https://www.ahihibachi.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Official site found, but page body could not be extracted"
+        }
+      ],
+      "price_per_person_usd": 12,
+      "menu_price_samples": [],
+      "hours": {
+        "service_note": "Tourism listing says lunch/dinner seven days; exact times unverified"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Official menu and exact current prices not readable; address should be checked against direct venue before navigation."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "paloma_park",
+      "name": "Paloma Park",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.palomapark.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "235 W Washington St, Athens, GA 30601",
+        "cuisine": [
+          "Tex-Mex"
+        ],
+        "features": [
+          "beer garden",
+          "margaritas",
+          "sports viewing",
+          "Patio",
+          "Parent friendly",
+          "Dog friendly",
+          "Good mexican food",
+          "Gameday location",
+          "Sunday Funday 10 dollar mimosa towers",
+          "Happy hour - 8 dollar draft pitchers 3pm - 6pm",
+          "wine Wednesdays - 15 dollar house wine bottles"
+
+        ],
+        "menu_url": "https://www.palomapark.com/food-menu",
+        "drink_menu_url": "https://www.palomapark.com/drink-menu",
+        "event_calendar_url": "https://www.palomapark.com/events"
+      },
+      "user_tags": [
+        "bar/restaurant"
+      ],
+      "sources": [
+        {
+          "url": "https://www.palomapark.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Cuisine, beer garden, drinks and published specials"
+        },
+        {
+          "url": "https://www.palomapark.com/contact",
+          "checked_on": "2026-10-14",
+          "supports": "Official address"
+        },
+        {
+          "url": "https://www.palomapark.com/food-menu",
+          "checked_on": "2026-10-14",
+          "supports": "Food menu link; prices not extracted"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [
+        {
+          "name": "Tuesday house margarita special",
+          "days": [
+            "Tuesday"
+          ],
+          "price_usd": 5,
+          "unit": "single house margarita",
+          "source_url": "https://www.palomapark.com/",
+          "checked_on": "2026-10-14",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        },
+        {
+          "name": "Happy hour pitchers",
+          "days": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "time_window": "15:00-18:00",
+          "price_usd": 8,
+          "unit": "listed draft beer/margarita/paloma pitcher",
+          "exclusions": [
+            "Game days"
+          ],
+          "source_url": "https://www.palomapark.com/",
+          "checked_on": "2026-10-14",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        }
+      ],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Homepage mentions trivia but no exact recurring trivia date/time verified.",
+        "Some homepage content is template text; confirm specials with venue.",
+        "Meal prices not extracted."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "union_fare",
+      "name": "Union Fare",
+      "kind": "food_truck_park_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.unionfareathens.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "166 W Clayton St, Athens, GA 30601",
+        "additional_address": "169 W Washington St, Athens, GA 30601 (outdoor grounds)",
+        "features": [
+          "rotating food trucks",
+          "indoor/outdoor space",
+          "sports screen",
+          "2 dollar drafts on tuedays and saturdays before 11pm",
+          "bar",
+          "music/events"
+        ],
+        "menu_url": "https://www.unionfareathens.com/food-menu",
+        "hours_url": "https://www.unionfareathens.com/hours-contact"
+      },
+      "user_tags": [
+        "bar/food truck venue"
+      ],
+      "sources": [
+        {
+          "url": "https://www.unionfareathens.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Addresses, rotating trucks, bar and published weekly specials"
+        },
+        {
+          "url": "https://www.unionfareathens.com/hours-contact",
+          "checked_on": "2026-10-14",
+          "supports": "Bar/kitchen hours; detailed schedule conflicts with footer"
+        },
+        {
+          "url": "https://www.unionfareathens.com/food-menu",
+          "checked_on": "2026-10-14",
+          "supports": "Official menu link; prices not extracted"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Tuesday bar": "19:00-00:00 next day",
+        "Wednesday bar": "19:00-00:00 next day",
+        "status": "partial schedule only; conflicting Thursday/Saturday summaries and Sunday/Monday offers require confirmation"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [
+        {
+          "name": "Tuesday draft beer special",
+          "days": [
+            "Tuesday"
+          ],
+          "price_usd": 2,
+          "unit": "draft beer",
+          "source_url": "https://www.unionfareathens.com/",
+          "checked_on": "2026-10-14",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null,
+          "limitations": "Homepage also uses summer promotion wording; confirm continuation in October."
+        }
+      ],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Food-truck lineup varies; no particular truck guaranteed.",
+        "Published Sunday/Monday promotions conflict with closed days on hours page.",
+        "Food menu prices and precise age policy unverified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "bar_south",
+      "name": "Bar South",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "104 E Washington St, Athens, GA 30601",
+        "features": [
+          "college bar",
+          "beer",
+          "wine",
+          "liquor",
+          "Packed student bar",
+          "Pool tables"
+        ],
+        "listing_url": "https://www.visitathensga.com/listing/bar-south/3313/"
+      },
+      "user_tags": [
+        "bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitathensga.com/listing/bar-south/3313/",
+          "checked_on": "2026-10-14",
+          "supports": "Address and college-bar description"
+        }
+      ],
+      "price_per_person_usd": 15,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Direct venue menu, hours, age policy, prices and specials not verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "boars_head",
+      "name": "Boar’s Head Lounge",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "260 E Washington St, Athens, GA 30601",
+        "features": [
+          "college nightlife",
+          "indoor/outdoor areas",
+          "music stages",
+          "upperclassmen college bar",
+          "Darts",
+          "Pool tables",
+          "2 dollar drafts on tuedays and saturdays before 11pm"
+        ],
+        "listing_url": "https://www.visitathensga.com/listing/boars-head-lounge/2214/"
+      },
+      "user_tags": [
+        "bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitathensga.com/listing/boars-head-lounge/2214/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, nightlife features, Monday-Saturday 8pm-2am listed"
+        }
+      ],
+      "price_per_person_usd": 10,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday-Saturday": "20:00-02:00 next day",
+        "source_type": "tourism_listing",
+        "Sunday": null
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No direct venue menu or published drink specials verified.",
+        "Shows, cover and age rules need date-specific confirmation."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "allgood",
+      "name": "Allgood Lounge",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.allgoodlounge.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "256 E Clayton St, Athens, GA 30601",
+        "minimum_entry_age": 21,
+        "features": [
+          "beer",
+          "wine",
+          "cocktails",
+          "patios",
+          "Pool tables",
+          "Upperclassmen college bar"
+        ],
+        "menu_url": "https://www.allgoodlounge.com/drinks"
+      },
+      "user_tags": [
+        "bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.allgoodlounge.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, 21+ policy, drinks, patios and hours"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday-Thursday": "16:00-02:00 next day",
+        "Friday-Saturday": "15:00-02:00 next day",
+        "Sunday": null
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Reservation subpage contains placeholder copy and inconsistent contact details; do not use its booking/capacity claims.",
+        "Drink prices and specials not verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "five_bar",
+      "name": "FIVE Athens",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.five-bar.com/location/athens-georgia/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "269 N Hull St Suite 100, Athens, GA 30601",
+        "menu_url": "https://www.five-bar.com/location/athens-georgia/",
+        "reservation_policy": "First come, first served; standard reservations not accepted",
+        "features": [
+          "dinner",
+          "brunch",
+          "bar",
+          "jazz brunch",
+          "Coctail bar",
+          "Parent friendly"
+        ]
+      },
+      "user_tags": [
+        "5 Bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.five-bar.com/location/athens-georgia/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, dinner/brunch schedules and promotions"
+        },
+        {
+          "url": "https://www.five-bar.com/contact/",
+          "checked_on": "2026-10-14",
+          "supports": "No ordinary reservations; large groups join waitlist on arrival"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "dinner Tuesday-Saturday": "16:00-22:00",
+        "dinner Sunday": "16:00-21:00",
+        "brunch Saturday-Sunday": "10:00-15:00",
+        "Monday": "closed"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [
+        {
+          "name": "Bar/patio happy hour",
+          "days": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "time_window": "16:00-18:00",
+          "summary": "Half-price well liquor and draft beer; $2 off wine glasses.",
+          "source_url": "https://www.five-bar.com/location/athens-georgia/",
+          "checked_on": "2026-10-14",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        }
+      ],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "trappeze_pub",
+      "name": "Trappeze Pub",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.trappezepub.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "269 N Hull St, Athens, GA 30601",
+        "cuisine": [
+          "American pub food"
+        ],
+        "features": [
+          "craft beer",
+          "cocktails",
+          "wine",
+          "Good food",
+          "Parent friendly",
+          "Patio"
+        ],
+        "menu_url": "https://www.trappezepub.com/menus/",
+        "reservation_url": "https://toast.app/r/trappeze-pub",
+        "reservation_provider": "Toast",
+        "vegan_modification_listed": "Veggie Reuben can be prepared vegan"
+      },
+      "user_tags": [
+        "Trapeeze Pub"
+      ],
+      "sources": [
+        {
+          "url": "https://www.trappezepub.com/menus/",
+          "checked_on": "2026-10-14",
+          "supports": "Menu samples, address, drinks, vegan modification and reservation handoff"
+        },
+        {
+          "url": "https://toast.app/r/trappeze-pub",
+          "checked_on": "2026-10-14",
+          "supports": "Official menu links to Toast venue"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [
+        {
+          "item": "Pub Burger",
+          "price_usd": 17,
+          "source_url": "https://www.trappezepub.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Veggie Reuben",
+          "price_usd": 15.5,
+          "source_url": "https://www.trappezepub.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Belgian Fries",
+          "price_usd": 6,
+          "source_url": "https://www.trappezepub.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        }
+      ],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": {
+        "vegan_option_listed": true,
+        "allergy_safety_guaranteed": false,
+        "note": "Menu warns of major-allergen ingredients and cross-contact."
+      },
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "creature_comforts",
+      "name": "Creature Comforts Athens Taproom",
+      "kind": "brewery",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://creaturecomforts.co/athens/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "271 W Hancock Ave, Athens, GA 30601",
+        "features": [
+          "craft beer",
+          "communal seating",
+          "outdoor patio",
+          "Tropicalia"
+        ],
+        "onsite_parking": false,
+        "event_calendar_url": "https://creaturecomforts.co/athens/",
+        "group_note": "Large-party reservations typically possible Tuesdays, Thursdays and Sundays; contact venue."
+      },
+      "user_tags": [
+        "brewery"
+      ],
+      "sources": [
+        {
+          "url": "https://creaturecomforts.co/athens/",
+          "checked_on": "2026-10-14",
+          "supports": "Taproom address/hours, patio/seating, parking and group guidance"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday": "closed",
+        "Tuesday": "17:00-21:00",
+        "Wednesday-Thursday": "17:00-22:00",
+        "Friday": "15:00-22:00",
+        "Saturday": "12:00-22:00",
+        "Sunday": "13:00-18:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Current pours/prices, food options and exact event dates not verified.",
+        "Age-entry policy not verified; alcohol requires 21+."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "south_kitchen_bar",
+      "name": "South Kitchen + Bar",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.southkitchenbar.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "247 E Washington St Suite 101, Athens, GA 30601",
+        "cuisine": [
+          "Southern",
+          "American"
+        ],
+        "features": [
+          "dinner",
+          "brunch",
+          "cocktails",
+          "wine",
+          "sit down dinner",
+          "Patio",
+          "Parent friendly"
+        ],
+        "menu_url": "https://www.southkitchenbar.com/menus/",
+        "reservation_url": "https://www.southkitchenbar.com/location/south-kitchen-and-bar/"
+      },
+      "user_tags": [
+        "South Kithen + bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.southkitchenbar.com/location/south-kitchen-and-bar/",
+          "checked_on": "2026-10-14",
+          "supports": "Address, schedules and reservation form"
+        },
+        {
+          "url": "https://www.southkitchenbar.com/menus/",
+          "checked_on": "2026-10-14",
+          "supports": "Sample main-dish prices and drinks"
+        },
+        {
+          "url": "https://www.southkitchenbar.com/about/",
+          "checked_on": "2026-10-14",
+          "supports": "Southern cuisine"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [
+        {
+          "item": "Chicken + Biscuits",
+          "price_usd": 22.5,
+          "source_url": "https://www.southkitchenbar.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Low Country Shrimp + Grits",
+          "price_usd": 23,
+          "source_url": "https://www.southkitchenbar.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Bar Burger",
+          "price_usd": 22,
+          "source_url": "https://www.southkitchenbar.com/menus/",
+          "checked_on": "2026-10-14",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        }
+      ],
+      "hours": {
+        "lunch Monday-Friday": "11:00-15:00",
+        "brunch Saturday-Sunday": "10:00-15:00",
+        "dinner Sunday-Thursday": "16:00-22:00",
+        "dinner Friday-Saturday": "16:00-23:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "40_watt",
+      "name": "40 Watt Club",
+      "kind": "live_music_venue",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.40watt.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-14",
+      "verified_facts": {
+        "address": "285 W Washington St, Athens, GA 30601",
+        "features": [
+          "ticketed concerts",
+          "Live Music Venue",
+          "Bar available"
+        ],
+        "event_calendar_url": "https://www.40watt.com/",
+        "ticket_price_policy": "Varies by show; check official event/ticket link."
+      },
+      "user_tags": [
+        "40 Watt"
+      ],
+      "sources": [
+        {
+          "url": "https://www.40watt.com/",
+          "checked_on": "2026-10-14",
+          "supports": "Dated shows with individual ticket prices and door/show times"
+        },
+        {
+          "url": "https://www.visitathensga.com/listing/40-watt-club/388/",
+          "checked_on": "2026-10-14",
+          "supports": "Address and music venue identity"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No universal showtime, ticket price or age policy; verify individual event."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs",
+        "Specific show date, ticket stock, age minimum and doors/show times"
+      ]
+    }
+  ],
+  "research_backlog": [],
+  "data_strategy": "Hybrid: small curated Athens venue index plus optional targeted live verification. No exhaustive manually maintained menu/deal database required.",
+  "scope": {
+    "city": "Athens",
+    "state": "GA",
+    "organizer_count": 1,
+    "lodging": "deferred"
+  },
+  "search_policy": {
+    "max_search_calls_per_session": 3,
+    "max_search_calls_total": 50,
+    "search_enabled_before_grounded_recommendations": false,
+    "total_api_budget_usd": 5,
+    "expand_budget_usd_if_exhausted": 10,
+    "final_testing_reserve_usd": 1
+  },
+  "usage_notes": [
+    "User tags are preferences, not researched price guarantees.",
+    "Null means unknown. Use only sourced fields as facts.",
+    "Recheck deals/hours/events for the outing date.",
+    "No festival edition or trivia time is verified by this dataset.",
+    "Use menu samples for item-level estimates, never a guaranteed total."
+  ]
+}

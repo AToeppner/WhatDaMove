@@ -1,0 +1,1337 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "WhatDaMove Athens additional venues",
+  "created_on": "2026-10-15",
+  "coverage": "17 user-selected locations: 17 partial verified venue records. Toppers operating status confirmed directly by user on 2026-10-15; other details remain partial. Not live inventory.",
+  "verification_policy": {
+    "only_verified_facts_are_factual": true,
+    "null_means_unknown": true,
+    "source_checked_date_is_not_live_availability": true,
+    "exclude_unverified_records": true,
+    "never_invent_three_options": true,
+    "prices_require_dated_source_or_explicit_assumption": true
+  },
+  "venues": [
+    {
+      "id": "rook_and_pawn",
+      "name": "The Rook & Pawn",
+      "kind": "cafe_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.therookandpawn.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "294 W Washington St Suite 300, Athens, GA 30601",
+        "features": [
+          "board games",
+          "sandwiches",
+          "coffee",
+          "rotating draft beers",
+          "house cocktails"
+        ],
+        "menu_url": "https://www.therookandpawn.com/menu",
+        "reservation_policy": "No table reservations",
+        "game_access_fee_usd": 7,
+        "game_access_fee_note": "Per person per day for players age 13+; younger children free with a paying adult. Eating/drinking without games does not require game fee.",
+        "outside_games_allowed": false
+      },
+      "user_tags": [
+        "hole-in-the-wall cafe",
+        "Good for groups under 4, not great for groups over 4",
+        "coffee",
+        "draft beer",
+        "themed cocktails",
+        "board games"
+      ],
+      "sources": [
+        {
+          "url": "https://www.therookandpawn.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Board game cafe identity and address"
+        },
+        {
+          "url": "https://www.therookandpawn.com/menu",
+          "checked_on": "2026-10-15",
+          "supports": "Food and coffee menu images visually read; rotating draft beer; hours"
+        },
+        {
+          "url": "https://www.therookandpawn.com/faqs",
+          "checked_on": "2026-10-15",
+          "supports": "Game fee, age exceptions, reservation policy, deck and Thursday trivia"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [
+        {
+          "item": "Italian Sub",
+          "price_usd": 8,
+          "source_url": "https://www.therookandpawn.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Tofu Banh Mi",
+          "price_usd": 9,
+          "source_url": "https://www.therookandpawn.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "12 oz medium roast coffee",
+          "price_usd": 3.5,
+          "source_url": "https://www.therookandpawn.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        }
+      ],
+      "hours": {
+        "Sunday-Thursday": "11:00-23:00",
+        "Friday-Saturday": "11:00-01:00 next day"
+      },
+      "capacity": null,
+      "dietary_accommodations": {
+        "vegetarian_options_listed": true,
+        "allergy_safety_guaranteed": false,
+        "note": "Menu offers tofu substitutions; confirm ingredients and cross-contact directly."
+      },
+      "accessibility": null,
+      "deals": [],
+      "events": [
+        {
+          "name": "Happy Hour Trivia",
+          "days": [
+            "Thursday"
+          ],
+          "time_window": "18:30 start",
+          "source_url": "https://www.therookandpawn.com/faqs",
+          "checked_on": "2026-10-15",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        }
+      ],
+      "lodging": null,
+      "research_gaps": [
+        "Food and coffee menu images have no visible issue date; recheck prices. Alcohol menu names/prices not extracted."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "blue_sky_bar",
+      "name": "Blue Sky Bar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://blueskyathensga.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "247 E Broad St, Athens, GA 30601",
+        "features": [
+          "Craft cocktails",
+          "craft beer",
+          "Wine",
+          "spirits",
+          "patio"
+        ],
+        "drink_menu_url": "https://blueskyathensga.com/"
+      },
+      "user_tags": [
+        "upscale cocktails",
+        "quality drinks",
+        "date night",
+        "great patio",
+        "Slightly upscale, good for an intimate date night",
+        "$8 - $10 per drink"
+      ],
+      "sources": [
+        {
+          "url": "https://blueskyathensga.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official drinks menu and Broad Street address; direct page fetch timed out"
+        },
+        {
+          "url": "https://www.visitathensga.com/listing/blue-sky/1525/",
+          "checked_on": "2026-10-15",
+          "supports": "Speakeasy and high-end drinks; lists alternate College Avenue address"
+        },
+        {
+          "url": "https://www.southernliving.com/athens-ga-game-day-weekend-guide-11794714",
+          "checked_on": "2026-10-15",
+          "supports": "Broad Street entrance and back patio"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+      
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "magnolias",
+      "name": "Magnolias Bar of Athens",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.magnoliasath.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "312 E Broad St, Athens, GA 30601",
+        "features": [
+          "two-story bar",
+          "sports projectors and televisions",
+          "patio",
+          "free pool"
+        ],
+        "drink_menu_url": "https://www.magnoliasath.com/drinkspecials",
+        "pet_policy": "Pet-friendly patio; generally no pets in bar after 21:00 on weekends, manager discretion.",
+        "reservation_policy": "No game-day table reservations."
+      },
+      "user_tags": [
+        "nice bar",
+        "pool tables",
+        "cheap beer",
+        "Chill atmosphere",
+        "Good place to watch sports including the Georgia Bulldogs",
+        "Student bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.magnoliasath.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Two floors, sports screens, patio and drink categories"
+        },
+        {
+          "url": "https://www.magnoliasath.com/faq",
+          "checked_on": "2026-10-15",
+          "supports": "Free pool, pet restrictions, game-day hours and reservation policy"
+        },
+        {
+          "url": "https://www.magnoliasath.com/drinkspecials",
+          "checked_on": "2026-10-15",
+          "supports": "Thursday promotional image visually read: half-price bombs and seltzers, excluding High Noon"
+        },
+        {
+          "url": "https://www.yellowpages.com/athens-ga/mip/magnolias-460141418",
+          "checked_on": "2026-10-15",
+          "supports": "Street address"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [
+        {
+          "name": "Thursday bombs and seltzers promotion",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Half-price bombs and seltzers; excludes High Noon.",
+          "source_url": "https://www.magnoliasath.com/drinkspecials",
+          "checked_on": "2026-10-15",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        }
+      ],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Thursday dollar Coors not verified; official Thursday graphic advertises a different promotion.",
+        "Full priced drink menu and routine hours not verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "cutters_pub",
+      "name": "Cutters Pub",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://cutterspub.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "120 E Clayton St, Athens, GA 30601",
+        "features": [
+          "pool",
+          "specialty cocktails",
+          "Georgia craft beer",
+          "bourbon",
+          "upstairs tiki bar"
+        ]
+      },
+      "user_tags": [
+        "pool tables",
+        "Good Place to watch sports",
+        "Ample seating",
+        "patio",
+        "Student bar",
+        "Good for large groups",
+        "1 dollar Dos Equis/Yuengling on Thursdays before 11pm",
+        "Cheap Beer"
+      ],
+      "sources": [
+        {
+          "url": "https://cutterspub.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Address, drink categories, pool, upstairs tiki space and hours"
+        },
+        {
+          "url": "https://www.reddit.com/r/Athens/comments/1fnnuez",
+          "checked_on": "2026-10-15",
+          "supports": "Historical 2024 discussion reports Thursday dollar Dos Equis/Yuengling; not current verification"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday-Friday": "14:00-02:00 next day",
+        "Saturday": "12:00-02:00 next day",
+        "Sunday": "closed"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No current official priced menu or Thursday dollar-beer offer verified. Sports and outdoor seating retained as user descriptions."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "empourium",
+      "name": "Empourium",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.empouriumathens.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "364 E Broad St, Athens, GA 30601",
+        "features": [
+          "frozen cocktails",
+          "rooftop bar",
+          "Best upstairs outdoor patio"
+        ]
+      },
+      "user_tags": [
+        "slushie drinks",
+        "cheap beer",
+        "upstairs outdoor patio",
+        "DJ and good music"
+      ],
+      "sources": [
+        {
+          "url": "https://www.empouriumathens.com/about-us",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official page: address, frozen cocktails and rooftop concept; direct homepage unavailable"
+        },
+        {
+          "url": "https://www.visitathensga.com/listing/empourium/5003/",
+          "checked_on": "2026-10-15",
+          "supports": "Name and address"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Full drink menu, prices, hours and beer specials not verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "tiger_sushi",
+      "name": "Tiger Sushi & Hibachi Grill",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "440 E Clayton St, Athens, GA 30601",
+        "cuisine": [
+          "sushi",
+          "Japanese",
+          "hibachi"
+        ],
+        "menu_url": "https://order.online/store/tiger-sushi-athens-32588309",
+        "service": [
+          "pickup",
+          "delivery"
+        ],
+        "listing_url": "https://www.restaurantji.com/ga/athens/tiger-sushi-athens-/"
+      },
+      "user_tags": [
+        "all-you-can-eat sushi"
+      ],
+      "sources": [
+        {
+          "url": "https://order.online/store/tiger-sushi-athens-32588309",
+          "checked_on": "2026-10-15",
+          "supports": "Merchant ordering page with address and partial sushi menu; not dine-in hours or AYCE terms"
+        },
+        {
+          "url": "https://www.restaurantji.com/ga/athens/tiger-sushi-athens-/",
+          "checked_on": "2026-10-15",
+          "supports": "Third-party listing reports all-you-can-eat dining"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Merchant takeout menu found; full current dine-in AYCE menu, price, time limit, waste fees and inclusions not verified.",
+        "Confirm AYCE availability directly; do not apply delivery prices to dine-in AYCE."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "sake_mama",
+      "name": "Sake Mama",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.sakemamauga.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "166 E Clayton St, Athens, GA 30601",
+        "features": [
+          "sake bar",
+          "DJ and dancing",
+          "sake bombs",
+          "beer",
+          "sports screens"
+        ]
+      },
+      "user_tags": [
+        "freshman/student crowd",
+        "Good for dancing",
+        "DJ on busier nights (Thursday Fridays and Saturdays)",
+        "Usually packed student bar, get in line before 11pm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sakemamauga.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official site identifies sake bar and address; page body not extractable"
+        },
+        {
+          "url": "https://flagpole.com/athens-guide/places/",
+          "checked_on": "2026-10-15",
+          "supports": "Local guide describes DJ, dance floor, sake bombs, beer and TVs"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No current priced drinks menu, age-entry policy, hours or dated DJ schedule verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "taco_mama",
+      "name": "Taco Mama Athens",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://tacomamaonline.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "265 N Lumpkin St, Athens, GA 30601",
+        "cuisine": [
+          "Mexican",
+          "tacos"
+        ],
+        "features": [
+          "margaritas",
+          "beer"
+        ],
+        "menu_url": "https://tacomamaonline.com/view-menu/",
+        "allergen_menu_url": "https://tacomamaonline.com/wp-content/uploads/2023/07/Nutritional-Information_Allergen-Menu-July-2023v2.pdf"
+      },
+      "user_tags": [
+        "Mexican",
+        "margaritas",
+        "patio",
+        "Always has a line out the door",
+        "Good for Groups of 6-10 people"
+      ],
+      "sources": [
+        {
+          "url": "https://tacomamaonline.com/view-menu/",
+          "checked_on": "2026-10-15",
+          "supports": "Official food menu and allergen-menu handoff"
+        },
+        {
+          "url": "https://tacomamaonline.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Margaritas and beer"
+        },
+        {
+          "url": "https://www.fetchmedelivery.com/order/restaurant/taco-mama-menu/142767",
+          "checked_on": "2026-10-15",
+          "supports": "Athens branch address"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Official menu located; current Athens-specific prices and branch hours not verified. Patio retained as user description.",
+        "Allergen PDF linked by official site is dated 2023; confirm current ingredients directly."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "1785_bar_grill",
+      "name": "1785 Bar & Grill",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.1785athens.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "420 E Clayton St, Athens, GA 30601",
+        "features": [
+          "Wings and other bar food",
+          "Lots of TVs for sports viewing",
+          "dancing"
+        ],
+        "menu_url": "https://www.1785athens.com/",
+        "event_calendar_url": "https://www.1785athens.com/events/wing-wednesday"
+      },
+      "user_tags": [
+        "freshman/student crowd",
+        "very large bar, good for large groups",
+        "cheapest drinks in Athens",
+        "$1 Double wells on Thursdays before 11pm",
+        "pool tables",
+        "budget nightlife",
+        "Do not take your parents here"
+      ],
+      "sources": [
+        {
+          "url": "https://www.1785athens.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official page: address and entertainment; direct fetch blocked"
+        },
+        {
+          "url": "https://www.1785athens.com/?follow=show",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official promotion mentions Wednesday 75-cent wings"
+        },
+        {
+          "url": "https://www.visitathensga.com/listing/1785-bar-%26-grill/403/",
+          "checked_on": "2026-10-15",
+          "supports": "Food, sports, nightlife and published hours"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday-Wednesday": "19:00-02:00 next day",
+        "Thursday-Saturday": "20:00-02:00 next day",
+        "Sunday": "18:00-00:00 next day"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [
+        {
+          "name": "Wing Wednesday",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Official indexed page mentions 75-cent wings; current terms and continuation unconfirmed.",
+          "source_url": "https://www.1785athens.com/?follow=show",
+          "checked_on": "2026-10-15",
+          "status": "published_recurring_requires_recheck",
+          "valid_until": null
+        }
+      ],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        
+        "Full current priced food/drink menu and pool tables not independently verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "cali_n_titos_lumpkin",
+      "name": "Cali N Tito’s — Lumpkin Street",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "1427 S Lumpkin St, Athens, GA 30605",
+        "cuisine": [
+          "Latin American",
+          "Cuban",
+          "Peruvian"
+        ],
+        "features": [
+          "outdoor dining",
+          "Good for Large Groups",
+          "Authentic Latin American food",
+          "Bring your own beer policy"
+        ],
+        "menu_url": "https://www.orderbulldawgfood.com/r/21/restaurants/delivery/LatinSpanish/Cali-n-Titos-athens",
+        "listing_url": "https://www.facebook.com/p/Cali-N-Titos-100053123234377/"
+      },
+      "user_tags": [
+        "Latin food",
+        "Near 5 points Athens",
+        "great patio",
+        "chill atmosphere",
+        "large groups",
+        "BYOB beer (confirmed by user on 2026-10-15;)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.facebook.com/p/Cali-N-Titos-100053123234377/",
+          "checked_on": "2026-10-15",
+          "supports": "Venue address and Latin identity"
+        },
+        {
+          "url": "https://www.visitathensga.com/blog/post/an-indulgent-weekend-in-five-points/",
+          "checked_on": "2026-10-15",
+          "supports": "Older tourism article describes BYOB, patio and cash-only policy"
+        },
+        {
+          "url": "https://www.southernliving.com/athens-ga-game-day-weekend-guide-11794714",
+          "checked_on": "2026-10-15",
+          "supports": "Newer reporting describes former BYOB/cash-only status and card acceptance"
+        },
+        {
+          "url": "https://www.orderbulldawgfood.com/r/21/restaurants/delivery/LatinSpanish/Cali-n-Titos-athens",
+          "checked_on": "2026-10-15",
+          "supports": "Third-party delivery menu located"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "User confirmed BYOB beer on 2026-10-15. Online sources conflict; newer online reporting takes precedence for factual claims. Confirm current venue policy before promising BYOB; do not assume cash-only.",
+        "Scoped to Lumpkin location; do not apply policies to Cedar Shoals branch.",
+        "Delivery menu found; current in-person prices, group seating and hours not verified."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "tacos_los_plebes",
+      "name": "Tacos Los Plebes — Danielsville Road",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://tacos-los-plebes.square.site/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "675 Danielsville Rd, Athens, GA 30601",
+        "cuisine": [
+          "Mexican",
+          "tacos"
+        ],
+        "features": [
+          "Great Street Style Tacos",
+          "Burritos",
+          "Sandwitches",
+          "Authentic Mexican food",
+          "Beer available for purchase"
+        ],
+        "menu_url": "https://tacos-los-plebes.square.site/",
+        "listing_url": "https://www.facebook.com/p/Tacos-Los-Plebes-100075828884622/"
+      },
+      "user_tags": [
+        "Mexican",
+        "Hidden Gem in Athens",
+        "Street Style tacos",
+        "cheap",
+        "good value for the money",
+        "Closed on Sundays"
+      ],
+      "sources": [
+        {
+          "url": "https://www.facebook.com/p/Tacos-Los-Plebes-100075828884622/",
+          "checked_on": "2026-10-15",
+          "supports": "Official-page identity, cuisine and Danielsville address"
+        },
+        {
+          "url": "https://tacos-los-plebes.square.site/",
+          "checked_on": "2026-10-15",
+          "supports": "Square ordering/menu page found; body not extractable"
+        },
+        {
+          "url": "https://places.singleplatform.com/tacos-los-plebes-llc/menu",
+          "checked_on": "2026-10-15",
+          "supports": "Third-party menu with tacos, burritos, tortas and sopes"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Assumed user means Tacos Los Plebes; Danielsville branch selected. Confirm if another branch was intended.",
+        "Official ordering link located but menu body unreadable. Third-party prices conflict across platforms; no current dine-in price claim.",
+        "Current opening status and hours require direct confirmation."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "marker_7_coastal_grill",
+      "name": "Marker 7 Coastal Grill",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.marker7coastalgrill.co/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "1195 S Milledge Ave, Athens, GA 30605",
+        "cuisine": [
+          "seafood",
+          "coastal American"
+        ],
+        "menu_url": "https://www.marker7coastalgrill.co/",
+        "features": [
+          "seafood",
+          "Nice Patio",
+          "Sunday Brunch and Happy Hour Drink Deals"
+        ],
+        "reservation_policy": "Official site says no reservations."
+      },
+      "user_tags": [
+        "seafood",
+        "Craft cocktails",
+        "Good for a date night",
+        "parents dinner",
+        "dog friendly (user report)",
+        "Located in Five Points Athens"
+      ],
+      "sources": [
+        {
+          "url": "https://www.marker7coastalgrill.co/",
+          "checked_on": "2026-10-15",
+          "supports": "Seafood focus, address, menu links, hours and no-reservations policy"
+        },
+        {
+          "url": "https://www.bringfido.com/restaurant/seafood/city/athens_ga_us/",
+          "checked_on": "2026-10-15",
+          "supports": "Third-party dog-friendly listing"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": {
+        "Monday": "16:00-21:00",
+        "Tuesday-Thursday": "11:00-21:00",
+        "Friday-Saturday": "11:00-22:00",
+        "Sunday": "11:00-21:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Official dinner PDF linked from site has a 2023 date; current item prices not verified.",
+        "Confirm pet seating restrictions and current cocktail menu directly."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "royal_peasant",
+      "name": "The Royal Peasant Pub",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.royalpeasant.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "1675 S Lumpkin St, Athens, GA 30606",
+        "cuisine": [
+          "British",
+          "Indian-inspired"
+        ],
+        "features": [
+          "pub food",
+          "draft beer",
+          "cocktails"
+        ],
+        "menu_url": "https://www.royalpeasant.com/menus/"
+      },
+      "user_tags": [
+        "British pub atmosphere",
+        "patio",
+        "Guiness on Tap",
+        "Great sport for watching Soccer games",
+        "Located in Five Points Athens"
+      ],
+      "sources": [
+        {
+          "url": "https://www.royalpeasant.com/",
+          "checked_on": "2026-10-15",
+          "supports": "British pub identity and address"
+        },
+        {
+          "url": "https://www.royalpeasant.com/menus/",
+          "checked_on": "2026-10-15",
+          "supports": "Food, draft beer and cocktail prices"
+        },
+        {
+          "url": "https://www.royalpeasant.com/location/royal-peasant/",
+          "checked_on": "2026-10-15",
+          "supports": "Current kitchen hours; drinks-hours wording unclear"
+        },
+        {
+          "url": "https://blog.royalpeasant.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Legacy venue site includes football/footie section"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [
+        {
+          "item": "Fish & Chips",
+          "price_usd": 14.25,
+          "source_url": "https://www.royalpeasant.com/menus/",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Vegetable Curry",
+          "price_usd": 14.25,
+          "source_url": "https://www.royalpeasant.com/menus/",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        },
+        {
+          "item": "Lamb Burger",
+          "price_usd": 16.25,
+          "source_url": "https://www.royalpeasant.com/menus/",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck"
+        }
+      ],
+      "hours": {
+        "kitchen Monday-Saturday": "11:30-22:00",
+        "kitchen Sunday": "11:30-21:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": {
+        "vegetarian_options_listed": true,
+        "allergy_safety_guaranteed": false,
+        "note": "Vegetable curry and veggie/lentil burger listed; confirm ingredients."
+      },
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Food/drink menu located but issue date not stated; recheck prices.",
+        "Official drinks hours contain unclear Friday/Saturday wording; exact bar closing times not normalized. Confirm soccer broadcast and patio seating."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "five_and_ten",
+      "name": "Five & Ten",
+      "kind": "restaurant",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.fiveandten.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "1073 S Milledge Ave, Athens, GA 30605",
+        "menu_url": "https://www.fiveandten.com/menu",
+        "reservation_url": "https://www.fiveandten.com/",
+        "reservation_provider": "Resy",
+        "reservation_note": "Use official website handoff; outbound Resy URL redirected to a New York city path during research, so verify venue identity.",
+        "features": [
+          "dinner",
+          "Lunch",
+          "Sunday brunch",
+          "seasonal rotating menu reflecting the freshest local ingredients"
+        
+        ],
+        "local_sourcing_note": "October 9, 2026 menu identifies local farms and producers.",
+        "group_gratuity_policy": "October 9 menu states 20% gratuity for tables of eight or more."
+      },
+      "user_tags": [
+        "upscale dining",
+        
+        "slightly higher price point",
+        "fresh high-quality food",
+        "Great place for parents dinner",
+        "Craft cocktails",
+        "Located on Milledge Avenue",
+        "If price is not an issue, this place will have some of the highest quality food money can buy"
+      ],
+      "sources": [
+        {
+          "url": "https://www.fiveandten.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Address and official Resy handoff"
+        },
+        {
+          "url": "https://www.fiveandten.com/menu",
+          "checked_on": "2026-10-15",
+          "supports": "Menu image dated October 9, 2026 visually read; hours are last seating, not closing"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [
+        {
+          "item": "Pan Roasted Halibut",
+          "price_usd": 42,
+          "source_url": "https://www.fiveandten.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck",
+          "menu_date": "2026-10-09"
+        },
+        {
+          "item": "Seared Scallops",
+          "price_usd": 40,
+          "source_url": "https://www.fiveandten.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck",
+          "menu_date": "2026-10-09"
+        },
+        {
+          "item": "7 oz Wagyu Brisket",
+          "price_usd": 52,
+          "source_url": "https://www.fiveandten.com/menu",
+          "checked_on": "2026-10-15",
+          "excludes": [
+            "tax",
+            "tip",
+            "drinks"
+          ],
+          "status": "published_sample_requires_recheck",
+          "menu_date": "2026-10-09"
+        }
+      ],
+      "hours": {
+        "dinner Monday-Thursday": "17:00 opening; last seating 21:00",
+        "dinner Friday-Saturday": "17:00 opening; last seating 21:30",
+        "Sunday brunch": "11:00 opening; last seating 14:00",
+        "Sunday dinner": "17:00 opening; last seating 20:00"
+      },
+      "capacity": null,
+      "dietary_accommodations": {
+        "vegetarian_options_listed": true,
+        "gluten_free_items_labeled": true,
+        "allergy_safety_guaranteed": false,
+        "note": "Dated menu labels some items vegetarian/gluten-free and identifies some allergens; confirm cross-contact."
+      },
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Seasonal menu subject to change. Confirm Resy destination before booking."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "silver_dollar",
+      "name": "Silver Dollar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://silverdollarathens.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "262 College Ave, Athens, GA 30601",
+        "features": [
+          "DJ nightlife",
+          "Packed studetn bar"
+        ],
+        "identity_note": "User confirmed Silver bar means Silver Dollar."
+      },
+      "user_tags": [
+        "popular student bar",
+        "usually crowded after 10:30pm",
+        "Good for dancing",
+        "Good Student bar good to meet people and make friends",
+        "Go early to avoid a long line preferably before 10:30pm",
+        "DJ usually plays house music and popular songs",
+        "DJ on Thursday, Friday and Saturday nights"
+      ],
+      "sources": [
+        {
+          "url": "https://silverdollarathens.com/",
+          "checked_on": "2026-10-15",
+          "supports": "Indexed official site describes DJ nightlife and address; direct fetch timed out"
+        },
+        {
+          "url": "https://business.athensga.com/list/member/the-silver-dollar-bar-13051",
+          "checked_on": "2026-10-15",
+          "supports": "Chamber listing confirms address"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No full current priced drink menu verified.",
+        "Only partial official indexed hours found; exact weekly hours and DJ schedule need confirmation."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "bourbon_cellar",
+      "name": "Bourbon Cellar — beneath Onward Reserve",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "146 E Clayton St, Athens, GA 30601",
+        "features": [
+          "basement bar",
+          "bourbon",
+          "cocktails"
+        ],
+        "location_note": "Beneath Onward Reserve; user originally called this Downward bar."
+      },
+      "user_tags": [
+        "classier and calmer atmosphere, not too loud",
+        "Old Fashioneds and transfusions ",
+        "$10+ drinks, expect expensive quality cocktails not cheap beers"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ajc.com/things-to-do/spirit-of-the-sec-video-series-focuses-on-game-day-cocktails/6GMNWW6A55HOTPSEJ4XTJ55KAQ/",
+          "checked_on": "2026-10-15",
+          "supports": "Reporting identifies Bourbon Cellar beneath Onward Reserve and a signature cocktail"
+        },
+        {
+          "url": "https://www.visitathensga.com/listing/onward-reserve/584/",
+          "checked_on": "2026-10-15",
+          "supports": "Onward Reserve address; retail hours must not be used as bar hours"
+        },
+        {
+          "url": "https://www.waze.com/live-map/directions/united-states/georgia/athens/onward-reserve-bourbon-cellar?to=place.ChIJDTDMqkht9ogRTBE-DL8wLmQ",
+          "checked_on": "2026-10-15",
+          "supports": "Bar-specific address and third-party Thursday-Saturday hours listing"
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No current official priced drinks menu found; specific Old Fashioned/transfusion availability and $10+ estimate unverified.",
+        "Third-party listing shows Thursday-Saturday 20:00-00:00; direct verification needed before scheduling. Do not use clothing-store retail hours."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening and availability",
+        "Current prices, cover charges, tax and tip",
+        "Party size and dietary/accessibility needs"
+      ]
+    },
+    {
+      "id": "toppers",
+      "name": "Toppers International Showbar",
+      "kind": "adult_entertainment_bar",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": null,
+      "record_status": "partial_verified",
+      "last_checked": "2026-10-15",
+      "verified_facts": {
+        "address": "100 N Jackson St, Athens, GA 30601",
+        "features": [
+          "adult entertainment",
+          "bar"
+        ],
+        "operating_status": "operational",
+        "operating_status_note": "User directly confirmed operational on 2026-10-15; this supersedes conflicting directory closure flag. Not independently verified online."
+      },
+      "user_tags": [
+        "strip club",
+        "bar",
+        "wild nights",
+        "not for parents outings"
+      ],
+      "sources": [
+        {
+          "url": "https://toppers.hub.biz/",
+          "checked_on": "2026-10-15",
+          "supports": "Historical directory address: 100 N Jackson Street"
+        },
+        {
+          "url": "https://www.loc8nearme.com/georgia/athens/toppers-international-showbar/3724202/",
+          "checked_on": "2026-10-15",
+          "supports": "Listing says closed"
+        },
+        {
+          "url": "https://tuscl.net/listing/3284",
+          "checked_on": "2026-10-15",
+          "supports": "Adult-venue directory has recent activity, conflicting with closed listing"
+        }
+      ],
+      "price_per_person_usd": null,
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "No current official website, priced drinks menu, cover charge, age-entry policy or hours verified.",
+        "Operating status confirmed by user, not independently verified online."
+      ],
+      "requires_confirmation": [
+        "Date-specific opening, hours and availability",
+        "Current cover charge, drink prices, legal entry age and ID policy",
+        "Accessibility requirements"
+      ],
+      "menu_price_samples": []
+    }
+  ],
+  "research_backlog": [],
+  "data_strategy": "Hybrid: small curated Athens venue index plus optional targeted live verification. No exhaustive manually maintained menu/deal database required.",
+  "scope": {
+    "city": "Athens",
+    "state": "GA",
+    "organizer_count": 1,
+    "lodging": "deferred"
+  },
+  "search_policy": {
+    "max_search_calls_per_session": 2,
+    "total_api_budget_usd": 10,
+    "final_testing_reserve_usd": 2
+  },
+  "usage_notes": [
+    "Same schema and indentation style as VENUE_DATA(1).json; separate supplemental dataset, original unchanged.",
+    "All 17 requested locations are in venues; research_backlog is empty.",
+    "User tags preserve personal descriptions, price impressions and reported specials; they are not independently verified facts.",
+    "Freshman/student crowd tags are atmosphere descriptions and do not establish permission for underage entry or alcohol service.",
+    "Null means unknown; do not infer unavailable features from null.",
+    "Hours, specials, menus, age policies and availability require rechecking for outing date.",
+    "Only priced samples with dated source checks are usable for estimates; no guaranteed per-person totals.",
+    "Menu links may lead to images or ordering platforms. Delivery prices can differ from dine-in prices.",
+    "All 17 requested locations are represented across venues and research_backlog.",
+    "Research for creating this dataset is separate from the original search_policy runtime budget.",
+    "When user descriptions conflict with published information, prioritize the published information and preserve discrepancies only in research_gaps.",
+    "Cali N Tito’s BYOB beer was confirmed by user on October 15, 2026; this is user-provided confirmation, not independent online verification.",
+    "Runtime search_policy is retained for compatibility and governs chatbot sessions, not the research undertaken to create this file.",
+    "Toppers operating status was directly confirmed by user on 2026-10-15, superseding the conflicting third-party closure listing; venue hours, cover and entry rules remain unverified."
+  ]
+}

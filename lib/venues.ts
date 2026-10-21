@@ -1,0 +1,292 @@
+import { readFileSync, statSync } from "node:fs";
+import path from "node:path";
+
+type Source = { url?: string; checked_on?: string; supports?: string };
+type Deal = {
+  name?: string;
+  days?: string[];
+  time_window?: string;
+  price_usd?: number;
+  unit?: string;
+  summary?: string;
+  source_url?: string;
+  checked_on?: string;
+  status?: string;
+  limitations?: string;
+  exclusions?: string[];
+};
+type Sample = {
+  item?: string;
+  price_usd?: number;
+  source_url?: string;
+  checked_on?: string;
+  excludes?: string[];
+  status?: string;
+};
+
+type Venue = {
+  id?: string;
+  name?: string;
+  kind?: string;
+  record_status?: string;
+  last_checked?: string;
+  website_url?: string | null;
+  verified_facts?: Record<string, unknown>;
+  user_tags?: string[];
+  hours?: unknown;
+  deals?: Deal[];
+  events?: Deal[];
+  menu_price_samples?: Sample[];
+  dietary_accommodations?: unknown;
+  research_gaps?: string[];
+  sources?: Source[];
+};
+
+export type VenueCard = {
+  id: string;
+  name: string;
+  kind: string;
+  last_checked: string | null;
+  facts: Record<string, unknown>;
+  hours: unknown;
+  sourced_deals: Deal[];
+  sourced_prices: Sample[];
+  organizer_notes: string[];
+  links: string[];
+  websiteUrl: string | null;
+  sourceUrl: string | null;
+  research_gaps: string[];
+};
+
+const FILES = ["VENUE_DATA.json", "ATHENS_ADDITIONAL_VENUES.json"];
+const ADULT = /\b(toppers|strip club|adult entertainment|showbar)\b/i;
+
+let cached: VenueCard[] | null = null;
+let cachedStamp = "";
+
+function loadVenues(): VenueCard[] {
+  const stamp = FILES.map((file) => {
+    const full = path.join(process.cwd(), file);
+    return `${full}:${statSync(full).mtimeMs}`;
+  }).join("|");
+  if (cached && cachedStamp === stamp) return cached;
+  const cards: VenueCard[] = [];
+  for (const file of FILES) {
+    const parsed = JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8")) as {
+      venues?: Venue[];
+    };
+    for (const venue of parsed.venues ?? []) {
+      const card = toCard(venue);
+      if (card) cards.push(card);
+    }
+  }
+  cached = cards;
+  cachedStamp = stamp;
+  return cards;
+}
+
+function toCard(venue: Venue): VenueCard | null {
+  if (!venue.id || !venue.name || !venue.kind) return null;
+  if (venue.record_status !== "partial_verified" && venue.record_status !== "verified") return null;
+  const facts = { ...(venue.verified_facts ?? {}) };
+  if (Array.isArray(facts.features)) {
+    facts.features = facts.features.filter(
+      (feature) => typeof feature === "string" && !/\$|dollar/i.test(feature),
+    );
+  }
+  const links = [venue.website_url, facts.menu_url, facts.reservation_url, facts.listing_url]
+    .filter((link): link is string => typeof link === "string" && link.startsWith("http"));
+  const sourceUrl = (venue.sources ?? []).find((source) => source.url?.startsWith("http"))?.url ?? null;
+  return {
+    id: venue.id,
+    name: venue.name,
+    kind: venue.kind,
+    last_checked: venue.last_checked ?? null,
+    facts,
+    hours: venue.hours ?? null,
+    sourced_deals: (venue.deals ?? []).filter((deal) => deal.source_url && deal.checked_on),
+    sourced_prices: (venue.menu_price_samples ?? []).filter((sample) => sample.source_url && sample.checked_on),
+    organizer_notes: venue.user_tags ?? [],
+    links,
+    websiteUrl: typeof venue.website_url === "string" && venue.website_url.startsWith("http") ? venue.website_url : null,
+    sourceUrl,
+    research_gaps: (venue.research_gaps ?? []).slice(0, 2),
+  };
+}
+
+function blob(card: VenueCard) {
+  const features = Array.isArray(card.facts.features) ? card.facts.features.join(" ") : "";
+  const cuisine = Array.isArray(card.facts.cuisine) ? card.facts.cuisine.join(" ") : "";
+  return [card.name, card.kind, features, cuisine].join(" ").toLowerCase();
+}
+
+export function selectVenues(userText: string, proposing: boolean): VenueCard[] {
+  if (!proposing) return rankVenues(userText).named.slice(0, 3);
+  return chooseRecommendationVenues(userText);
+}
+
+export function eligibleVenues(userText: string): VenueCard[] {
+  const { pool } = rankVenues(userText);
+  const text = userText.toLowerCase();
+  const filtered = pool.filter((venue) => passesRequest(text, venue));
+  if (filtered.length > 0) return filtered;
+  if (hasHardRequest(text)) return [];
+  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind));
+}
+
+export function resolveVenuePick(raw: unknown, eligible: VenueCard[]): VenueCard[] | null {
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > 3) return null;
+  const picked: VenueCard[] = [];
+  for (const value of raw) {
+    if (typeof value !== "string") return null;
+    const key = value.trim().toLowerCase();
+    const venue = eligible.find((item) => item.id.toLowerCase() === key || item.name.toLowerCase() === key);
+    if (!venue || picked.some((item) => item.id === venue.id)) return null;
+    picked.push(venue);
+  }
+  if (eligible.length >= 2 && picked.length < 2) return null;
+  return picked;
+}
+
+export function textNamesVenue(text: string) {
+  const lower = text.toLowerCase();
+  return loadVenues().some((venue) => lower.includes(venue.name.toLowerCase()));
+}
+
+export function chooseRecommendationVenues(userText: string): VenueCard[] {
+  const { ranked, pool } = rankVenues(userText);
+  const text = userText.toLowerCase();
+  const filtered = pool.filter((venue) => passesRequest(text, venue));
+  if (filtered.length === 0 && hasHardRequest(text)) return [];
+
+  const allowed = new Set(filtered.map((venue) => venue.id));
+  const rankedAllowed = ranked.filter((entry) => allowed.has(entry.venue.id));
+  const strong = rankedAllowed.filter((entry) => entry.score >= 3);
+  if (strong.length >= 3) return strong.slice(0, 3).map((entry) => entry.venue);
+  if (strong.length === 2) return strong.map((entry) => entry.venue);
+  if (strong.length === 1) return [strong[0].venue];
+  const positive = rankedAllowed.filter((entry) => entry.score > 0).slice(0, 2);
+  if (positive.length > 0) return positive.map((entry) => entry.venue);
+  if (hasHardRequest(text)) return filtered.slice(0, 2);
+  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, 2);
+}
+
+function hasHardRequest(text: string) {
+  return /\bdowntown\b|\bmilledge\b/.test(text) || wantsFood(text);
+}
+
+function wantsFood(text: string) {
+  return /\b(restaurant|restaurants|dinner|lunch|brunch|food|meal)\b/.test(text) && !/\bbar\b/.test(text);
+}
+
+function passesRequest(text: string, venue: VenueCard) {
+  if (wantsFood(text) && !servesFood(venue)) return false;
+  if (/\bdowntown\b/.test(text) && areaOf(venue) !== "downtown") return false;
+  if (/\bmilledge\b/.test(text) && areaOf(venue) !== "milledge") return false;
+  return true;
+}
+
+function servesFood(venue: VenueCard) {
+  return /restaurant|cafe|food/.test(venue.kind);
+}
+
+function areaOf(venue: VenueCard) {
+  const address = typeof venue.facts.address === "string" ? venue.facts.address.toLowerCase() : "";
+  if (/milledge/.test(address)) return "milledge";
+  if (/danielsville|\bs lumpkin\b|south lumpkin/.test(address)) return "other";
+  if (/clayton|broad|washington|college ave|\bjackson\b|\bhull\b|\bhancock\b|\bn lumpkin\b|north lumpkin/.test(address)) {
+    return "downtown";
+  }
+  return "other";
+}
+
+function rankVenues(userText: string) {
+  const venues = loadVenues();
+  const text = userText.toLowerCase();
+  const allowAdult = ADULT.test(text);
+  const pool = venues.filter((venue) => allowAdult || venue.kind !== "adult_entertainment_bar");
+  const named = pool.filter((venue) => text.includes(venue.name.toLowerCase()));
+  const ranked = pool
+    .map((venue) => ({ venue, score: scoreVenue(text, blob(venue)) + (named.includes(venue) ? 5 : 0) }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score);
+  return { ranked, named, pool };
+}
+
+export function venuePromptRecord(card: VenueCard) {
+  const facts = { ...card.facts };
+  delete facts.reservation_policy;
+  delete facts.reservation_url;
+  return {
+    id: card.id,
+    name: card.name,
+    kind: card.kind,
+    facts,
+    hours: card.hours,
+    sourced_deals: card.sourced_deals,
+    sourced_prices: card.sourced_prices,
+    organizer_notes: card.organizer_notes,
+  };
+}
+
+const CUISINE_HINTS: Record<string, string[]> = {
+  mexican: ["mexican", "taco", "tex-mex"],
+  taco: ["taco", "mexican", "tex-mex"],
+  tacos: ["taco", "mexican", "tex-mex"],
+  italian: ["italian"],
+  sushi: ["sushi", "japanese", "hibachi"],
+  japanese: ["japanese", "sushi", "hibachi"],
+  southern: ["southern"],
+  seafood: ["seafood", "coastal"],
+};
+
+const SCORE_SKIP = new Set([
+  "want",
+  "with",
+  "that",
+  "this",
+  "from",
+  "have",
+  "just",
+  "like",
+  "some",
+  "very",
+  "good",
+  "place",
+  "going",
+  "friends",
+  "friday",
+  "people",
+  "located",
+  "somewhere",
+  "downtown",
+  "restaurant",
+  "restaurants",
+  "dinner",
+  "lunch",
+  "brunch",
+  "food",
+  "meal",
+  "athens",
+  "georgia",
+  "night",
+  "your",
+  "about",
+  "thinking",
+  "make",
+  "plan",
+  "help",
+]);
+
+function scoreVenue(text: string, haystack: string) {
+  const words = new Set(text.match(/[a-z0-9&']+/g) ?? []);
+  let score = 0;
+  for (const word of words) {
+    if (word.length < 4 || SCORE_SKIP.has(word)) continue;
+    if (haystack.includes(word)) score += 1;
+    for (const hint of CUISINE_HINTS[word] ?? []) {
+      if (haystack.includes(hint)) score += 3;
+    }
+  }
+  return score;
+}

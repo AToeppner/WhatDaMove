@@ -1,0 +1,115 @@
+import type { PlanningState } from "@/lib/planning-state";
+import { BLOCKED_REPLY } from "@/lib/reply-guard";
+import type { VenueCard } from "@/lib/venues";
+
+export type RecommendationCard = {
+  name: string;
+  bridge: string | null;
+  description: string;
+  features: string[];
+  address: string | null;
+  href: string | null;
+  linkLabel: "Website" | "Source" | null;
+};
+
+export function recommendationBridge(index: number, names: string[]) {
+  if (index === 1 && names[0] && names[1]) {
+    return `If ${names[0]} doesn’t sound like the move to you, try ${names[1]}.`;
+  }
+  if (index >= 2 && names[index]) {
+    return `If neither of those is the move, try ${names[index]}.`;
+  }
+  return null;
+}
+
+export function proposalLead(state: PlanningState) {
+  const parts: string[] = [];
+  if (state.dateText && state.resolvedDate) parts.push(`${state.dateText}, ${spokenDate(state.resolvedDate)}`);
+  else if (state.dateText) parts.push(state.dateText);
+  if (state.timeText) parts.push(state.timeText);
+  if (state.partySize) parts.push(`${state.partySize} people`);
+  if (state.company) parts.push(`with your ${state.company}`);
+  if (parts.length === 0) return null;
+  return `For ${parts.join(", ")}.`;
+}
+
+export function applySpokenBridges(cards: RecommendationCard[], bridges: unknown) {
+  if (!Array.isArray(bridges)) return cards;
+  return cards.map((card, index) => {
+    if (index === 0) return card;
+    const spoken = bridges[index - 1];
+    if (typeof spoken !== "string" || !bridgeFits(spoken, cards, index)) return card;
+    return { ...card, bridge: spoken.trim() };
+  });
+}
+
+function bridgeFits(spoken: string, cards: RecommendationCard[], index: number) {
+  if (BLOCKED_REPLY.test(spoken) || spoken.includes("?")) return false;
+  const text = spoken.toLowerCase();
+  if (!text.includes(cards[index].name.toLowerCase())) return false;
+  if (index === 1 && !text.includes(cards[0].name.toLowerCase())) return false;
+  return true;
+}
+
+export function assembleRecommendations(venues: VenueCard[], _state: PlanningState): RecommendationCard[] {
+  const names = venues.map((venue) => venue.name);
+  return venues.map((venue, index) => {
+    const href = venue.websiteUrl ?? publicLink(venue) ?? venue.sourceUrl;
+    return {
+      name: venue.name,
+      bridge: recommendationBridge(index, names),
+      description: descriptionFromNotes(venue.organizer_notes),
+      features: featureList(venue),
+      address: typeof venue.facts.address === "string" ? venue.facts.address : null,
+      href,
+      linkLabel: href ? (venue.websiteUrl ? "Website" : "Source") : null,
+    };
+  });
+}
+
+export function recommendationTranscript(card: RecommendationCard) {
+  const features = card.features.length > 0 ? `Features: ${card.features.join(", ")}` : null;
+  const address = card.address ? `Address: ${card.address}` : null;
+  return [card.bridge, card.name, card.description, features, address, card.href].filter(Boolean).join("\n");
+}
+
+function descriptionFromNotes(notes: string[]) {
+  const sentences = notes.map(cleanNote).filter((note) => note.length > 0).map(asSentence);
+  return [...new Set(sentences)].join(" ");
+}
+
+function cleanNote(note: string) {
+  return note
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.]+$/, "");
+}
+
+function asSentence(note: string) {
+  const cased = note.charAt(0).toUpperCase() + note.slice(1);
+  return /[.!?]$/.test(cased) ? cased : `${cased}.`;
+}
+
+function featureList(venue: VenueCard) {
+  if (!Array.isArray(venue.facts.features)) return [];
+  return venue.facts.features
+    .filter((feature): feature is string => typeof feature === "string" && feature.trim().length > 0)
+    .map((feature) => feature.trim())
+    .map((feature) => feature.charAt(0).toUpperCase() + feature.slice(1));
+}
+
+function publicLink(venue: VenueCard) {
+  return venue.links.find((link) => !/reserv/i.test(link)) ?? null;
+}
+
+function spokenDate(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return iso;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, day)));
+}
