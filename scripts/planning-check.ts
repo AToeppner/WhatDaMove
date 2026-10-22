@@ -192,7 +192,7 @@ const numeric = extractPlanningState([{ role: "user", content: "Dinner on 10/18/
 check("numeric date", numeric.resolvedDate, "2026-10-18");
 
 const downtown = chooseRecommendationVenues("I want a restaurant located downtown");
-check("downtown has matches", downtown.length > 0, true);
+check("downtown offers three", downtown.length, 3);
 check(
   "downtown stays off milledge",
   downtown.every((venue) => !String(venue.facts.address).toLowerCase().includes("milledge")),
@@ -206,7 +206,7 @@ check(
 const mexican = chooseRecommendationVenues("Dinner with my family, Mexican tacos");
 check("mexican has three", mexican.length, 3);
 const vague = chooseRecommendationVenues("I want to go out with my friends");
-check("vague stays at two or fewer", vague.length <= 2, true);
+check("vague offers three", vague.length, 3);
 const names = mexican.map((venue) => venue.name);
 check(
   "second bridge",
@@ -324,10 +324,11 @@ check(
   true,
 );
 check("rejected id is dropped", resolveVenuePick(["not_a_place", downtownPool[0]?.id], downtownPool), null);
+check("two ids are not enough when three fit", resolveVenuePick([downtownPool[1]?.id, downtownPool[0]?.id], downtownPool), null);
 check(
   "luna order is kept",
-  resolveVenuePick([downtownPool[1]?.id, downtownPool[0]?.id], downtownPool)?.map((venue) => venue.id),
-  [downtownPool[1]?.id, downtownPool[0]?.id],
+  resolveVenuePick([downtownPool[2]?.id, downtownPool[0]?.id, downtownPool[1]?.id], downtownPool)?.map((venue) => venue.id),
+  [downtownPool[2]?.id, downtownPool[0]?.id, downtownPool[1]?.id],
 );
 check(
   "price question must offer the tiers",

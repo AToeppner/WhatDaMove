@@ -144,7 +144,8 @@ export function resolveVenuePick(raw: unknown, eligible: VenueCard[]): VenueCard
     if (!venue || picked.some((item) => item.id === venue.id)) return null;
     picked.push(venue);
   }
-  if (eligible.length >= 2 && picked.length < 2) return null;
+  const needed = Math.min(3, eligible.length);
+  if (picked.length !== needed) return null;
   return picked;
 }
 
@@ -161,14 +162,9 @@ export function chooseRecommendationVenues(userText: string): VenueCard[] {
 
   const allowed = new Set(filtered.map((venue) => venue.id));
   const rankedAllowed = ranked.filter((entry) => allowed.has(entry.venue.id));
-  const strong = rankedAllowed.filter((entry) => entry.score >= 3);
-  if (strong.length >= 3) return strong.slice(0, 3).map((entry) => entry.venue);
-  if (strong.length === 2) return strong.map((entry) => entry.venue);
-  if (strong.length === 1) return [strong[0].venue];
-  const positive = rankedAllowed.filter((entry) => entry.score > 0).slice(0, 2);
-  if (positive.length > 0) return positive.map((entry) => entry.venue);
-  if (hasHardRequest(text)) return filtered.slice(0, 2);
-  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, 2);
+  if (rankedAllowed.length > 0) return rankedAllowed.slice(0, 3).map((entry) => entry.venue);
+  if (hasHardRequest(text)) return filtered.slice(0, 3);
+  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, 3);
 }
 
 function hasHardRequest(text: string) {

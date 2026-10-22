@@ -1,0 +1,11 @@
+---
+description: Ask for clarification when a request is unclear before making a change
+alwaysApply: true
+---
+
+# Ask before an unclear change
+
+When a request can reasonably mean more than one action, ask which one they want before editing files, publishing, or running a command. A clear request can proceed.
+
+- "Make it better" asks what should change.
+- "Show three venue cards" proceeds.
