@@ -10,12 +10,18 @@ export type { ChatTurn };
 
 export type AskFor = "date" | "party" | "outing" | "budget" | PreferenceAsk;
 
+export type Revision = "ask" | "probe" | "narrow" | "keep" | null;
+
+export const DISLIKE_QUESTION =
+  "I'm sorry to hear that, let me know what don't you like about my recommendations and I can recommend you something else.";
+
 export type TurnDecision = {
   mode: "propose" | "ask";
   userTurns: number;
   descriptorCount: number;
   askFor: AskFor | null;
   choices: AskFor[];
+  revision: Revision;
   state: PlanningState;
 };
 
@@ -34,30 +40,95 @@ export function decideTurn(messages: ChatTurn[], now = new Date()): TurnDecision
     state.budgetAmount,
   ].filter((value) => value !== null).length;
 
+  const revision = nextRevision(messages);
+  if (revision === "ask" || revision === "keep" || revision === "probe") {
+    return { mode: "ask", userTurns, descriptorCount, askFor: null, choices: [], revision, state };
+  }
+  if (revision === "narrow") {
+    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision, state };
+  }
+
   if (userTurns >= 5) {
-    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], state };
+    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
   }
 
   const required = nextRequired(state, messages);
-  if (required) return { mode: "ask", userTurns, descriptorCount, askFor: required, choices: [required], state };
+  if (required) return { mode: "ask", userTurns, descriptorCount, askFor: required, choices: [required], revision: null, state };
   if (!dateIsSpecific(state) || state.partySize === null) {
-    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], state };
+    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
   }
 
   if (!outingKnown(state)) {
     const lastAssistant = [...messages].reverse().find((message) => message.role === "assistant");
     if (!lastAssistant || !alreadyAsked(lastAssistant.content, "outing")) {
-      return { mode: "ask", userTurns, descriptorCount, askFor: "outing", choices: ["outing"], state };
+      return { mode: "ask", userTurns, descriptorCount, askFor: "outing", choices: ["outing"], revision: null, state };
     }
-    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], state };
+    return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
   }
 
   const choices = openPreferences(state, messages);
   if (choices.length > 0 && preferenceCount(messages) < 2) {
     const askFor = choices[userTurns % choices.length];
-    return { mode: "ask", userTurns, descriptorCount, askFor, choices, state };
+    return { mode: "ask", userTurns, descriptorCount, askFor, choices, revision: null, state };
   }
-  return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], state };
+  return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
+}
+
+function nextRevision(messages: ChatTurn[]): Revision {
+  if (!proposalShown(messages)) return null;
+  const lastUser = [...messages].reverse().find((message) => message.role === "user");
+  if (!lastUser) return null;
+  const text = lastUser.content;
+  if (acceptsPlan(text)) return "keep";
+  const asked = messages.some((message) => message.role === "assistant" && message.content.includes(DISLIKE_QUESTION));
+  if (!asked && expressesDislike(text)) return "ask";
+  if (!asked) return null;
+  const quota = hasNarrowingDetail(feedbackText(messages)) ? 1 : 2;
+  if (revisionQuestionsAsked(messages) < quota) return "probe";
+  return "narrow";
+}
+
+function feedbackText(messages: ChatTurn[]) {
+  const start = messages.findIndex((message) => message.role === "assistant" && proposalMessage(message.content));
+  return messages
+    .slice(start + 1)
+    .filter((message) => message.role === "user")
+    .map((message) => message.content)
+    .join("\n");
+}
+
+function revisionQuestionsAsked(messages: ChatTurn[]) {
+  const start = messages.findIndex((message) => message.role === "assistant" && message.content.includes(DISLIKE_QUESTION));
+  if (start < 0) return 0;
+  return messages.slice(start + 1).filter((message) => message.role === "assistant" && message.content.includes("?")).length;
+}
+
+function expressesDislike(text: string) {
+  return (
+    /\b(don'?t like|do not like|not a fan|none of (?:these|them|those)|something else|no thanks|not the move|not feeling|not for (?:me|us))\b/i.test(
+      text,
+    ) || /^(no|nah|nope)\b/i.test(text.trim())
+  );
+}
+
+function proposalMessage(content: string) {
+  return /doesn.t sound like the move|\nAddress:/i.test(content);
+}
+
+function proposalShown(messages: ChatTurn[]) {
+  return messages.some((message) => message.role === "assistant" && proposalMessage(message.content));
+}
+
+function acceptsPlan(text: string) {
+  return /\b(sounds good|sounds great|perfect|love (?:it|them|that|the)|let'?s (?:do|go)|we(?:'ll| will) (?:take|go)|that works|go with)\b/i.test(
+    text,
+  );
+}
+
+function hasNarrowingDetail(text: string) {
+  return /\b(cheap|expensive|budget|upscale|fancy|quiet|loud|lively|crowded|downtown|milledge|normaltown|patio|indoors|mexican|sushi|pizza|southern|cocktails|draft|sit-down|casual|closer)\b/i.test(
+    text,
+  );
 }
 
 function nextRequired(state: PlanningState, messages: ChatTurn[]): AskFor | null {

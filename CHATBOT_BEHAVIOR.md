@@ -53,6 +53,8 @@ Make the options meaningfully different. If only one or two fit, present them an
 ## Recommendation layout — confirmed October 19, 2026
 Follow-up questions stay in normal chat bubbles. A proposal shows three venue cards when three venues fit. If the list has only one or two matches, show those and do not invent another. Each card is visually separate from chat bubbles and from the other cards. The second card starts with “If {first} doesn’t sound like the move to you, try {second}.” A third starts with “If neither of those is the move, try {third}.” A card shows the venue name, a short description from the organizer’s notes, the verified feature list, the address, and a website or source link. Unverified prices stay in the description. Do not mention bookings, reservations, calling ahead, or live availability.
 
+After the cards, a plain rejection gets: “I'm sorry to hear that, let me know what don't you like about my recommendations and I can recommend you something else.” Luna then asks one narrowing question when the reply already includes a preference, or two when it does not. The next recommendation is one different place.
+
 ## Core intents
 Plan an outing; coordinate availability; revise/finalize a plan. Weekend planning is deferred; the initial app supports Athens outings only. Answer capability questions honestly.
 

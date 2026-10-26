@@ -1,4 +1,4 @@
-import { decideTurn } from "@/lib/readiness";
+import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
 import { applySpokenBridges, assembleRecommendations, recommendationBridge } from "@/lib/recommendations";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
@@ -344,6 +344,60 @@ check(
   ),
   true,
 );
+
+const shown = [
+  { role: "user" as const, content: "Dinner on Friday for 4 friends" },
+  { role: "assistant" as const, content: "If Place A doesn’t sound like the move to you, try Place B." },
+];
+const rejected = decideTurn([...shown, { role: "user", content: "I don't like those" }], now);
+check("bare rejection asks what they dislike", rejected.revision, "ask");
+const detailed = decideTurn(
+  [...shown, { role: "user", content: "I don't like those, too loud and too expensive" }],
+  now,
+);
+check("detailed rejection still starts with the apology", detailed.revision, "ask");
+const afterApology = [
+  ...shown,
+  { role: "user" as const, content: "I don't like those" },
+  { role: "assistant" as const, content: DISLIKE_QUESTION },
+  { role: "user" as const, content: "They're just not it" },
+];
+check("basic dislike gets a first follow-up", decideTurn(afterApology, now).revision, "probe");
+check(
+  "basic dislike gets a second follow-up",
+  decideTurn(
+    [...afterApology, { role: "assistant", content: "Do you want somewhere quieter?" }, { role: "user", content: "Sure" }],
+    now,
+  ).revision,
+  "probe",
+);
+check(
+  "two follow-ups then one new place",
+  decideTurn(
+    [
+      ...afterApology,
+      { role: "assistant", content: "Do you want somewhere quieter?" },
+      { role: "user", content: "Sure" },
+      { role: "assistant", content: "Want to stay downtown?" },
+      { role: "user", content: "Yes" },
+    ],
+    now,
+  ).revision,
+  "narrow",
+);
+const rich = [
+  ...shown,
+  { role: "user" as const, content: "I don't like those, too loud and too expensive" },
+  { role: "assistant" as const, content: DISLIKE_QUESTION },
+  { role: "user" as const, content: "Quieter and cheaper." },
+];
+check("detailed dislike gets one follow-up", decideTurn(rich, now).revision, "probe");
+check(
+  "one follow-up is enough when they already explained",
+  decideTurn([...rich, { role: "assistant", content: "Downtown or anywhere?" }, { role: "user", content: "Downtown" }], now).revision,
+  "narrow",
+);
+check("a liked plan stays", decideTurn([...shown, { role: "user", content: "Sounds good" }], now).revision, "keep");
 
 if (failures.length > 0) {
   console.error(failures.join("\n\n"));

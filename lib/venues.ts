@@ -125,16 +125,28 @@ export function selectVenues(userText: string, proposing: boolean): VenueCard[] 
   return chooseRecommendationVenues(userText);
 }
 
-export function eligibleVenues(userText: string): VenueCard[] {
+export function eligibleVenues(userText: string, exclude: string[] = []): VenueCard[] {
   const { pool } = rankVenues(userText);
   const text = userText.toLowerCase();
-  const filtered = pool.filter((venue) => passesRequest(text, venue));
+  const skipped = new Set(exclude.map((name) => name.toLowerCase()));
+  const available = pool.filter((venue) => !skipped.has(venue.name.toLowerCase()));
+  const filtered = available.filter((venue) => passesRequest(text, venue));
   if (filtered.length > 0) return filtered;
   if (hasHardRequest(text)) return [];
-  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind));
+  return available.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind));
 }
 
-export function resolveVenuePick(raw: unknown, eligible: VenueCard[]): VenueCard[] | null {
+export function offeredVenueNames(messages: Array<{ role: string; content: string }>) {
+  const assistant = messages
+    .filter((message) => message.role === "assistant")
+    .map((message) => message.content.toLowerCase())
+    .join("\n");
+  return loadVenues()
+    .filter((venue) => assistant.includes(venue.name.toLowerCase()))
+    .map((venue) => venue.name);
+}
+
+export function resolveVenuePick(raw: unknown, eligible: VenueCard[], needed?: number): VenueCard[] | null {
   if (!Array.isArray(raw) || raw.length < 1 || raw.length > 3) return null;
   const picked: VenueCard[] = [];
   for (const value of raw) {
@@ -144,8 +156,8 @@ export function resolveVenuePick(raw: unknown, eligible: VenueCard[]): VenueCard
     if (!venue || picked.some((item) => item.id === venue.id)) return null;
     picked.push(venue);
   }
-  const needed = Math.min(3, eligible.length);
-  if (picked.length !== needed) return null;
+  const count = needed ?? Math.min(3, eligible.length);
+  if (picked.length !== count) return null;
   return picked;
 }
 
@@ -154,17 +166,23 @@ export function textNamesVenue(text: string) {
   return loadVenues().some((venue) => lower.includes(venue.name.toLowerCase()));
 }
 
-export function chooseRecommendationVenues(userText: string): VenueCard[] {
+export function chooseRecommendationVenues(
+  userText: string,
+  options: { limit?: number; exclude?: string[] } = {},
+): VenueCard[] {
+  const limit = options.limit ?? 3;
   const { ranked, pool } = rankVenues(userText);
   const text = userText.toLowerCase();
-  const filtered = pool.filter((venue) => passesRequest(text, venue));
+  const skipped = new Set((options.exclude ?? []).map((name) => name.toLowerCase()));
+  const available = pool.filter((venue) => !skipped.has(venue.name.toLowerCase()));
+  const filtered = available.filter((venue) => passesRequest(text, venue));
   if (filtered.length === 0 && hasHardRequest(text)) return [];
 
   const allowed = new Set(filtered.map((venue) => venue.id));
   const rankedAllowed = ranked.filter((entry) => allowed.has(entry.venue.id));
-  if (rankedAllowed.length > 0) return rankedAllowed.slice(0, 3).map((entry) => entry.venue);
-  if (hasHardRequest(text)) return filtered.slice(0, 3);
-  return pool.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, 3);
+  if (rankedAllowed.length > 0) return rankedAllowed.slice(0, limit).map((entry) => entry.venue);
+  if (hasHardRequest(text)) return filtered.slice(0, limit);
+  return available.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, limit);
 }
 
 function hasHardRequest(text: string) {
