@@ -1,6 +1,6 @@
 import type { PlanningState } from "@/lib/planning-state";
 import { BLOCKED_REPLY } from "@/lib/reply-guard";
-import type { VenueCard } from "@/lib/venues";
+import { dealsForPlan, type VenueCard } from "@/lib/venues";
 
 export type RecommendationCard = {
   name: string;
@@ -51,14 +51,14 @@ function bridgeFits(spoken: string, cards: RecommendationCard[], index: number) 
   return true;
 }
 
-export function assembleRecommendations(venues: VenueCard[], _state: PlanningState): RecommendationCard[] {
+export function assembleRecommendations(venues: VenueCard[], state: PlanningState, userText = ""): RecommendationCard[] {
   const names = venues.map((venue) => venue.name);
   return venues.map((venue, index) => {
     const href = venue.websiteUrl ?? publicLink(venue) ?? venue.sourceUrl;
     return {
       name: venue.name,
       bridge: recommendationBridge(index, names),
-      description: descriptionFromNotes(venue.organizer_notes),
+      description: [descriptionFromNotes(venue.organizer_notes), dealLine(venue, state, userText)].filter(Boolean).join(" "),
       features: featureList(venue),
       address: typeof venue.facts.address === "string" ? venue.facts.address : null,
       href,
@@ -76,6 +76,26 @@ export function recommendationTranscript(card: RecommendationCard) {
 function descriptionFromNotes(notes: string[]) {
   const sentences = notes.map(cleanNote).filter((note) => note.length > 0).map(asSentence);
   return [...new Set(sentences)].join(" ");
+}
+
+function dealLine(venue: VenueCard, state: PlanningState, userText: string) {
+  const posted = venue.sourced_deals.filter((deal) => deal.source_url?.includes("athensupdate") && deal.summary);
+  if (posted.length === 0) return "";
+  const today = state.resolvedDate ? dealsForPlan(venue, state.resolvedDate, userText) : [];
+  const match = today.find((deal) => posted.includes(deal));
+  if (match) {
+    const when = match.time_window ? ` (${match.time_window})` : "";
+    return `${match.days?.[0] ?? "Posted"} special${when}: ${asSentence((match.summary ?? "").trim())} Posted by @athensupdate in Oct 2026; specials can change.`;
+  }
+  const days = [...new Set(posted.filter((deal) => deal.status !== "gameday_only").flatMap((deal) => deal.days ?? []))];
+  return days.length > 0 ? `@athensupdate has posted specials here on ${listDays(days)}.` : "";
+}
+
+function listDays(days: string[]) {
+  const order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const sorted = [...days].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((day) => `${day}s`);
+  if (sorted.length <= 2) return sorted.join(" and ");
+  return `${sorted.slice(0, -1).join(", ")}, and ${sorted[sorted.length - 1]}`;
 }
 
 function cleanNote(note: string) {

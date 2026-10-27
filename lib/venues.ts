@@ -4,6 +4,7 @@ import path from "node:path";
 type Source = { url?: string; checked_on?: string; supports?: string };
 type Deal = {
   name?: string;
+  source_name?: string;
   days?: string[];
   time_window?: string;
   price_usd?: number;
@@ -29,6 +30,7 @@ type Venue = {
   name?: string;
   kind?: string;
   record_status?: string;
+  deals_only?: boolean;
   last_checked?: string;
   website_url?: string | null;
   verified_facts?: Record<string, unknown>;
@@ -58,7 +60,8 @@ export type VenueCard = {
   research_gaps: string[];
 };
 
-const FILES = ["VENUE_DATA.json", "ATHENS_ADDITIONAL_VENUES.json"];
+const FILES = ["VENUE_DATA.json", "ATHENS_ADDITIONAL_VENUES.json", "ATHENS_BAR_DEALS.json"];
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const ADULT = /\b(toppers|strip club|adult entertainment|showbar)\b/i;
 
 let cached: VenueCard[] | null = null;
@@ -77,7 +80,10 @@ function loadVenues(): VenueCard[] {
     };
     for (const venue of parsed.venues ?? []) {
       const card = toCard(venue);
-      if (card) cards.push(card);
+      if (!card) continue;
+      const existing = cards.find((item) => item.id === card.id);
+      if (existing) existing.sourced_deals.push(...card.sourced_deals);
+      else if (!venue.deals_only) cards.push(card);
     }
   }
   cached = cards;
@@ -219,7 +225,14 @@ function rankVenues(userText: string) {
   const text = userText.toLowerCase();
   const allowAdult = ADULT.test(text);
   const pool = venues.filter((venue) => allowAdult || venue.kind !== "adult_entertainment_bar");
-  const named = pool.filter((venue) => text.includes(venue.name.toLowerCase()));
+  const mentioned = pool.filter((venue) => text.includes(venue.name.toLowerCase()));
+  // "Bourbon Cellar" also contains the bar name "Bourbon"; keep only the longer match.
+  const named = mentioned.filter(
+    (venue) =>
+      !mentioned.some(
+        (other) => other !== venue && other.name.toLowerCase().includes(venue.name.toLowerCase()),
+      ),
+  );
   const ranked = pool
     .map((venue) => ({ venue, score: scoreVenue(text, blob(venue)) + (named.includes(venue) ? 5 : 0) }))
     .filter((entry) => entry.score > 0)
@@ -227,7 +240,15 @@ function rankVenues(userText: string) {
   return { ranked, named, pool };
 }
 
-export function venuePromptRecord(card: VenueCard) {
+export function dealsForPlan(card: VenueCard, isoDate: string | null, userText = "") {
+  const gameday = /\bgame ?day\b|\bgame\b|\bdawgs\b/i.test(userText);
+  const day = isoDate ? WEEKDAYS[new Date(`${isoDate}T12:00:00Z`).getUTCDay()] : null;
+  return card.sourced_deals.filter(
+    (deal) => (!day || !deal.days || deal.days.includes(day)) && (gameday || deal.status !== "gameday_only"),
+  );
+}
+
+export function venuePromptRecord(card: VenueCard, isoDate: string | null = null, userText = "") {
   const facts = { ...card.facts };
   delete facts.reservation_policy;
   delete facts.reservation_url;
@@ -237,7 +258,7 @@ export function venuePromptRecord(card: VenueCard) {
     kind: card.kind,
     facts,
     hours: card.hours,
-    sourced_deals: card.sourced_deals,
+    sourced_deals: dealsForPlan(card, isoDate, userText),
     sourced_prices: card.sourced_prices,
     organizer_notes: card.organizer_notes,
   };
