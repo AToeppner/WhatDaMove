@@ -253,7 +253,7 @@ export function heardPhrase(state: PlanningState) {
   return chunks.length > 0 ? chunks.join(" ") : null;
 }
 
-export const ACKNOWLEDGEMENTS = ["Got it", "Understood", "Sounds great", "Perfect", "Noted"] as const;
+export const ACKNOWLEDGEMENTS = ["Ok", "Got it", "Sounds good", "Perfect", "Noted"] as const;
 
 function acknowledgement(heard: string, turn: number) {
   let hash = 0;
@@ -282,5 +282,6 @@ export function composeFollowUp(
           : "What kind of outing do you want: dinner, drinks, or something else?";
   const heard = heardPhrase(state);
   if (!heard) return question;
-  return `${acknowledgement(heard, turn)}, you want ${heard}. ${question}`;
+  // Short acknowledgement only; repeating the plan back made replies long in pilot feedback.
+  return `${acknowledgement(heard, turn)}, ${question.charAt(0).toLowerCase()}${question.slice(1)}`;
 }

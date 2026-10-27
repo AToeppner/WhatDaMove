@@ -196,7 +196,11 @@ function preferenceKnown(topic: PreferenceAsk, state: PlanningState, userText: s
   if (topic === "cuisine") return state.cuisine !== null;
   if (topic === "service") return /\b(sit-down|sit down|casual)\b/i.test(userText);
   if (topic === "room") return /\b(quiet|lively|crowded)\b/i.test(userText);
-  if (topic === "drinks") return /\b(cocktails?|draft|bourbon|wine|beers?|main move)\b/i.test(userText);
+  if (topic === "drinks") {
+    return /\b(cocktails?|martinis?|draft|drafts|bourbon|whiske?y|tequila|wine|beers?|wells?|shots?|margs?|margaritas?|seltzers?|pitchers?|mimosas?|cheap drinks|fancy drinks|nice drinks|dive bar)\b/i.test(
+      userText,
+    );
+  }
   if (topic === "patio") return /\b(patio|indoors)\b/i.test(userText);
   return /\b(pool|darts|sports|board games|live music|just the meal)\b/i.test(userText);
 }
