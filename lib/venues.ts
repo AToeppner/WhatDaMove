@@ -191,6 +191,10 @@ export function chooseRecommendationVenues(
   return available.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind)).slice(0, limit);
 }
 
+function spokenName(name: string) {
+  return name.toLowerCase().split(/\s+[—–-]\s+/)[0].trim();
+}
+
 function hasHardRequest(text: string) {
   return /\bdowntown\b|\bmilledge\b/.test(text) || wantsFood(text);
 }
@@ -225,13 +229,15 @@ function rankVenues(userText: string) {
   const text = userText.toLowerCase();
   const allowAdult = ADULT.test(text);
   const pool = venues.filter((venue) => allowAdult || venue.kind !== "adult_entertainment_bar");
-  const mentioned = pool.filter((venue) => text.includes(venue.name.toLowerCase()));
+  const mentioned = pool.filter((venue) => text.includes(spokenName(venue.name)));
   // "Bourbon Cellar" also contains the bar name "Bourbon"; keep only the longer match.
   const named = mentioned.filter(
     (venue) =>
-      !mentioned.some(
-        (other) => other !== venue && other.name.toLowerCase().includes(venue.name.toLowerCase()),
-      ),
+      !mentioned.some((other) => {
+        const longer = spokenName(other.name);
+        const shorter = spokenName(venue.name);
+        return other !== venue && longer.length > shorter.length && longer.includes(shorter);
+      }),
   );
   const ranked = pool
     .map((venue) => ({ venue, score: scoreVenue(text, blob(venue)) + (named.includes(venue) ? 5 : 0) }))

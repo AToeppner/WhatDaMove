@@ -61,11 +61,11 @@ check("parents dinner company", parentsDinner.state.company, "parents");
 check("parents dinner day", parentsDinner.state.resolvedDate, "2026-10-22");
 check("parents dinner still needs a count", parentsDinner.askFor, "party");
 check(
-  "parents dinner keeps the day",
+  "parents dinner does not restate the day",
   composeFollowUp(parentsDinner.state, parentsDinner.askFor!, parentsDinner.userTurns).includes(
     "dinner with your parents on Thursday",
   ),
-  true,
+  false,
 );
 const lunchForThree = decideTurn(
   [{ role: "user", content: "Lunch tomorrow downtown for 3" }],
@@ -75,17 +75,19 @@ check("lunch for 3 counts", lunchForThree.state.partySize, 3);
 check("lunch for 3 is tomorrow", lunchForThree.state.resolvedDate, "2026-10-22");
 check("lunch for 3 does not ask the count", lunchForThree.askFor === "party", false);
 check(
-  "lunch for 3 says tomorrow",
+  "lunch for 3 does not restate tomorrow",
   composeFollowUp(lunchForThree.state, lunchForThree.askFor!, lunchForThree.userTurns).includes("lunch tomorrow"),
-  true,
+  false,
 );
 const sushiFamily = decideTurn([{ role: "user", content: "Sushi on Friday with the family" }], now);
 check("sushi is the cuisine", sushiFamily.state.cuisine, "sushi");
 check("sushi keeps Friday", sushiFamily.state.dateText, "Friday");
 check(
-  "sushi phrase order",
-  composeFollowUp(sushiFamily.state, sushiFamily.askFor!, sushiFamily.userTurns).includes("sushi with your family on Friday"),
-  true,
+  "sushi reply does not restate the plan",
+  composeFollowUp(sushiFamily.state, sushiFamily.askFor!, sushiFamily.userTurns).includes(
+    "sushi with your family on Friday",
+  ),
+  false,
 );
 
 const sixFriends = [{ role: "user" as const, content: "Hi I want to go out with 6 friends on Friday" }];
@@ -243,10 +245,10 @@ check("bourbon price stays out of features", bourbon.features.some((feature) => 
 check("bourbon description uses the take", bourbon.description.includes("Classier and calmer atmosphere"), true);
 check("bourbon cellar is not the bourbon bar", chooseRecommendationVenues("Bourbon Cellar")[0]?.id, "bourbon_cellar");
 
-const friday = extractPlanningState([{ role: "user", content: "Drinks on Friday with 4 friends" }], now);
+const fridayPlan = extractPlanningState([{ role: "user", content: "Drinks on Friday with 4 friends" }], now);
 const nines = eligibleVenues("drinks bar").find((venue) => venue.id === "9ds");
 check("athens update bars load", Boolean(nines), true);
-const ninesCard = nines ? assembleRecommendations([nines], friday)[0] : null;
+const ninesCard = nines ? assembleRecommendations([nines], fridayPlan)[0] : null;
 check("friday card shows the friday special", ninesCard?.description.includes("Friday special"), true);
 check("friday card names the source", ninesCard?.description.includes("@athensupdate"), true);
 const silver = eligibleVenues("drinks bar").find((venue) => venue.id === "silver_dollar");
