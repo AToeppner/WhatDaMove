@@ -22,9 +22,9 @@ import {
   venuePromptRecord,
 } from "@/lib/venues";
 
-const QUESTION_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The known plan was already taken from the organizer's messages. Write one short reply in your own words. Acknowledge what is already known. Ask exactly one question about a fact that is still missing. If the day, night, party size, or kind of outing is already in the known plan, do not ask for it. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue. Put the reply in the reply field.`;
+const QUESTION_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The known plan was already taken from the organizer's messages. Write one short reply in your own words. Start with a brief acknowledgement such as \"Ok\" or \"Got it\", and do not repeat back what the organizer already said. Ask exactly one question about a fact that is still missing. If the day, night, party size, or kind of outing is already in the known plan, do not ask for it. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue. Put the reply in the reply field.`;
 
-const PREFERENCE_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. Acknowledge what is already known in one short clause. Then ask exactly one allowed question, copying that question unchanged. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue.`;
+const PREFERENCE_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. Start with a brief acknowledgement such as \"Ok\" or \"Got it\" and do not repeat back what the organizer already said. Then ask exactly one allowed question, copying that question unchanged. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue.`;
 
 const QUESTION_FOCUS: Record<"date" | "party" | "outing" | "budget", string> = {
   date: "Ask what day they are going. If they said this weekend or next weekend, ask whether they mean Saturday or Sunday.",
@@ -33,13 +33,13 @@ const QUESTION_FOCUS: Record<"date" | "party" | "outing" | "budget", string> = {
   budget: "Ask whether the dollar amount is per person or for the whole group.",
 };
 
-const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
 const NARROW_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
 function preferencePrompt(choices: AskFor[], company: string | null) {
   const lines = choices.filter(isPreference).map((choice) => `${choice}: ${preferenceQuestion(choice, company)}`);
-  return `Choose exactly one allowed question and copy its wording unchanged. You may add one short acknowledgement before it. If both service and room are allowed, choose the one that fits this conversation. Do not ask the other. Do not choose location or price every time when another allowed question would narrow this plan more. Return that question's id in questionId.\nAllowed questions:\n${lines.join("\n")}`;
+  return `Choose exactly one allowed question and copy its wording unchanged. You may add a brief acknowledgement such as \"Ok\" before it, but do not restate the plan. If both service and room are allowed, choose the one that fits this conversation. Do not ask the other. Do not choose location or price every time when another allowed question would narrow this plan more. Return that question's id in questionId.\nAllowed questions:\n${lines.join("\n")}`;
 }
 
 function getClient() {
@@ -221,7 +221,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\nPlan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map(venuePromptRecord))}`,
+      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\nPlan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,
@@ -249,7 +249,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const parsed = JSON.parse(response.output_text) as { ids?: unknown; lead?: unknown; bridges?: unknown };
     const picked = resolveVenuePick(parsed.ids, eligible, needed);
     const venues = picked ?? fallback;
-    const cards = assembleRecommendations(venues, state);
+    const cards = assembleRecommendations(venues, state, userText);
     const spoken = typeof parsed.lead === "string" ? parsed.lead.trim() : "";
     const lead = acceptLead(spoken) ? spoken : backupLead;
     if (!picked) console.info(JSON.stringify({ event: "luna_fallback", reason: "pick_rejected" }));
@@ -267,7 +267,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     return {
       reply: null,
       lead: backupLead,
-      recommendations: assembleRecommendations(fallback, state),
+      recommendations: assembleRecommendations(fallback, state, userText),
       model: "venue-card",
       usage: null,
     };

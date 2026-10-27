@@ -1,0 +1,2725 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "WhatDaMove Athens bar deals from @athensupdate",
+  "created_on": "2026-10-26",
+  "coverage": "156 posted specials across 29 Athens bars, scrubbed from @athensupdate in October 2026. Specials change; not live inventory.",
+  "verification_policy": {
+    "only_verified_facts_are_factual": true,
+    "deals_are_posted_not_confirmed": true,
+    "gameday_only_deals_need_a_game": true
+  },
+  "venues": [
+    {
+      "id": "9ds",
+      "name": "9d's",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 Lucky Ones, $3 wells, $2 Miller, $2 house shots",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Open 9pm-2am"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 wells, $2 Miller, $2 house shots; DJ",
+          "recurrence": "Weekly; DJ varies",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Open 9pm-2am; deals 9-11pm",
+          "limitations": "'DJ tonight' means a DJ is typical on Fridays; don't name one."
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$3 wells, $2 Miller, $2 house shots",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "Open 9pm-2am; deals 9-11pm",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$1 ruby drop shots, $1.50 appletini shots, $2.50 Michelob Ultra, $3.50 High Noons",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$1 ruby drop shots, $1.50 appletini shots, $2.50 Michelob Ultra, $3.50 High Noons",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$1 ruby drop shots, $1.50 appletini shots, $2.50 Michelob Ultra, $3.50 High Noons",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "HH: $1 ruby drop, $1.50 appletini, $2.50 Mich Ultra, $3.50 High Noons; all night: $1.90 ruby drop, $2.50 appletini, $3.50 Mich Ultra, $4.50 High Noons",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "HH: $1 appletini, $1.50 ruby drop, $2.50 Mich Ultra, $3.50 High Noons; all night: $1.90 appletini, $2.50 ruby drop, $3.50 Mich Ultra, $4.50 High Noons",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "bar_south",
+      "name": "BarSouth",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "Opens 7pm",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "7pm"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 espresso martinis, $2 macaroon shots; karaoke",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Karaoke 9pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Pool tournament",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Signups 9pm, games 10:30pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Discounted margaritas",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Discounted draft pitchers and beer buckets",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Doors open",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "1pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "bourbon",
+      "name": "Bourbon",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$2 wells, $3 lemon drops, $3 High Noons & Surfsides, $1 Miller Lite, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Most deals until 11pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$4 wells, $6 bottles of champagne",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Wells until 11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$1 mimosas, $4 wells & seltzers, $5 Miller pitchers, $6 champagne bottles",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 1pm; deals until 6pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "cheba_hut",
+      "name": "Cheba Hut",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 off mules & margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "25% off all alcohol",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$1 off draft beers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$1 beer, $5 towers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$7 hash cans",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Funday: $5 gin n' juice & bloody marys",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "city_bar",
+      "name": "City Bar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 wells, $2 domestics, $2 Jack Sparrow shot",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$3 single espresso martini, $4 Margarona, $5 double espresso martini",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Ladies Night: $2 macaroon shot, $2 Lady O bomb",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$6 Jack Rabbit & Dr. Dawg; $2 Bulldawg bomb; $3 pina colada bomb; $2 shots (sour skittle, yellow Gatorade, white tea)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Open with specials",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Doors 1pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "clayton_social",
+      "name": "Clayton Social",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$2 wells, $2 lemon drops, $3 High Noons & Surfsides, $5 Miller pitchers, $6 bottles of wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$2 wells, $3 lemon drops, $3 High Noons & Surfsides, $1 Miller Lite, $5 Miller pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Most deals until 11pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$4 wells, $6 bottles of champagne",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Wells until 11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$1 mimosas, $4 wells & seltzers, $5 Miller pitchers, $6 champagne bottles",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 1pm; deals until 6pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "dooleys",
+      "name": "Dooleys",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$3 lemon drop, $4 ciders, $5 bartender's choice mule",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 wells & bottled domestics, $4 Lunazul, $5 Herradura margaritas",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$1 wings, $4 imports, $4 Jack Daniel's, $4 Crown Royal",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Ladies Night: $1 beers, half off wine, $4 High Noons, $3 pink tea shots, $1 Miller Lite & Terrapin Cerveza drafts",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Until 11pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$5 local cans, $3 domestic tall boys, $3 Fireball, $3 O-Bombs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Until 11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Happy hour",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "12-5pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "$2 mimosas & $5 bloody marys (until 5pm); $4 Suncruiser, Chica Chida, Jameson, Surfsides; $3 Slane, $3 Twisted Teas",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "Mimosas/bloodys until 5pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "double_barrel",
+      "name": "Double Barrel",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 Montuckys & wells, $3 key lime pie shots, $5 Carbliss, $5 champagne bottles",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$3 key lime pie shots, $3 Montucky cold snacks, $5 Carbliss, $5 champagne bottles",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 key lime pie shots, $3 Montucky cold snacks, $5 Carbliss, $5 champagne bottles",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 key lime pie shots, $3 Montucky cold snacks, $5 Carbliss, $5 champagne bottles",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$3 key lime pie shots, $3 Montucky cold snacks, $5 Carbliss, $5 champagne bottles",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "dukes_dotties",
+      "name": "Duke's & Dotties",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 Outlaw Light, $3 Shotty jello shots, $4 sour apple punch, $5 Roster Claw whiskey, $6 Waterbird & Beach Juice slushies, $8 Applequila bucket; line dancing",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Line dancing 9-11pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 Outlaw Light, $3 Shotty jello shots, $4 sour apple punch, $5 Roster Claw whiskey, $6 Waterbird & Beach Juice slushies, $8 Applequila bucket; line dancing",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Line dancing 9-11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$3 Outlaw Light, $3 Shotty jello shots, $4 sour apple punch, $5 Roster Claw whiskey, $6 Waterbird & Beach Juice slushies, $8 Applequila bucket",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "el_barrio",
+      "name": "El Barrio",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$15 taco box all day (2 tacos, chips & salsa, house marg); $7 house marg, $24 pitchers, $1 off Modelo/Corona/Pacifico",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-6pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$7 house marg, $24 house marg pitchers, $1 off Modelo/Corona/Pacifico",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH all day 11:30am-9pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$20 party pitchers (Capri Sun, Go Dawgs, Blackberry Bliss)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Pitchers 3-9pm; HH 3-6pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$15 Terrapin 16oz cerveza buckets",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-6pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$24 house margarita pitchers",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "3-9pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Taco happy hour: $1 off all tacos",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "4-9pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "empourium",
+      "name": "Emporium",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 tequila, $3 Montucky/Modelo/Nutrl/frozens, $4 margs, $10 jumbo Red Bull ritas",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$3 Montucky/Modelo/Nutrl, $3 martinis (lemon, sugar cookie, crantini), $3 frozens, $15 jumbo frozens; trivia",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Trivia 10pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 Montucky/Modelo/Nutrl, $4 Dr Pepper bombs, $4 cotton candy bombs, $25 jumbo frozens",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 Modelo, $3 Montucky cold snacks, $7 frozens",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$3 Modelo, $3 Montucky cold snacks, $7 frozens",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "five_bar",
+      "name": "Five Bar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Half off signature cocktails, well liquor & beer, $2 off wine by the glass; Taco Tuesday BOGO half off margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Half off signature cocktails, well liquor & beer, $2 off wine; $5 burgers first 25 orders; pasta special with half off wine bottles",
+          "recurrence": "Weekly; food special rotates",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm",
+          "limitations": "Happy hour is daily. The named dish (pasta/Thai chicken/Gulf catch/fried chicken) is a weekly special that may change. Say 'usually has a food special'."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Half off signature cocktails, well liquor & beer, $2 off wine by the glass; Ladies Night same discounts; Thai garlic chicken special",
+          "recurrence": "Weekly; food special rotates",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; ladies night after",
+          "limitations": "Happy hour is daily. The named dish (pasta/Thai chicken/Gulf catch/fried chicken) is a weekly special that may change. Say 'usually has a food special'."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Half off signature cocktails, well liquor & beer, $2 off wine by the glass; Gulf catch special",
+          "recurrence": "Weekly; food special rotates",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm",
+          "limitations": "Happy hour is daily. The named dish (pasta/Thai chicken/Gulf catch/fried chicken) is a weekly special that may change. Say 'usually has a food special'."
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$7 mimosas / $28 mimosa pitchers; $5 O-bombs all day",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Open 10am-10pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Brunch with live jazz; half off signature cocktails, well liquor & beer, $2 off wine; Mrs. Anne's fried chicken special",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "Brunch 10am-3pm; jazz 11am-2pm; HH 4-6pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "flanagans",
+      "name": "Flanagan's",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 Vegas bombs, $3 electric lemonades",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 dead turtle shot, $8 Flan's shandy",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$5 Irish car bombs",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 11am",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "hotel_indigo",
+      "name": "Hotel Indigo",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "Half off domestic beer & house wine (Madison Bar & Bistro)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-6pm"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Half off domestic beer & house wine (Madison Bar & Bistro)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-6pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Half off domestic beer & house wine; trivia night in courtyard",
+          "recurrence": "Weekly; trivia is outdoor",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 5-6pm; trivia 6-8pm",
+          "limitations": "Happy hour is daily. Courtyard trivia is outdoors and may pause in bad weather or winter."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Live After 5: live music from local artists in the courtyard, happy hour prices",
+          "recurrence": "Recurring series; seasonal/outdoor",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5pm",
+          "limitations": "Live After 5 is an outdoor courtyard series with rotating local artists. Likely weather/season dependent. Phrase as 'usually hosts live music'."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Half off domestic beer & house wine (Madison Bar & Bistro)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-6pm"
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "hybar",
+      "name": "Hybar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "Clock Out: 20% off order with business card; $5 raspberry limoncello spritz",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-7pm"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Twosday: 2-for-1 drafts",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-7pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Wine Down: buy 2 glasses, get 20% off charcuterie",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-7pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Thirsty Thursday: $5 wells",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "5-7pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$5 drafts, $7 select house wines",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "3-5pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$5 drafts, $5 select house wines",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "3-5pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Golden Hour: $8 sunset-rita",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "5-7pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "paloma_park",
+      "name": "Paloma Park",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$8 pitchers; Tequila Tuesday half off margaritas; meal deals; Champions League; Bad Dog trivia",
+          "recurrence": "Weekly; soccer part is seasonal",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 3pm; HH 3-6pm; trivia 7pm",
+          "limitations": "Pitchers/meal deals are weekly. 'Champions League action' only applies on UCL match days (Sep to May, Tue/Wed). Don't promise a match."
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$8 pitchers; Wine Down $12 wine bottles; meal deals; Champions League",
+          "recurrence": "Weekly; soccer part is seasonal",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 3pm; HH 3-6pm",
+          "limitations": "Pitchers/meal deals are weekly. 'Champions League action' only applies on UCL match days (Sep to May, Tue/Wed). Don't promise a match."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$8 pitchers; Disco Thursday: $5 espresso martinis & menu mules; meal deals; NFL Thursday Night Football",
+          "recurrence": "Weekly; NFL part is seasonal",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 3pm; HH 3-6pm",
+          "limitations": "Disco Thursday and HH are weekly. NFL Thursday Night Football only runs Sep to early Jan. Don't surface the football angle out of season."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$8 pitchers; Paloma Friday: paloma on draft $12 pitchers & $5 pints; meal deals; live music",
+          "recurrence": "Weekly; performer varies",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 3pm; HH 3-6pm; music 9pm",
+          "limitations": "Live music at 9pm is recurring but the act changes. Say 'usually has live music' rather than naming anyone."
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$1 mimosas, $40 mimosa towers, $30 marg & paloma pitchers; full game presentation",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 11am; mimosas 11am-1pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "99c wings, $8 pitchers, $10 mimosa pitchers, $25 mimosa towers, Hunker vodka specials, 20% service industry discount",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "HH 3-6pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "pauleys",
+      "name": "Pauleys",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 domestics, $4 seltzers, $15 chops & wine combo, half off wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 domestics, $4 seltzers, half off wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$2 domestics, $4 seltzers, half off wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$5 house martinis, half off wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "$2 mimosas, $3 manmosas, $2 bloody marys",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "Opens 5pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "punta_cana",
+      "name": "Punta Cana",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$6.99 mojitos, $8.99 Coronaritas; 15% off healthcare, teachers, law enforcement, food industry",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$4.99 pina colada, $3 imported beer, 15% student discount with ID",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$2 domestic beer, $6.99 Dominican punch, $2.50 empanadas",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$14.99 marg tower, $17 Cubetazo",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "sandbar",
+      "name": "Sandbar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 margs, $3 Landshark & Modelo, $4 Fireball, $8 marg pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$2 house tequila, tequila sunset & blue agave breeze; $3 Modelo, Montucky, shark bite pints; $4 Landsharks; $10 shark bite pitchers",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Bucket Night: $3 Landshark & Sex on the Beach, $4 Fireball, $4 orange creamsicle, $6 Island Girl buckets, $4 Red Bull cocktails",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 Landshark, $4 Fireball, $4 Bravo cocktails",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$3 Landshark, $4 O-bombs, $4 Fireball",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "saturdays_bar",
+      "name": "Saturdays Bar",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 O-bombs, $3 Dirty Shirley",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 Dr Pepper shots, $4 High Noons",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$5 espresso martini",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "senor_birds",
+      "name": "Senor Birds",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2.99 12oz house lime margs, $5 blueberry mojitos; 2-for-1 12oz house margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-7pm"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "2-for-1 mojitos, $5 12oz kiwi margs; 2-for-1 12oz house margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-7pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$2 12oz drafts, $5 12oz blackberry margs, $2 well shots; karaoke; 2-for-1 12oz house margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-7pm; karaoke 7-11pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$20 beer buckets, 2-for-1 12oz margaritas; 2-for-1 12oz house margs",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-7pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "2-for-1 12oz house margaritas; karaoke",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 3-7pm; karaoke 7-11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Tacos & Touchdowns: watch the game with food",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Blue raspberry margarita: $5 12oz / $11.99 27oz / $16.99 38oz",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "silver_dollar",
+      "name": "Silver",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$2 wells",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Tequila Tuesday (Senora Leona): $2 well tequila, $3 draft margs, $15 Laelia shot flights",
+          "recurrence": "Weekly theme; sponsor brand may rotate",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "limitations": "Tequila Tuesday / Whiskey Wednesday are standing themes. The sponsoring brand (Senora Leona, Crown Royal) and exact pours may change."
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Whiskey Wednesday (Crown Royal): $2 well whiskey, $3 Crown Royal, $5 Bulleit Bourbon",
+          "recurrence": "Weekly theme; sponsor brand may rotate",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "limitations": "Tequila Tuesday / Whiskey Wednesday are standing themes. The sponsoring brand (Senora Leona, Crown Royal) and exact pours may change."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$2 wells",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Until 10:30pm"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$8 draft cocktails, $2 Twisted Tea, $2 Miller High Life",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4:30-8:30pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "New gameday cocktails: espresso martini, lemon drop martini, Guinnessi",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "the_pine",
+      "name": "The Pine",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$8 spritzes (Sapelo, Hugo, Pink Pony Club, Sarti, Limoncello), $8 Anna's signature martini, $10 cheese board; $15 select bottles of wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Half off all open wines by the glass; $15 select bottles of wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$6 select wine glasses, $15 charcuterie boards; $15 select bottles; wine tasting 1st & 3rd Wednesdays ($20, 5 wines + snacks, RSVP)",
+          "recurrence": "Weekly; tasting is 1st & 3rd Wed only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11; tasting 5:30-7pm",
+          "limitations": "Wine tasting is only 1st and 3rd Wednesdays and needs RSVP. Everything else weekly."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Spritzy Thursday: $8 spritzes (Sapelo, Hugo, Pink Pony Club, Sarti, Limoncello); $15 select bottles of wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$15 select bottles of wine",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$15 select bottles of wine",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; amaro hour 5-6 & 10-11",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Happy hour all day",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "5-9pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "the_root",
+      "name": "The Root",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$1.85 High Life, $2.50 domestic tall boys, $3 Slane & Jim Beam, $4 High Noon, $1 off wine by the glass, signature cocktails & draft beer",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH all day (4pm-close)"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$20 Carbliss buckets; trivia",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; trivia 7:30-9pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Whiskey Wednesday: $3 Slane, $3 Jim Beam, special whiskey at cost",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Bingo night with prizes & giveaways; $4 Chica Chida shots, $8 Chica Chida espresso martinis, $4 Sun Cruisers (sponsored)",
+          "recurrence": "Weekly; sponsor may rotate",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm; bingo 9:15-10:30pm",
+          "limitations": "Bingo is weekly. The Chica Chida / Sun Cruiser pricing is brand-sponsored and may change."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$1.85 High Life, $2.50 domestic tall boys, $3 Slane & Jim Beam, $4 High Noon, $1 off wine by the glass, signature cocktails & draft beer",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4-6pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Happy hour",
+          "recurrence": "Likely weekly (posted on a gameday)",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "4-6pm",
+          "limitations": "Standard-looking drink specials, but the post was a gameday post. Usually available Saturdays; confirm on off weeks."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "$1.85 High Life, $2.50 domestic tall boys, $3 Slane & Jim Beam, $4 High Noon, $1 off wine by the glass, signature cocktails & draft beer",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "HH all day",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "toppers",
+      "name": "Toppers",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$6 24oz Miller Lite, $5 PB&J shots, $5 entry with college ID",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$25 beer buckets of choice, $6 Crown, $5 entry with college ID",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$6 16oz Bush Apple, $4 wells, free entry with college ID",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$4 wells, $5 entry with student college ID",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Until 11pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$5 24oz Coors Light, $5 Jack, free entry",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Open 2pm-2am; deals until 7pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "tres_amigos",
+      "name": "Tres Amigos",
+      "kind": "restaurant_bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "3-4-5 marg happy hour: $3 @3pm, $4 @4pm, $5 @5pm",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "3-5pm"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "3-4-5 marg happy hour; 3 tacos for $10",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "3-5pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Boy Dinner: $17 pitcher of Ultra + arroz con pollo; 3-4-5 marg happy hour",
+          "recurrence": "Weekly theme",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "After 5pm; HH 3-5pm",
+          "limitations": "Boy Dinner / Para las Mujeres are standing themed nights per the post."
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Para las Mujeres (for the girls): half off queso, $5 skinny margs; 3-4-5 marg happy hour",
+          "recurrence": "Weekly theme",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "After 5pm; HH 3-5pm",
+          "limitations": "Boy Dinner / Para las Mujeres are standing themed nights per the post."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$4 Spikeade; 3-4-5 marg happy hour",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "3-5pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$4 Spikeade",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        },
+        {
+          "name": "Sunday specials",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "3-4-5 marg happy hour: $3 @3pm, $4 @4pm, $5 @5pm",
+          "recurrence": "Likely weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "likely_recurring_requires_recheck",
+          "time_window": "3-5pm",
+          "limitations": "Posted the day after a UGA loss, but these read as standard Sunday brunch/HH specials."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "union_fare",
+      "name": "Union Fare",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": true,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$5 Spritz O'Clock; $2 draft beers (Twosday)",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 7pm; spritz 7-10pm"
+        },
+        {
+          "name": "Wednesday specials",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "$5 Spritz O'Clock; $5 espresso martinis",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 7pm; spritz 7-10pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$5 Spritz O'Clock; $15 wine bottles; Athens Pasta Lovers pop-up",
+          "recurrence": "Weekly except pop-up",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 6pm; spritz 7-10pm; pop-up 6-9pm",
+          "limitations": "Spritz O'Clock and $15 bottles are weekly. 'Athens Pasta Lovers Pop-Up' looks like a one-time event; do not recommend it as recurring."
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$5 Spritz O'Clock; $6 Freezer Door martinis; food trucks",
+          "recurrence": "Weekly; vendors vary",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Opens 4pm; martinis 4-7pm; spritz 7-10pm",
+          "limitations": "Freezer Door martinis and spritz hour are weekly. Food trucks rotate; say 'usually has food trucks'."
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$5 transfusions, $5 spritzes; food trucks; full game presentation",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 11am; deals 11am-2pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    },
+    {
+      "id": "woodford",
+      "name": "Woodford",
+      "kind": "bar",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-10",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Monday specials",
+          "days": [
+            "Monday"
+          ],
+          "summary": "$3 drafts, $4 wells & Stiegl, $5 Lucky Ones",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Tuesday specials",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "$3 Modelo & Montucky, $4 O-Bombs & wells, $5 Stiegl & Surfsides; trivia",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "Trivia 10pm"
+        },
+        {
+          "name": "Thursday specials",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "$3 Modelo, $3 Montucky, $5 Stiegl vodka, $4 Fireball",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck"
+        },
+        {
+          "name": "Friday specials",
+          "days": [
+            "Friday"
+          ],
+          "summary": "$3 draft beer, $5 Stiegl vodka, $5 818 Mexican mule on draft",
+          "recurrence": "Weekly",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "posted_recurring_requires_recheck",
+          "time_window": "HH 4:30-9pm"
+        },
+        {
+          "name": "Saturday specials",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "$4 drafts, $4 O-bombs, $5 Stiegl vodka, $5 Carbliss",
+          "recurrence": "UGA home football gameday only",
+          "source_url": "https://www.instagram.com/athensupdate/",
+          "source_name": "@athensupdate (Oct 2026)",
+          "checked_on": "2026-10",
+          "status": "gameday_only",
+          "time_window": "Opens 6:30pm",
+          "limitations": "Posted for a UGA home game Saturday (early opens, mimosa deals, game presentation). Treat as gameday-only; verify on non-game Saturdays."
+        }
+      ],
+      "research_gaps": [
+        "Address, hours, and website not verified; record built from @athensupdate deal posts."
+      ],
+      "sources": [
+        {
+          "url": "https://www.instagram.com/athensupdate/",
+          "checked_on": "2026-10",
+          "supports": "Weekly drink and food specials"
+        }
+      ]
+    }
+  ]
+}

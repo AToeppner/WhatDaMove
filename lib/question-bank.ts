@@ -38,7 +38,7 @@ export function preferenceQuestion(ask: PreferenceAsk, company: string | null) {
     return "Do you want a room quiet enough to talk, a louder and more crowded lively spot, or no preference?";
   }
   if (ask === "drinks") {
-    return `What would ${who} prefer: upscale cocktails, cheap draft beers, or is the food the main move?`;
+    return `What kind of drinks would ${who} prefer: upscale cocktails, cheap beer and wells, or no preference?`;
   }
   if (ask === "patio") {
     return "Do you want a patio, somewhere indoors, or no preference?";
@@ -52,7 +52,7 @@ export function replyMatchesPreference(ask: PreferenceAsk, text: string) {
   if (ask === "cuisine") return /southern food/i.test(text) && /mexican/i.test(text) && /pizza/i.test(text);
   if (ask === "service") return /sit-down dinner/i.test(text) && /somewhere casual/i.test(text);
   if (ask === "room") return /quiet enough to talk/i.test(text) && /lively spot/i.test(text);
-  if (ask === "drinks") return /upscale cocktails/i.test(text) && /cheap draft beers/i.test(text) && /main move/i.test(text);
+  if (ask === "drinks") return /kind of drinks/i.test(text) && /upscale cocktails/i.test(text) && /cheap beer and wells/i.test(text);
   if (ask === "patio") return /\bpatio\b/i.test(text) && /\bindoors\b/i.test(text);
   return /\bpool\b/i.test(text) && /board games/i.test(text) && /live music/i.test(text);
 }

@@ -2,7 +2,7 @@ import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
 import { applySpokenBridges, assembleRecommendations, recommendationBridge } from "@/lib/recommendations";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
-import { chooseRecommendationVenues, eligibleVenues, resolveVenuePick } from "@/lib/venues";
+import { chooseRecommendationVenues, dealsForPlan, eligibleVenues, resolveVenuePick } from "@/lib/venues";
 
 const now = new Date("2026-10-15T19:00:00Z");
 const failures: string[] = [];
@@ -25,6 +25,16 @@ check("drinks night does not ask the day", drinksNight.askFor === "date", false)
 check("drinks night does not ask the count", drinksNight.askFor === "party", false);
 check("drinks night does not ask the outing", drinksNight.askFor === "outing", false);
 check("drinks night can ask the drink style", drinksNight.choices.includes("drinks"), true);
+const cheapMargs = decideTurn(
+  [{ role: "user", content: "Drinks this friday with 4 friends, we want cheap margs" }],
+  now,
+);
+check("named drink closes the drink question", cheapMargs.choices.includes("drinks"), false);
+check(
+  "drink question asks the style, not whether they want drinks",
+  composeFollowUp(drinksNight.state, "drinks").includes("is the food the main move"),
+  false,
+);
 check(
   "known night cannot be asked again",
   acceptQuestion("What night do you want to go out?", drinksNight.state, "outing"),
@@ -85,7 +95,7 @@ check("six friends does not re-ask party", sixDecision.askFor, "outing");
 check(
   "six friends reply",
   composeFollowUp(sixDecision.state, sixDecision.askFor!, sixDecision.userTurns).endsWith(
-    "you want to go out with your friends on Friday for 6 people. What kind of outing do you want: dinner, drinks, or something else?",
+    ", what kind of outing do you want: dinner, drinks, or something else?",
   ),
   true,
 );
@@ -116,12 +126,13 @@ check("friday ask", fridayDecision.askFor, "party");
 check("friday party", fridayDecision.state.partySize, null);
 check("friday age", fridayDecision.state.minimumAge, "21+");
 check("friday date", fridayDecision.state.resolvedDate, "2026-10-16");
-const fridayBody = "you want somewhere 21+ to go out with your friends on Friday. How many people are going?";
+const fridayBody = ", how many people are going?";
 const fridayReply = composeFollowUp(fridayDecision.state, fridayDecision.askFor!, fridayDecision.userTurns);
 const fridayNext = composeFollowUp(fridayDecision.state, fridayDecision.askFor!, fridayDecision.userTurns + 1);
 check("friday body", fridayReply.endsWith(fridayBody), true);
 check("friday next body", fridayNext.endsWith(fridayBody), true);
 check("friday opener", ACKNOWLEDGEMENTS.includes(fridayReply.slice(0, fridayReply.indexOf(",")) as (typeof ACKNOWLEDGEMENTS)[number]), true);
+check("friday reply does not restate the plan", fridayReply.includes("you want"), false);
 check("friday opener changes", fridayReply.slice(0, fridayReply.indexOf(",")) === fridayNext.slice(0, fridayNext.indexOf(",")), false);
 
 const corrected = extractPlanningState(
@@ -166,7 +177,7 @@ check("weekend resolved", weekend.state.resolvedDate, null);
 const weekendReply = composeFollowUp(weekend.state, weekend.askFor!, weekend.userTurns);
 check(
   "weekend body",
-  weekendReply.endsWith("you want dinner with your friends this weekend. Which day, Saturday or Sunday?"),
+  weekendReply.endsWith(", which day, Saturday or Sunday?"),
   true,
 );
 
@@ -230,6 +241,29 @@ check("bourbon address", bourbon.address, "146 E Clayton St, Athens, GA 30601");
 check("bourbon feature", bourbon.features.includes("Bourbon"), true);
 check("bourbon price stays out of features", bourbon.features.some((feature) => feature.includes("$")), false);
 check("bourbon description uses the take", bourbon.description.includes("Classier and calmer atmosphere"), true);
+check("bourbon cellar is not the bourbon bar", chooseRecommendationVenues("Bourbon Cellar")[0]?.id, "bourbon_cellar");
+
+const friday = extractPlanningState([{ role: "user", content: "Drinks on Friday with 4 friends" }], now);
+const nines = eligibleVenues("drinks bar").find((venue) => venue.id === "9ds");
+check("athens update bars load", Boolean(nines), true);
+const ninesCard = nines ? assembleRecommendations([nines], friday)[0] : null;
+check("friday card shows the friday special", ninesCard?.description.includes("Friday special"), true);
+check("friday card names the source", ninesCard?.description.includes("@athensupdate"), true);
+const silver = eligibleVenues("drinks bar").find((venue) => venue.id === "silver_dollar");
+check("silver deals merge into silver dollar", silver?.sourced_deals.some((deal) => /Tequila Tuesday/.test(deal.summary ?? "")), true);
+check("no duplicate silver dollar", eligibleVenues("drinks bar").filter((venue) => venue.id === "silver_dollar").length, 1);
+const bourbonBar = eligibleVenues("drinks bar").find((venue) => venue.id === "bourbon");
+const saturday = extractPlanningState([{ role: "user", content: "Drinks on Saturday" }], now);
+check(
+  "gameday-only deals stay out without a game",
+  bourbonBar ? dealsForPlan(bourbonBar, saturday.resolvedDate).length : -1,
+  0,
+);
+check(
+  "gameday-only deals show for a game",
+  bourbonBar ? dealsForPlan(bourbonBar, saturday.resolvedDate, "drinks before the game").length : 0,
+  1,
+);
 
 const sixState = sixDecision.state;
 check("luna may ask the outing", acceptQuestion("Friday with six friends, got it. Dinner, drinks, or both?", sixState), true);
