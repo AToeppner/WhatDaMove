@@ -1,6 +1,6 @@
 import type { PlanningState } from "@/lib/planning-state";
 import { BLOCKED_REPLY } from "@/lib/reply-guard";
-import { dealsForPlan, type VenueCard } from "@/lib/venues";
+import { dealsForPlan, requiresEntryAge, type VenueCard } from "@/lib/venues";
 
 export type RecommendationCard = {
   name: string;
@@ -8,8 +8,11 @@ export type RecommendationCard = {
   description: string;
   features: string[];
   address: string | null;
+  ageLine: string;
   href: string | null;
   linkLabel: "Website" | "Source" | null;
+  menuHref: string | null;
+  reservationHref: string | null;
 };
 
 export function recommendationBridge(index: number, names: string[]) {
@@ -55,14 +58,19 @@ export function assembleRecommendations(venues: VenueCard[], state: PlanningStat
   const names = venues.map((venue) => venue.name);
   return venues.map((venue, index) => {
     const href = venue.websiteUrl ?? publicLink(venue) ?? venue.sourceUrl;
+    const menuHref = httpUrl(venue.facts.menu_url) ?? httpUrl(venue.facts.drink_menu_url);
+    const reservationHref = httpUrl(venue.facts.reservation_url);
     return {
       name: venue.name,
       bridge: recommendationBridge(index, names),
       description: [descriptionFromNotes(venue.organizer_notes), dealLine(venue, state, userText)].filter(Boolean).join(" "),
       features: featureList(venue),
       address: typeof venue.facts.address === "string" ? venue.facts.address : null,
+      ageLine: requiresEntryAge(venue.kind) ? "Must be 21+ to enter" : "Must be 21+ to drink",
       href,
       linkLabel: href ? (venue.websiteUrl ? "Website" : "Source") : null,
+      menuHref,
+      reservationHref,
     };
   });
 }
@@ -70,7 +78,15 @@ export function assembleRecommendations(venues: VenueCard[], state: PlanningStat
 export function recommendationTranscript(card: RecommendationCard) {
   const features = card.features.length > 0 ? `Features: ${card.features.join(", ")}` : null;
   const address = card.address ? `Address: ${card.address}` : null;
-  return [card.bridge, card.name, card.description, features, address, card.href].filter(Boolean).join("\n");
+  const menu = card.menuHref ? `Menu: ${card.menuHref}` : null;
+  const reservation = card.reservationHref ? `Reservation: ${card.reservationHref}` : null;
+  return [card.bridge, card.name, card.ageLine, card.description, features, address, menu, reservation, card.href]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function httpUrl(value: unknown) {
+  return typeof value === "string" && value.startsWith("http") ? value : null;
 }
 
 function descriptionFromNotes(notes: string[]) {

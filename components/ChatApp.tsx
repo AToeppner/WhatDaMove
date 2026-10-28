@@ -16,8 +16,11 @@ type ChatMessage = {
   description?: string;
   features?: string[];
   address?: string | null;
+  ageLine?: string | null;
   href?: string | null;
   linkLabel?: string | null;
+  menuHref?: string | null;
+  reservationHref?: string | null;
 };
 
 function newId() {
@@ -237,8 +240,11 @@ export function ChatApp() {
       features?: unknown;
       address?: unknown;
       content?: unknown;
+      ageLine?: unknown;
       href?: unknown;
       linkLabel?: unknown;
+      menuHref?: unknown;
+      reservationHref?: unknown;
     };
     if (typeof card.name !== "string") return [];
     const features = Array.isArray(card.features)
@@ -259,8 +265,11 @@ export function ChatApp() {
         description,
         features,
         address: address || null,
+        ageLine: typeof card.ageLine === "string" ? card.ageLine : null,
         href: typeof card.href === "string" ? card.href : null,
         linkLabel: typeof card.linkLabel === "string" ? card.linkLabel : null,
+        menuHref: typeof card.menuHref === "string" ? card.menuHref : null,
+        reservationHref: typeof card.reservationHref === "string" ? card.reservationHref : null,
       },
     ];
   });
@@ -340,6 +349,9 @@ export function ChatApp() {
             >
               {message.bridge ? <p className="mb-3 text-foreground">{message.bridge}</p> : null}
               <h2 className="text-base font-medium text-accent">{message.name}</h2>
+              {message.ageLine?.includes("to enter") ? (
+                <p className="mt-2 text-sm font-medium">{message.ageLine}</p>
+              ) : null}
               {message.description ? <p className="mt-2 whitespace-pre-wrap">{message.description}</p> : null}
               {message.features && message.features.length > 0 ? (
                 <p className="mt-3">
@@ -353,15 +365,42 @@ export function ChatApp() {
                   {message.address}
                 </p>
               ) : null}
-              {message.href ? (
-                <a
-                  href={message.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-block text-xs text-accent underline-offset-2 hover:underline"
-                >
-                  {message.linkLabel || "Source"}
-                </a>
+              {message.ageLine && !message.ageLine.includes("to enter") ? (
+                <p className="mt-3 text-[11px] text-muted">{message.ageLine}</p>
+              ) : null}
+              {message.menuHref || message.reservationHref || message.href ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {message.menuHref ? (
+                    <a
+                      href={message.menuHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                    >
+                      Menu
+                    </a>
+                  ) : null}
+                  {message.href ? (
+                    <a
+                      href={message.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                    >
+                      Website
+                    </a>
+                  ) : null}
+                  {message.reservationHref ? (
+                    <a
+                      href={message.reservationHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                    >
+                      Make a reservation
+                    </a>
+                  ) : null}
+                </div>
               ) : null}
             </article>
           ) : (

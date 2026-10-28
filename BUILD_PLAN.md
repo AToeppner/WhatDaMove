@@ -72,6 +72,24 @@ Done when pilot evidence is exportable and the bot remains live.
 - [ ] Compare results honestly, including limitations and unresolved failures.
 Done when the report can trace every improvement to evidence.
 
+## Next steps — decided October 28, 2026
+
+Plan B below is not built. Plan A is on the cards. Do not ask whether the group is 21+. A menu or reservation link is shown only when that URL is already in the venue record. If it is missing, the card does not mention it. Do not invent a URL, and do not tell the organizer a table was booked.
+
+### Plan A — card links and age lines
+
+- A place whose kind is `bar`, `adult_entertainment_bar`, or `brewery` shows “Must be 21+ to enter.”
+- Every other place, including a `live_music_venue`, shows a smaller “Must be 21+ to drink.”
+- Show the menu link when the record has a menu URL. Show the reservation link when the record has a reservation URL. Say nothing about either one when the URL is missing.
+- If the organizer says someone in the group is under 21, leave bars, breweries, and adult-entertainment bars out of that plan. Do not ask the age question in order to decide this.
+- The model still does not claim a reservation, a booking, or live availability. A reservation link is a handoff on the card.
+
+### Plan B — after Plan A
+
+- Visit Athens category fetch, one allowed category per outing, still with no open web search. Do not require a 21+ answer before the fetch, including beer and spirits. Reuse the result when the date and theme stay the same. The Plan A age lines still appear on the cards.
+- Availability from the organizer only. Friends do not sign in and do not connect their own calendars. The organizer pastes each person’s windows or uploads each person’s calendar file. The bot finds the overlap and selects the start of that window itself. In the example, Tuesday–Thursday 6pm–midnight, Wednesday–Saturday 6pm–10pm, and Thursday–Sunday 8pm–midnight overlap on Thursday 8–10pm, so the bot selects Thursday at 8pm. An evening range written to 12pm means midnight.
+- After two places are already accepted, show the walk time between them, plus an Uber link and a Lyft link with those two stops filled in. The organizer orders the ride in that app. WhatDaMove does not collect an Uber or Lyft login, payment card, or other account details, and the link is not a booked ride. Do this after the plan exists, not while the bot is still asking questions. The venue records have addresses and no coordinates today, and the preset links need coordinates, so those have to be added before the links can be filled in.
+
 ## Deferred stage — Weekend-stay extension (outside first-version scope)
 - [ ] Add room/bed needs, check-in/out, transport, and full-trip budget accounting.
 - [ ] Add researched lodging records for one chosen destination.
@@ -81,8 +99,7 @@ Done when a preliminary stay plan is useful without implying confirmed housing.
 
 ## Stretch goals
 - [ ] Shared planning rooms and participant-specific access.
-- [ ] Maps/routing and live event search with separate cost controls.
-- [ ] Calendar integrations with explicit user authorization.
+- [ ] Uber and Lyft preset links for two accepted places. The organizer orders the ride. See the October 28 next steps.
 - [ ] Reservation APIs after checking service access; user confirmation before any transaction.
 
 ## Core scenario checklist
@@ -90,7 +107,7 @@ Tuesday Mexican outing with unverified trivia; parents’ Italian dinner; no sha
 
 ## Targeted search milestone — after grounded recommendations, before public pilot
 - [ ] Create a modest stable venue index; avoid requiring exhaustive manual menus/deals.
-- [ ] Add one Visit Athens category fetch per outing for festivals, concerts, and guides. The allowed category URLs are listed in TECH_REQUIREMENTS.md. Do not enable open web search.
+- [ ] Add one Visit Athens category fetch per outing for festivals, concerts, and guides. The allowed category URLs are listed in TECH_REQUIREMENTS.md. Do not enable open web search. Do not require a 21+ answer before the fetch. This is Plan B in the October 28 next steps.
 - [ ] Cache evidence with retrieval time and event dates; show clickable sources.
 - [ ] Implement per-session/global search limits and tool-cost accounting before activation.
 - [ ] Test stale festival pages, unsupported deals, absent sources, cache hits, and exhausted budget.

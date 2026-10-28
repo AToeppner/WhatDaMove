@@ -63,6 +63,12 @@ export type VenueCard = {
 const FILES = ["VENUE_DATA.json", "ATHENS_ADDITIONAL_VENUES.json", "ATHENS_BAR_DEALS.json"];
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const ADULT = /\b(toppers|strip club|adult entertainment|showbar)\b/i;
+const ENTRY_KINDS = new Set(["bar", "adult_entertainment_bar", "brewery"]);
+const UNDER21 = /\bunder 21\b|\bnot 21\b/i;
+
+export function requiresEntryAge(kind: string) {
+  return ENTRY_KINDS.has(kind);
+}
 
 let cached: VenueCard[] | null = null;
 let cachedStamp = "";
@@ -228,7 +234,12 @@ function rankVenues(userText: string) {
   const venues = loadVenues();
   const text = userText.toLowerCase();
   const allowAdult = ADULT.test(text);
-  const pool = venues.filter((venue) => allowAdult || venue.kind !== "adult_entertainment_bar");
+  const under21 = UNDER21.test(text);
+  const pool = venues.filter((venue) => {
+    if (!allowAdult && venue.kind === "adult_entertainment_bar") return false;
+    if (under21 && requiresEntryAge(venue.kind)) return false;
+    return true;
+  });
   const mentioned = pool.filter((venue) => text.includes(spokenName(venue.name)));
   // "Bourbon Cellar" also contains the bar name "Bourbon"; keep only the longer match.
   const named = mentioned.filter(

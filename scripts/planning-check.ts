@@ -1,6 +1,6 @@
 import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
-import { applySpokenBridges, assembleRecommendations, recommendationBridge } from "@/lib/recommendations";
+import { applySpokenBridges, assembleRecommendations, recommendationBridge, recommendationTranscript } from "@/lib/recommendations";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
 import { chooseRecommendationVenues, dealsForPlan, eligibleVenues, resolveVenuePick } from "@/lib/venues";
 
@@ -235,6 +235,27 @@ check("first has no bridge", cards[0].bridge, null);
 check("second names the first", cards[1].bridge, `If ${names[0]} doesn’t sound like the move to you, try ${names[1]}.`);
 check("card has address", Boolean(cards[0].address), true);
 check("card lists features", cards[0].features.length > 0, true);
+const listed = eligibleVenues("out");
+const byId = (id: string) => listed.find((venue) => venue.id === id);
+const zzCard = assembleRecommendations([byId("zz_simones")!], now)[0];
+check("restaurant drink line", zzCard?.ageLine, "Must be 21+ to drink");
+check("restaurant menu link", zzCard?.menuHref, "https://www.zzandsimones.com/menus");
+check("restaurant reservation link", zzCard?.reservationHref, "https://www.zzandsimones.com/reservations");
+const wattCard = assembleRecommendations([byId("40_watt")!], now)[0];
+check("live music drink line", wattCard?.ageLine, "Must be 21+ to drink");
+check("live music omits a missing menu", wattCard?.menuHref ?? null, null);
+check("live music omits a missing reservation", wattCard?.reservationHref ?? null, null);
+check("live music transcript skips the missing links", wattCard ? recommendationTranscript(wattCard).includes("Menu:") : true, false);
+const brewCard = assembleRecommendations([byId("creature_comforts")!], now)[0];
+check("brewery entry line", brewCard?.ageLine, "Must be 21+ to enter");
+const magnoliasCard = assembleRecommendations([byId("magnolias")!], now)[0];
+check("bar entry line", magnoliasCard?.ageLine, "Must be 21+ to enter");
+check("bar shows a menu when the record has one", magnoliasCard?.menuHref, "https://www.magnoliasath.com/drinkspecials");
+check("bar omits a missing reservation", magnoliasCard?.reservationHref ?? null, null);
+const under21 = eligibleVenues("drinks with someone under 21");
+check("under 21 drops bars", under21.some((venue) => venue.kind === "bar"), false);
+check("under 21 drops breweries", under21.some((venue) => venue.kind === "brewery"), false);
+check("under 21 keeps live music", under21.some((venue) => venue.kind === "live_music_venue"), true);
 const bourbon = assembleRecommendations(
   chooseRecommendationVenues("Bourbon Cellar"),
   extractPlanningState([{ role: "user", content: "Drinks on Friday" }], now),
