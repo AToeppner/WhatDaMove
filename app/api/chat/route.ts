@@ -48,7 +48,8 @@ function parseMessages(body: unknown): ChatTurn[] {
         "message_length",
       );
     }
-    return { role, content: text };
+    const topic = (entry as { topic?: unknown }).topic;
+    return typeof topic === "string" && topic.length > 0 && topic.length <= 40 ? { role, content: text, topic } : { role, content: text };
   });
   if (turns[turns.length - 1]?.role !== "user") {
     throw new ChatGuardError(400, "Send a text message. Your draft is still here.", "missing_user");
@@ -95,7 +96,7 @@ export async function POST(request: Request) {
       }),
     );
     const responseBody = result.reply
-      ? { reply: result.reply }
+      ? { reply: result.reply, ...(result.topic ? { topic: result.topic } : {}) }
       : {
           lead: result.lead,
           recommendations: result.recommendations.map((card) => ({

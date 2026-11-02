@@ -120,6 +120,15 @@ const repeated = decideTurn(
   now,
 );
 check("does not ask party twice", repeated.askFor === "party", false);
+const variedParty = decideTurn(
+  [
+    { role: "user", content: "I want to go out on Friday" },
+    { role: "assistant", content: "Who all is coming with you?", topic: "party" },
+    { role: "user", content: "not sure yet" },
+  ],
+  now,
+);
+check("varied party wording still counts", variedParty.askFor === "party", false);
 
 const friday = [{ role: "user" as const, content: "I want to go out with my 21+ friends on Friday" }];
 const fridayDecision = decideTurn(friday, now);

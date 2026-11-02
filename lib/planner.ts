@@ -1,3 +1,6 @@
+import { AVAILABILITY_CONFLICT_REPLY, planAvailability } from "@/lib/availability";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import OpenAI from "openai";
 import { MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
 import { composeFollowUp, type PlanningState } from "@/lib/planning-state";
@@ -12,34 +15,38 @@ import {
   proposalLead,
   type RecommendationCard,
 } from "@/lib/recommendations";
-import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
+import { acceptLead } from "@/lib/reply-guard";
 import {
   chooseRecommendationVenues,
   eligibleVenues,
   offeredVenueNames,
   resolveVenuePick,
-  textNamesVenue,
   venuePromptRecord,
 } from "@/lib/venues";
-
-const QUESTION_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The known plan was already taken from the organizer's messages. Write one short reply in your own words. Start with a brief acknowledgement such as \"Ok\" or \"Got it\", and do not repeat back what the organizer already said. Ask exactly one question about a fact that is still missing. If the day, night, party size, or kind of outing is already in the known plan, do not ask for it. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue. Put the reply in the reply field.`;
-
-const PREFERENCE_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. Start with a brief acknowledgement such as \"Ok\" or \"Got it\" and do not repeat back what the organizer already said. Then ask exactly one allowed question, copying that question unchanged. Do not mention bookings, reservations, calling ahead, or availability. Do not name a venue.`;
-
-const QUESTION_FOCUS: Record<"date" | "party" | "outing" | "budget", string> = {
-  date: "Ask what day they are going. If they said this weekend or next weekend, ask whether they mean Saturday or Sunday.",
-  party: "Ask how many people are going.",
-  outing: "Ask what kind of outing they want: dinner, drinks, or something else.",
-  budget: "Ask whether the dollar amount is per person or for the whole group.",
-};
 
 const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
 const NARROW_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
-function preferencePrompt(choices: AskFor[], company: string | null) {
-  const lines = choices.filter(isPreference).map((choice) => `${choice}: ${preferenceQuestion(choice, company)}`);
-  return `Choose exactly one allowed question and copy its wording unchanged. You may add a brief acknowledgement such as \"Ok\" before it, but do not restate the plan. If both service and room are allowed, choose the one that fits this conversation. Do not ask the other. Do not choose location or price every time when another allowed question would narrow this plan more. Return that question's id in questionId.\nAllowed questions:\n${lines.join("\n")}`;
+function exampleFor(ask: AskFor, state: PlanningState) {
+  if (ask === "availability") return AVAILABILITY_CONFLICT_REPLY;
+  if (ask === "date") {
+    return state.dateText && /weekend/i.test(state.dateText) ? "Which day, Saturday or Sunday?" : "What day are you going?";
+  }
+  if (ask === "party") return "How many people are going?";
+  if (ask === "budget") return `Is that $${state.budgetAmount ?? "that amount"} each or for everyone?`;
+  if (ask === "outing") return "What kind of outing do you want: dinner, drinks, or something else?";
+  if (isPreference(ask)) return preferenceQuestion(ask, state.company);
+  return "What should the next place have that these did not?";
+}
+
+function choiceInstructions(state: PlanningState, allowed: AskFor[]) {
+  const lines = allowed.map((ask) => `${ask}: ${exampleFor(ask, state)}`);
+  return `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. Choose one allowed topic and ask about it in your own words. The question guide is the source for the point and the choices. A short line under Allowed topics is only a reminder. Phrase it freshly. A short acknowledgement such as "Ok" or "Got it" is fine. Do not repeat the organizer's plan back to them. Put the topic id in questionId and your question in reply.\nAllowed topics:\n${lines.join("\n")}\nKnown plan: ${JSON.stringify(state)}.`;
+}
+
+function questionGuide() {
+  return readFileSync(path.join(process.cwd(), "LUNA_QUESTION_EXAMPLES.md"), "utf8");
 }
 
 function getClient() {
@@ -64,22 +71,41 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
   recommendations: RecommendationCard[];
   model: string;
   usage: TokenUsage | null;
+  topic: string | null;
 }> {
   const decision = decideTurn(messages);
-  if (decision.state.scheduleConflict) {
-    return {
-      reply: composeFollowUp(decision.state, decision.askFor ?? "date", decision.userTurns),
-      lead: null,
-      recommendations: [],
-      model: "planning-state",
-      usage: null,
-    };
+  if (decision.askFor === "availability" || decision.state.scheduleConflict) {
+    const availability = planAvailability(messages);
+    return speakQuestion(
+      messages,
+      `You are WhatDaMove. The organizer already listed free time, and there is no span everyone shares. A usable window requires the latest start to be earlier than the earliest end. A shared endpoint, such as one person ending at 9pm and another starting at 9pm, is not enough. Ask in your own words about changing the hours so everyone overlaps. If you already asked, follow up from what they just said. The example shows the point. Phrase it freshly and do not copy it word for word: "${AVAILABILITY_CONFLICT_REPLY}"\nParsed availability: ${JSON.stringify({ participants: availability.participants, windows: availability.windows })}`,
+      AVAILABILITY_CONFLICT_REPLY,
+      ["availability"],
+      "availability",
+    );
   }
   if (decision.revision === "ask") {
-    return { reply: DISLIKE_QUESTION, lead: null, recommendations: [], model: "planning-state", usage: null };
+    return speakQuestion(
+      messages,
+      `You are WhatDaMove. The organizer did not like the recommendations. Say so and ask what they want changed, in your own words. The example shows the point. Phrase it freshly and do not copy it word for word: "${DISLIKE_QUESTION}"`,
+      DISLIKE_QUESTION,
+      ["dislike"],
+      "dislike",
+    );
   }
   if (decision.revision === "probe") {
-    return askRevision(messages, decision.state);
+    const feedback = messages
+      .filter((message) => message.role === "user")
+      .slice(-3)
+      .map((message) => message.content)
+      .join(" ");
+    return speakQuestion(
+      messages,
+      `You are WhatDaMove. The organizer did not like the recommendations. They said: ${feedback}. Ask one follow-up in your own words about a preference that would change the next place. The example shows the point. Phrase it freshly and do not copy it word for word: "What should the next place have that these did not?"\nKnown plan: ${JSON.stringify(decision.state)}.`,
+      "What should the next place have that these did not?",
+      ["revision"],
+      "revision",
+    );
   }
   if (decision.revision === "keep") {
     return {
@@ -88,28 +114,43 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
       recommendations: [],
       model: "planning-state",
       usage: null,
+      topic: null,
     };
   }
   if (decision.mode === "ask" && decision.askFor) {
-    return askLuna(messages, decision.state, decision.askFor, decision.choices, decision.userTurns);
+    const allowed = decision.choices.length > 0 ? decision.choices : [decision.askFor];
+    return speakQuestion(
+      messages,
+      choiceInstructions(decision.state, allowed),
+      composeFollowUp(decision.state, decision.askFor, decision.userTurns),
+      allowed,
+      decision.askFor,
+    );
   }
-  return recommendLuna(messages, decision.state, decision.revision === "narrow");
+  const recommendation = await recommendLuna(messages, decision.state, decision.revision === "narrow");
+  return { ...recommendation, topic: null };
 }
 
-async function askLuna(messages: ChatTurn[], state: PlanningState, askFor: AskFor, choices: AskFor[], turn: number) {
-  const preferenceChoices = choices.filter(isPreference);
-  const fallbackAsk = preferenceChoices.includes(askFor as (typeof preferenceChoices)[number])
-    ? askFor
-    : (preferenceChoices[0] ?? askFor);
-  const fallback = composeFollowUp(state, fallbackAsk, turn);
-  const preferenceTurn = preferenceChoices.length > 0;
+async function speakQuestion(
+  messages: ChatTurn[],
+  instructions: string,
+  fallback: string,
+  allowed: string[],
+  fallbackTopic: string,
+) {
+  const canned = {
+    reply: fallback,
+    lead: null,
+    recommendations: [] as RecommendationCard[],
+    model: "planning-state",
+    usage: null,
+    topic: fallbackTopic,
+  };
   try {
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: preferenceTurn
-        ? `${PREFERENCE_INSTRUCTIONS}\nKnown plan: ${JSON.stringify(state)}. ${preferencePrompt(preferenceChoices, state.company)}`
-        : `${QUESTION_INSTRUCTIONS}\nKnown plan: ${JSON.stringify(state)}. ${QUESTION_FOCUS[askFor as "date" | "party" | "outing" | "budget"]}`,
+      instructions: `${instructions}\n\nQuestion guide:\n${questionGuide()}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,
@@ -118,18 +159,16 @@ async function askLuna(messages: ChatTurn[], state: PlanningState, askFor: AskFo
         verbosity: "low",
         format: {
           type: "json_schema",
-          name: "probing_question",
+          name: "spoken_question",
           strict: true,
           schema: {
             type: "object",
             additionalProperties: false,
-            properties: preferenceTurn
-              ? {
-                  questionId: { type: "string", enum: preferenceChoices },
-                  reply: { type: "string" },
-                }
-              : { reply: { type: "string" } },
-            required: preferenceTurn ? ["questionId", "reply"] : ["reply"],
+            properties: {
+              questionId: { type: "string", enum: allowed },
+              reply: { type: "string" },
+            },
+            required: ["questionId", "reply"],
           },
         },
       },
@@ -137,64 +176,26 @@ async function askLuna(messages: ChatTurn[], state: PlanningState, askFor: AskFo
     const usage = usageOf(response);
     const parsed = JSON.parse(response.output_text) as { questionId?: unknown; reply?: unknown };
     const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
-    const picked = preferenceChoices.find((choice) => choice === parsed.questionId) ?? fallbackAsk;
-    if (!acceptQuestion(reply, state, picked) || textNamesVenue(reply)) {
-      console.info(JSON.stringify({ event: "luna_fallback", reason: "question_rejected" }));
-      return { reply: composeFollowUp(state, picked, turn), lead: null, recommendations: [], model, usage };
+    if (!reply) {
+      console.info(JSON.stringify({ event: "luna_fallback", reason: "question_empty" }));
+      return { ...canned, model, usage };
     }
-    return { reply, lead: null, recommendations: [], model, usage };
+    const questionId = typeof parsed.questionId === "string" ? parsed.questionId : "";
+    return {
+      reply,
+      lead: null,
+      recommendations: [],
+      model,
+      usage,
+      topic: allowed.includes(questionId) ? questionId : fallbackTopic,
+    };
   } catch (error) {
     if (error instanceof Error && error.message === "MISSING_KEY") throw error;
     console.info(JSON.stringify({ event: "luna_fallback", reason: "question_error" }));
-    return { reply: fallback, lead: null, recommendations: [], model: "planning-state", usage: null };
+    return canned;
   }
 }
 
-async function askRevision(messages: ChatTurn[], state: PlanningState) {
-  const feedback = messages
-    .filter((message) => message.role === "user")
-    .slice(-3)
-    .map((message) => message.content)
-    .join(" ");
-  const fallback = "What should the next place have that these did not?";
-  try {
-    const { client, model } = getClient();
-    const response = await client.responses.create({
-      model,
-      instructions: `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer did not like the recommendations. They said: ${feedback}. Ask exactly one narrowing question about a preference that is still missing, using what they already told you. Do not ask them to repeat it. Do not ask for the day, party size, or kind of outing when those are already known. Do not name a venue. Do not mention bookings, reservations, calling, or availability. Use exactly one question mark.\nKnown plan: ${JSON.stringify(state)}.`,
-      input: messages.map((message) => ({ role: message.role, content: message.content })),
-      max_output_tokens: MAX_OUTPUT_TOKENS,
-      store: false,
-      reasoning: { effort: "low" },
-      text: {
-        verbosity: "low",
-        format: {
-          type: "json_schema",
-          name: "revision_question",
-          strict: true,
-          schema: {
-            type: "object",
-            additionalProperties: false,
-            properties: { reply: { type: "string" } },
-            required: ["reply"],
-          },
-        },
-      },
-    });
-    const usage = usageOf(response);
-    const parsed = JSON.parse(response.output_text) as { reply?: unknown };
-    const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
-    if (!acceptQuestion(reply, state) || textNamesVenue(reply)) {
-      console.info(JSON.stringify({ event: "luna_fallback", reason: "revision_rejected" }));
-      return { reply: fallback, lead: null, recommendations: [], model, usage };
-    }
-    return { reply, lead: null, recommendations: [], model, usage };
-  } catch (error) {
-    if (error instanceof Error && error.message === "MISSING_KEY") throw error;
-    console.info(JSON.stringify({ event: "luna_fallback", reason: "revision_error" }));
-    return { reply: fallback, lead: null, recommendations: [], model: "planning-state", usage: null };
-  }
-}
 
 async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow = false) {
   const userText = messages

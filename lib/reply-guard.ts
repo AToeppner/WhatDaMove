@@ -12,7 +12,7 @@ export function acceptQuestion(reply: string, state: PlanningState, askFor?: Ask
   if ((text.match(/\?/g) ?? []).length !== 1) return false;
   if (state.partySize !== null && /how many|party size|size of (?:the |your )?group|how big is (?:the |your )?(?:group|party)|how many (?:of you|friends|people)/i.test(text)) return false;
   if (state.dateText && dateIsSpecific(state) && /what (?:day|night|date)|which (?:day|night)|when (?:are|do|should|would)|what night/i.test(text)) return false;
-  if (state.timeText && /what time/i.test(text)) return false;
+  if (askFor !== "availability" && state.timeText && /what time/i.test(text)) return false;
   if (state.minimumAge && /21\+? or older|everyone(?: is)? 21|over 21|under 21/i.test(text)) return false;
   if (state.cuisine && /what (?:kind of |type of )?food|which cuisine|what cuisine/i.test(text)) return false;
   if (askFor && isPreference(askFor) && !replyMatchesPreference(askFor, text)) return false;

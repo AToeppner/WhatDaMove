@@ -1,8 +1,10 @@
+import { AVAILABILITY_CONFLICT_REPLY } from "@/lib/availability";
 import { isPreference, preferenceQuestion } from "@/lib/question-bank";
 
 export type ChatTurn = {
   role: "user" | "assistant";
   content: string;
+  topic?: string;
 };
 
 export type BudgetBasis = "per_person" | "group";
@@ -263,9 +265,10 @@ function acknowledgement(heard: string, turn: number) {
 
 export function composeFollowUp(
   state: PlanningState,
-  askFor: "date" | "party" | "outing" | "budget" | "location" | "price" | "cuisine" | "service" | "room" | "drinks" | "patio" | "activity",
+  askFor: "date" | "party" | "outing" | "budget" | "availability" | "location" | "price" | "cuisine" | "service" | "room" | "drinks" | "patio" | "activity",
   turn = 0,
 ) {
+  if (askFor === "availability") return AVAILABILITY_CONFLICT_REPLY;
   if (state.scheduleConflict) {
     return "There isn’t a time everyone listed can make. Should we try another day?";
   }

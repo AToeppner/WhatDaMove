@@ -10,6 +10,7 @@ type ChatMessage = {
   id: string;
   role: Role;
   content: string;
+  topic?: string;
   kind?: "recommendation";
   name?: string;
   bridge?: string | null;
@@ -175,7 +176,9 @@ export function ChatApp() {
     setDraft("");
     const history = [...messages, userMessage]
       .slice(-16)
-      .map((message) => ({ role: message.role, content: message.content }));
+      .map((message) =>
+        message.topic ? { role: message.role, content: message.content, topic: message.topic } : { role: message.role, content: message.content },
+      );
     setMessages((current) => [...current, userMessage]);
 
     try {
@@ -191,12 +194,14 @@ export function ChatApp() {
       const payload = (await response.json().catch(() => null)) as {
         reply?: unknown;
         lead?: unknown;
+        topic?: unknown;
         error?: unknown;
         recommendations?: unknown;
       } | null;
       const recommendations = recommendationMessages(payload?.recommendations);
       const lead = typeof payload?.lead === "string" ? payload.lead.trim() : "";
       const reply = typeof payload?.reply === "string" ? payload.reply.trim() : "";
+      const topic = typeof payload?.topic === "string" ? payload.topic : undefined;
       if (!response.ok || (recommendations.length === 0 && !reply)) {
         const message =
           payload && typeof payload.error === "string"
@@ -206,7 +211,7 @@ export function ChatApp() {
       }
       const next: ChatMessage[] = [];
       if (lead) next.push({ id: newId(), role: "assistant", content: lead });
-      if (reply) next.push({ id: newId(), role: "assistant", content: reply });
+      if (reply) next.push({ id: newId(), role: "assistant", content: reply, ...(topic ? { topic } : {}) });
       next.push(...recommendations);
       for (const message of next) {
         if (sessionRef.current !== session) return;

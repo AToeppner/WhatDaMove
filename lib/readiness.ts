@@ -1,4 +1,5 @@
-import { replyMatchesPreference, type PreferenceAsk } from "@/lib/question-bank";
+import { planAvailability } from "@/lib/availability";
+import { isPreference, replyMatchesPreference, type PreferenceAsk } from "@/lib/question-bank";
 import {
   dateIsSpecific,
   extractPlanningState,
@@ -8,7 +9,7 @@ import {
 
 export type { ChatTurn };
 
-export type AskFor = "date" | "party" | "outing" | "budget" | PreferenceAsk;
+export type AskFor = "date" | "party" | "outing" | "budget" | "availability" | PreferenceAsk;
 
 export type Revision = "ask" | "probe" | "narrow" | "keep" | null;
 
@@ -40,6 +41,10 @@ export function decideTurn(messages: ChatTurn[], now = new Date()): TurnDecision
     state.budgetAmount,
   ].filter((value) => value !== null).length;
 
+  if (planAvailability(messages, now).clarification.kind === "no_overlap") {
+    return { mode: "ask", userTurns, descriptorCount, askFor: "availability", choices: ["availability"], revision: null, state };
+  }
+
   const revision = nextRevision(messages);
   if (revision === "ask" || revision === "keep" || revision === "probe") {
     return { mode: "ask", userTurns, descriptorCount, askFor: null, choices: [], revision, state };
@@ -53,14 +58,25 @@ export function decideTurn(messages: ChatTurn[], now = new Date()): TurnDecision
   }
 
   const required = nextRequired(state, messages);
-  if (required) return { mode: "ask", userTurns, descriptorCount, askFor: required, choices: [required], revision: null, state };
+  if (required) {
+    const choices = openQuestions(state, messages);
+    return {
+      mode: "ask",
+      userTurns,
+      descriptorCount,
+      askFor: required,
+      choices: choices.length > 0 ? choices : [required],
+      revision: null,
+      state,
+    };
+  }
   if (!dateIsSpecific(state) || state.partySize === null) {
     return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
   }
 
   if (!outingKnown(state)) {
     const lastAssistant = [...messages].reverse().find((message) => message.role === "assistant");
-    if (!lastAssistant || !alreadyAsked(lastAssistant.content, "outing")) {
+    if (!lastAssistant || !alreadyAsked(lastAssistant, "outing")) {
       return { mode: "ask", userTurns, descriptorCount, askFor: "outing", choices: ["outing"], revision: null, state };
     }
     return { mode: "propose", userTurns, descriptorCount, askFor: null, choices: [], revision: null, state };
@@ -80,7 +96,9 @@ function nextRevision(messages: ChatTurn[]): Revision {
   if (!lastUser) return null;
   const text = lastUser.content;
   if (acceptsPlan(text)) return "keep";
-  const asked = messages.some((message) => message.role === "assistant" && message.content.includes(DISLIKE_QUESTION));
+  const asked = messages.some(
+    (message) => message.role === "assistant" && (message.topic === "dislike" || message.content.includes(DISLIKE_QUESTION)),
+  );
   if (!asked && expressesDislike(text)) return "ask";
   if (!asked) return null;
   const quota = hasNarrowingDetail(feedbackText(messages)) ? 1 : 2;
@@ -98,9 +116,13 @@ function feedbackText(messages: ChatTurn[]) {
 }
 
 function revisionQuestionsAsked(messages: ChatTurn[]) {
-  const start = messages.findIndex((message) => message.role === "assistant" && message.content.includes(DISLIKE_QUESTION));
+  const start = messages.findIndex(
+    (message) => message.role === "assistant" && (message.topic === "dislike" || message.content.includes(DISLIKE_QUESTION)),
+  );
   if (start < 0) return 0;
-  return messages.slice(start + 1).filter((message) => message.role === "assistant" && message.content.includes("?")).length;
+  return messages
+    .slice(start + 1)
+    .filter((message) => message.role === "assistant" && (message.topic === "revision" || message.content.includes("?"))).length;
 }
 
 function expressesDislike(text: string) {
@@ -131,13 +153,18 @@ function hasNarrowingDetail(text: string) {
   );
 }
 
-function nextRequired(state: PlanningState, messages: ChatTurn[]): AskFor | null {
+function openQuestions(state: PlanningState, messages: ChatTurn[]): AskFor[] {
   const needed: AskFor[] = [];
   if (!dateIsSpecific(state)) needed.push("date");
   if (state.partySize === null) needed.push("party");
   if (state.budgetAmount !== null && state.budgetBasis === null) needed.push("budget");
-  const lastAssistant = [...messages].reverse().find((message) => message.role === "assistant");
-  return needed.find((ask) => !lastAssistant || !alreadyAsked(lastAssistant.content, ask)) ?? null;
+  if (!outingKnown(state)) needed.push("outing");
+  return needed.filter((ask) => !messages.some((message) => message.role === "assistant" && alreadyAsked(message, ask)));
+}
+
+function nextRequired(state: PlanningState, messages: ChatTurn[]): AskFor | null {
+  const needed = openQuestions(state, messages).filter((ask) => ask !== "outing");
+  return needed[0] ?? null;
 }
 
 function outingKnown(state: PlanningState) {
@@ -157,7 +184,7 @@ function openPreferences(state: PlanningState, messages: ChatTurn[]): Preference
     .join("\n");
   const open: PreferenceAsk[] = [];
   const closed = (topic: PreferenceAsk) =>
-    preferenceKnown(topic, state, userText) || replyMatchesPreference(topic, assistantText);
+    topicWasAsked(messages, topic) || preferenceKnown(topic, state, userText) || replyMatchesPreference(topic, assistantText);
   if (!closed("location")) open.push("location");
   if (!closed("price")) open.push("price");
   if (wantsDinner(state, userText) && !state.cuisine && !closed("cuisine")) open.push("cuisine");
@@ -206,14 +233,16 @@ function preferenceKnown(topic: PreferenceAsk, state: PlanningState, userText: s
 }
 
 function preferenceCount(messages: ChatTurn[]) {
-  return messages.filter(
-    (message) =>
-      message.role === "assistant" &&
-      isPreferenceAskMessage(message.content),
-  ).length;
+  return messages.filter((message) => message.role === "assistant" && isPreferenceAskMessage(message)).length;
 }
 
-function isPreferenceAskMessage(content: string) {
+function topicWasAsked(messages: ChatTurn[], topic: string) {
+  return messages.some((message) => message.role === "assistant" && message.topic === topic);
+}
+
+function isPreferenceAskMessage(message: ChatTurn) {
+  if (message.topic && isPreference(message.topic)) return true;
+  const content = message.content;
   return (
     replyMatchesPreference("location", content) ||
     replyMatchesPreference("price", content) ||
@@ -226,9 +255,13 @@ function isPreferenceAskMessage(content: string) {
   );
 }
 
-function alreadyAsked(content: string, ask: AskFor) {
+function alreadyAsked(message: ChatTurn, ask: AskFor) {
+  if (message.topic === ask) return true;
+  const content = message.content;
   if (ask === "party") return /how many people are going/i.test(content);
   if (ask === "date") return /what day are you going|which day, saturday or sunday/i.test(content);
   if (ask === "budget") return /each or \$\d+ for everyone/i.test(content);
-  return /what kind of outing/i.test(content);
+  if (ask === "outing") return /what kind of outing/i.test(content);
+  if (ask === "availability") return content.includes("There isn’t a time everyone listed can make.");
+  return false;
 }
