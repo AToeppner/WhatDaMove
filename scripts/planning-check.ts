@@ -2,7 +2,7 @@ import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
 import { applySpokenBridges, assembleRecommendations, recommendationBridge, recommendationTranscript } from "@/lib/recommendations";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
-import { chooseRecommendationVenues, dealsForPlan, eligibleVenues, resolveVenuePick } from "@/lib/venues";
+import { chooseRecommendationVenues, dealsForPlan, eligibleVenues, offeredVenueNames, resolveVenuePick } from "@/lib/venues";
 
 const now = new Date("2026-10-15T19:00:00Z");
 const failures: string[] = [];
@@ -223,6 +223,14 @@ check(
 check(
   "downtown restaurants serve food",
   downtown.every((venue) => /restaurant|cafe|food/.test(venue.kind)),
+  true,
+);
+const shownDowntown = downtown[0]?.name ?? "";
+const anotherDowntown = chooseRecommendationVenues("I want a restaurant located downtown", { exclude: [shownDowntown] });
+check("another round drops the shown place", anotherDowntown.some((venue) => venue.name === shownDowntown), false);
+check(
+  "a shown name is remembered",
+  offeredVenueNames([{ role: "assistant", content: shownDowntown }]).includes(shownDowntown),
   true,
 );
 const mexican = chooseRecommendationVenues("Dinner with my family, Mexican tacos");

@@ -24,9 +24,9 @@ import {
   venuePromptRecord,
 } from "@/lib/venues";
 
-const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. A place already recommended in this chat is omitted from the candidate list. Do not name it again. If the list is shorter because those places were removed, the lead can say so. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
-const NARROW_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+const NARROW_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. A place already recommended in this chat is omitted from the candidate list. Do not name it again. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
 function exampleFor(ask: AskFor, state: PlanningState) {
   if (ask === "availability") return AVAILABILITY_CONFLICT_REPLY;
@@ -202,12 +202,16 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     .filter((message) => message.role === "user")
     .map((message) => message.content)
     .join("\n");
-  const exclude = narrow ? offeredVenueNames(messages) : [];
+  const alreadyShown = offeredVenueNames(messages);
+  const exclude = alreadyShown;
   const limit = narrow ? 1 : 3;
   const eligible = eligibleVenues(userText, exclude);
   if (eligible.length === 0) {
+    const seenBefore = alreadyShown.length > 0 && eligibleVenues(userText, []).length > 0;
     return {
-      reply: "I don’t have a place in the venue list that meets that. I won’t fill the gap with somewhere that misses the location or the kind of place you asked for.",
+      reply: seenBefore
+        ? "Those are the places I have that fit. I won’t recommend the same one again."
+        : "I don’t have a place in the venue list that meets that. I won’t fill the gap with somewhere that misses the location or the kind of place you asked for.",
       lead: null,
       recommendations: [],
       model: "venue-card",
@@ -222,7 +226,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\nPlan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
+      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,

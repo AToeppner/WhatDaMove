@@ -43,6 +43,7 @@ Done when the bot remembers constraints without repeatedly requesting known answ
 Done when no fabricated deals, hours, prices, or activities appear in reviewed scenarios.
 
 ## Stage 5 — Revisions and final plan
+- [x] After a place is recommended once, leave it out of every later set, including when the organizer asks for more options.
 - [ ] Support “cheaper,” “earlier,” “no alcohol,” and “someone has an allergy.”
 - [ ] Revalidate all constraints after changes.
 - [ ] Save plan versions and explicit user acceptance.
@@ -71,6 +72,10 @@ Done when pilot evidence is exportable and the bot remains live.
 - [ ] Retest with at least five users using the same metrics.
 - [ ] Compare results honestly, including limitations and unresolved failures.
 Done when the report can trace every improvement to evidence.
+
+## Noted November 4, 2026 — do not repeat a shown place
+
+Once a place has been recommended, leave it out of every later recommendation. A request for more options, a dislike, and a narrower follow-up all count. The recommendation prompt lists those places and the candidate list omits them. If fewer new places fit, show only those and say the list is short. Do not invent a replacement. If every place that fits was already shown, say so and do not repeat a card.
 
 ## Next steps — decided October 28, 2026
 

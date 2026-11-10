@@ -498,6 +498,16 @@ export function ChatApp() {
               </div>
             </div>
           ) : null}
+          {messages.some((message) => message.kind === "recommendation") ? (
+            <a
+              href="https://forms.gle/FCEb924ogwk9KKMw7"
+              target="_blank"
+              rel="noreferrer"
+              className="w-fit rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+            >
+              Give feedback
+            </a>
+          ) : null}
           {error ? (
             <p className="text-sm text-red-300" role="alert">
               {error}
