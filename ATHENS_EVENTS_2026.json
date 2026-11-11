@@ -1,0 +1,826 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "Athens Events and Entertainment Guide",
+  "created_on": "2026-11-11",
+  "coverage": "Concerts, sports, markets, and holiday events in Athens, GA for November and December 2026.",
+  "verification_policy": {
+    "only_verified_facts_are_factual": true,
+    "deals_are_posted_not_confirmed": false,
+    "gameday_only_deals_need_a_game": false
+  },
+  "venues": [
+    {
+      "id": "40_watt_club",
+      "name": "40 Watt Club",
+      "kind": "venue",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Peter Holsapple, Don Dixon & Murray Attaway",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, November 11, 2026",
+          "limitations": "$20 advance / $25 door"
+        },
+        {
+          "name": "Deerhoof & Regulator",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, November 12, 2026",
+          "limitations": "$19 advance / $21 door"
+        },
+        {
+          "name": "The Heavy Heavy (Early Show)",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 13, 2026",
+          "limitations": "$25 advance / $30 door"
+        },
+        {
+          "name": "J. Roddy Walston (Late Show)",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 13, 2026",
+          "limitations": "$20 advance / $25 door"
+        },
+        {
+          "name": "Tobacco Road / Wim Tapley & The Cannons",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, November 18, 2026",
+          "limitations": "$20 advance / $25 door (or $35 2-pack)"
+        },
+        {
+          "name": "Austin Snell (Colors Tour)",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, November 19, 2026",
+          "limitations": "$21 advance / $26 door (VIP packages up to $115)"
+        },
+        {
+          "name": "Kurt Vile & The Violators",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 20, 2026",
+          "limitations": "$35"
+        },
+        {
+          "name": "Heavens to Betsy & Fatal Error",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Saturday, November 21, 2026",
+          "limitations": "$30 advance / $35 door"
+        },
+        {
+          "name": "Space for All Benefit Concert (Thanksgiving Eve)",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Benefit concert event",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, November 25, 2026",
+          "limitations": "$20 advance / $25 door"
+        },
+        {
+          "name": "Dancefx: Sins of the Season Burlesque Show",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Dance and burlesque performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, December 2, 2026",
+          "limitations": "$20 to $35"
+        },
+        {
+          "name": "Athens, GA Inside Out Reunion Concert (Night 1)",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Reunion concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, December 3, 2026",
+          "limitations": "$25 to $40"
+        },
+        {
+          "name": "Athens, GA Inside Out Reunion Concert (Night 2)",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Reunion concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, December 4, 2026",
+          "limitations": "$25 to $40"
+        },
+        {
+          "name": "Karly Hartzman (Solo) & Verity Den",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Tuesday, December 8, 2026",
+          "limitations": "$25 advance / $30 door"
+        },
+        {
+          "name": "Classic City Wrestling with Johnny Falloon",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Wrestling event",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Saturday, December 12, 2026",
+          "limitations": "$15 to $25"
+        },
+        {
+          "name": "Bloodkin & Friends feat. Kevn Kinney",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, December 18, 2026",
+          "limitations": "$25 advance / $30 door"
+        },
+        {
+          "name": "Hayride & Twin Schematic",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, December 30, 2026",
+          "limitations": "$10"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "georgia_theatre",
+      "name": "Georgia Theatre",
+      "kind": "venue",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "The Circus & No Love For The Middle Child",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, November 11, 2026",
+          "limitations": "$20 to $30"
+        },
+        {
+          "name": "Passengers Unknown",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, November 12, 2026",
+          "limitations": "$20 to $30"
+        },
+        {
+          "name": "William & the Really Nothings / BrOasis (Tributes)",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Tribute concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 13, 2026",
+          "limitations": "$15 to $25"
+        },
+        {
+          "name": "Pi'erre Bourne, Hardrock & Sharc",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Live concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, December 2, 2026",
+          "limitations": "$25 to $40"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "akins_ford_arena",
+      "name": "Akins Ford Arena",
+      "kind": "arena",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Athens Rock Lobsters vs. Fayetteville Marksmen",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Professional hockey game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 13, 2026",
+          "limitations": "$18 to $45"
+        },
+        {
+          "name": "Athens Rock Lobsters",
+          "days": [
+            "Friday",
+            "Saturday"
+          ],
+          "summary": "Professional hockey games",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 20, 2026 & Saturday, November 21, 2026",
+          "limitations": "$18 to $45"
+        },
+        {
+          "name": "Athens Rock Lobsters",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Professional hockey game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, November 25, 2026",
+          "limitations": "$18 to $45"
+        },
+        {
+          "name": "WWE Road to Survivor Series: War Games Tour",
+          "days": [
+            "Friday"
+          ],
+          "summary": "Professional wrestling event",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, November 27, 2026",
+          "limitations": "$30 to $110+"
+        },
+        {
+          "name": "Athens Rock Lobsters vs. Quad City Storm",
+          "days": [
+            "Saturday",
+            "Sunday"
+          ],
+          "summary": "Professional hockey games",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Saturday, December 5, 2026 & Sunday, December 6, 2026",
+          "limitations": "$18 to $45"
+        },
+        {
+          "name": "Athens Rock Lobsters vs. Macon Mayhem",
+          "days": [
+            "Friday",
+            "Saturday"
+          ],
+          "summary": "Professional hockey games",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Friday, December 11, 2026 & Saturday, December 12, 2026",
+          "limitations": "$18 to $45"
+        },
+        {
+          "name": "New Year's Eve Event / Hockey Game",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "New Year's Eve celebration and hockey event",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, December 31, 2026",
+          "limitations": "Varies by venue ($20 to $50+)"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "sanford_stadium",
+      "name": "Sanford Stadium",
+      "kind": "stadium",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Football: Missouri Tigers",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "NCAA college football game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Saturday, November 14, 2026 (3:30 PM)",
+          "limitations": "$75 to $250+"
+        },
+        {
+          "name": "Football: Georgia Tech Yellow Jackets",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "NCAA college football game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Saturday, November 28, 2026 (Time TBA)",
+          "limitations": "$90 to $300+"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "stegeman_coliseum",
+      "name": "Stegeman Coliseum",
+      "kind": "arena",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Men's Basketball vs. Florida Gulf Coast Eagles",
+          "days": [
+            "Monday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Monday, November 9, 2026 (7:00 PM)",
+          "limitations": "$10 to $30"
+        },
+        {
+          "name": "Men's Basketball vs. Jacksonville Dolphins",
+          "days": [
+            "Monday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Monday, November 16, 2026 (7:00 PM)",
+          "limitations": "$10 to $25"
+        },
+        {
+          "name": "Men's Basketball vs. Boston College Eagles",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Tuesday, December 1, 2026 (5:00 PM)",
+          "limitations": "$15 to $35"
+        },
+        {
+          "name": "Men's Basketball vs. Alabama A&M Bulldogs",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Sunday, December 13, 2026 (2:00 PM)",
+          "limitations": "$10 to $25"
+        },
+        {
+          "name": "Men's Basketball vs. West Georgia Wolves",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, December 16, 2026 (6:00 PM)",
+          "limitations": "$10 to $25"
+        },
+        {
+          "name": "Men's Basketball vs. Gardner-Webb Runnin' Bulldogs",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Sunday, December 20, 2026 (2:00 PM)",
+          "limitations": "$10 to $25"
+        },
+        {
+          "name": "Men's Basketball vs. North Florida Ospreys",
+          "days": [
+            "Tuesday"
+          ],
+          "summary": "NCAA college basketball game",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Tuesday, December 29, 2026 (7:00 PM)",
+          "limitations": "$10 to $25"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "the_classic_center_theatre",
+      "name": "The Classic Center Theatre",
+      "kind": "theatre",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "A Celtic Christmas",
+          "days": [
+            "Wednesday"
+          ],
+          "summary": "Holiday concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Wednesday, December 16, 2026",
+          "limitations": "$35 to $75"
+        },
+        {
+          "name": "John Berry: 30th Anniversary Christmas Tour",
+          "days": [
+            "Thursday"
+          ],
+          "summary": "Holiday concert tour performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Thursday, December 17, 2026",
+          "limitations": "$40 to $80"
+        },
+        {
+          "name": "The Nutcracker Ballet",
+          "days": [
+            "Sunday"
+          ],
+          "summary": "Holiday ballet performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Sunday, December 20, 2026",
+          "limitations": "$30 to $65"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    },
+    {
+      "id": "other_venues",
+      "name": "Various Athens Locations",
+      "kind": "multiple",
+      "city": "Athens",
+      "state": "GA",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11",
+      "deals_only": false,
+      "verified_facts": {},
+      "user_tags": [],
+      "deals": [
+        {
+          "name": "Beechwood Shopping Center Holiday Market",
+          "days": [
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "summary": "Holiday market event",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "November 27 \u2013 December 12, 2026"
+        },
+        {
+          "name": "Athens Holiday Market at Big City Bread Cafe",
+          "days": [
+            "Thursday",
+            "Friday"
+          ],
+          "summary": "Holiday market event",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "December 10 \u2013 11, 2026 (5:00 PM \u2013 9:00 PM)"
+        },
+        {
+          "name": "Indie South Fair: Holiday Hooray!",
+          "days": [
+            "Saturday",
+            "Sunday"
+          ],
+          "summary": "Holiday craft and vendor fair",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "December 12 \u2013 13, 2026"
+        },
+        {
+          "name": "Winterville Wonderland Christmas Market",
+          "days": [
+            "Saturday"
+          ],
+          "summary": "Christmas market event",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "December 12, 2026"
+        },
+        {
+          "name": "Christmas in the Classic City Concert (UGA Hodgson Concert Hall)",
+          "days": [
+            "Monday"
+          ],
+          "summary": "Holiday concert performance",
+          "recurrence": "One-time",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "Monday, December 14, 2026",
+          "limitations": "Free admission"
+        },
+        {
+          "name": "The Good Grief Trio Performs A Charlie Brown Christmas (Hendershot's)",
+          "days": [
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "summary": "Holiday jazz tribute performance",
+          "recurrence": "Multiple dates",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "December 17 \u2013 20, 2026",
+          "limitations": "$15 to $25"
+        },
+        {
+          "name": "The State Botanical Garden of Georgia Winter WonderLights",
+          "days": [
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "summary": "Holiday light show display",
+          "recurrence": "Seasonal recurring",
+          "source_url": "",
+          "source_name": "events.docx",
+          "checked_on": "2026-11",
+          "status": "scheduled",
+          "time_window": "5:30 PM to 9:30 PM across multiple dates in Nov/Dec 2026"
+        }
+      ],
+      "research_gaps": [],
+      "sources": [
+        {
+          "url": "",
+          "checked_on": "2026-11",
+          "supports": "Events data from events.docx"
+        }
+      ]
+    }
+  ]
+}
