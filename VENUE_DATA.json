@@ -856,7 +856,7 @@
           "Live Music Venue",
           "Bar available"
         ],
-        "event_calendar_url": "https://www.40watt.com/",
+        "event_calendar_url": "https://www.40watt.com/schedule/",
         "ticket_price_policy": "Varies by show; check official event/ticket link."
       },
       "user_tags": [
@@ -891,6 +891,51 @@
         "Current prices, cover charges, tax and tip",
         "Party size and dietary/accessibility needs",
         "Specific show date, ticket stock, age minimum and doors/show times"
+      ]
+    },
+    {
+      "id": "georgia_theatre",
+      "name": "Georgia Theatre",
+      "kind": "live_music_venue",
+      "city": "Athens",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "website_url": "https://www.georgiatheatre.com/",
+      "record_status": "partial_verified",
+      "last_checked": "2026-11-11",
+      "verified_facts": {
+        "address": "215 North Lumpkin Street, Athens, GA 30601",
+        "features": [
+          "ticketed concerts",
+          "Live Music Venue"
+        ],
+        "event_calendar_url": "https://www.georgiatheatre.com/calendar/"
+      },
+      "user_tags": [
+        "Georgia Theatre"
+      ],
+      "sources": [
+        {
+          "url": "https://www.georgiatheatre.com/calendar/",
+          "checked_on": "2026-11-11",
+          "supports": "Public calendar. Show list is loaded live from the venue events feed."
+        }
+      ],
+      "price_per_person_usd": null,
+      "menu_price_samples": [],
+      "hours": null,
+      "capacity": null,
+      "dietary_accommodations": null,
+      "accessibility": null,
+      "deals": [],
+      "events": [],
+      "lodging": null,
+      "research_gaps": [
+        "Shows are fetched when someone asks for live music. They are not stored in this file."
+      ],
+      "requires_confirmation": [
+        "Ticket stock and the age rule for a specific show"
       ]
     }
   ],

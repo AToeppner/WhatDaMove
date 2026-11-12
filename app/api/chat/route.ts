@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS } from "@/lib/chat-limits";
+import { CHAT_MODEL, MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS } from "@/lib/chat-limits";
 import { cleanPilotEmail, saveChatTurn, saveSessionEmail } from "@/lib/chat-log";
 import { recommendationTranscript } from "@/lib/recommendations";
 import { costOf, createPlannerReply, type ChatTurn } from "@/lib/planner";
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
     reserved = true;
     const result = await createPlannerReply(messages);
     const spent =
-      result.model === "gpt-6-luna" ? await settleTurn(costOf(result.usage)) : await releaseUnbilled(sessionId);
+      result.model === (process.env.OPENAI_MODEL || CHAT_MODEL) ? await settleTurn(costOf(result.usage)) : await releaseUnbilled(sessionId);
     console.info(
       JSON.stringify({
         event: "chat_turn",
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
         userText: messages[messages.length - 1]?.content ?? "",
         assistantTexts,
         model: result.model,
-        estimatedCost: result.model === "gpt-6-luna" ? spent : null,
+        estimatedCost: result.model === (process.env.OPENAI_MODEL || CHAT_MODEL) ? spent : null,
         inputTokens: result.usage?.inputTokens ?? null,
         outputTokens: result.usage?.outputTokens ?? null,
       });

@@ -333,23 +333,33 @@ export function ChatApp() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
-      <header className="relative flex shrink-0 items-center gap-3 border-b border-white/8 py-3 pl-4 pr-12 sm:pl-6">
+      <header className="flex shrink-0 items-center gap-3 border-b border-white/8 py-3 pl-4 pr-3 sm:pl-6 sm:pr-4">
         <Wordmark className="h-8 w-8 shrink-0 text-accent" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium tracking-tight">WhatDaMove</p>
-          <p className="truncate text-xs text-muted">Make it out the group chat</p>
+          <p className="truncate text-sm font-medium tracking-tight text-accent">WhatDaMove</p>
+          <p className="truncate text-xs text-accent">Make it out the group chat</p>
         </div>
-        <button
-          type="button"
-          onClick={resetSession}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/6 hover:text-foreground"
-          aria-label="Reset conversation"
-          title="Reset"
-        >
-          <span className="text-lg leading-none" aria-hidden="true">
-            ×
-          </span>
-        </button>
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+          <a
+            href="https://forms.gle/FCEb924ogwk9KKMw7"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg bg-accent px-2.5 py-1.5 text-xs font-medium text-on-accent sm:px-3 sm:text-sm"
+          >
+            Give feedback
+          </a>
+          <button
+            type="button"
+            onClick={resetSession}
+            className="flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/6 hover:text-foreground"
+            aria-label="Reset conversation"
+            title="Reset"
+          >
+            <span className="text-lg leading-none" aria-hidden="true">
+              ×
+            </span>
+          </button>
+        </div>
       </header>
 
       <nav className="intent-nav" aria-label="Planning tools">
@@ -418,7 +428,7 @@ export function ChatApp() {
                       href={message.menuHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Menu
                     </a>
@@ -428,7 +438,7 @@ export function ChatApp() {
                       href={message.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Website
                     </a>
@@ -438,7 +448,7 @@ export function ChatApp() {
                       href={message.reservationHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Make a reservation
                     </a>
@@ -481,7 +491,7 @@ export function ChatApp() {
                 <button
                   type="button"
                   onClick={() => chooseStorage("save")}
-                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                 >
                   Save this chat
                 </button>
@@ -522,7 +532,7 @@ export function ChatApp() {
                 <button
                   type="button"
                   onClick={submitEmail}
-                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
+                  className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                 >
                   Save email
                 </button>
@@ -536,14 +546,6 @@ export function ChatApp() {
               </div>
             </div>
           ) : null}
-          <a
-            href="https://forms.gle/FCEb924ogwk9KKMw7"
-            target="_blank"
-            rel="noreferrer"
-            className="w-fit rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background"
-          >
-            Give feedback
-          </a>
           {error ? (
             <p className="text-sm text-red-300" role="alert">
               {error}
@@ -582,7 +584,7 @@ export function ChatApp() {
                 !storageChoice ||
                 (storageChoice === "save" && !emailChoice)
               }
-              className="mb-1 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+              className="mb-1 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send
             </button>

@@ -8,7 +8,7 @@ Starter prompt:
 
 ## Stage 0 — Confirm decisions
 - [x] User confirmed coded implementation is allowed.
-- [x] Preferred model is `gpt-6-luna`. Rates recorded from OpenAI docs on 2026-10-14: $0.10/1M input, $0.50/1M output, $0.01/1M cached input (standard). Re-check at Stage 2 before billing. Search/tool fees are separate; keep search off until after grounded recommendations.
+- [x] Preferred model is `gpt-6.1-terra`. Rates recorded from OpenAI docs on 2026-11-11: $1/1M input, $5/1M output, $0.05/1M cached input (standard). Search/tool fees are separate; keep search off until after grounded recommendations.
 - [x] Consent, retention, and admin: prefer saved chats after consent; transient no-storage if declined; 30-day deletion after final presentation; sole admin is the project owner; public link; prefer one active organizer session at a time.
 - [x] User confirmed Athens-only scope and one organizer per group.
 

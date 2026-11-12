@@ -75,7 +75,7 @@ export function extractPlanningState(messages: ChatTurn[], now = new Date()): Pl
 }
 
 function applyMessage(state: PlanningState, text: string, windows: Array<{ start: number; end: number }>) {
-  const specific = [...text.matchAll(/\b(dinner|lunch|brunch|breakfast|drinks|concert|live music|board games|brewery)\b/gi)];
+  const specific = [...text.matchAll(/\b(dinner|lunch|brunch|breakfast|drinks|concert|live music|events?|board games|brewery)\b/gi)];
   const generic = text.match(/\b(go out|going out|night out)\b/i);
   if (specific.length > 0) state.activity = specific[specific.length - 1][1].toLowerCase();
   else if (generic) state.activity = generic[1].toLowerCase();
@@ -132,17 +132,32 @@ function applyMessage(state: PlanningState, text: string, windows: Array<{ start
   }
 }
 
+const COUNT_WORD = "\\d+|one|two|three|four|five|six|seven|eight|nine|ten";
+const COMPANIONS = "friends|roommates|roomies|housemates|buddies";
+
 function partySizeFrom(text: string) {
   const cleaned = text.replace(/\b21\s*\+\s*friends\b/gi, "friends");
+  const includingSpeaker =
+    cleaned.match(new RegExp(`\\b(?:me|i)\\s+and\\s+(?:my\\s+)?(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\bwith\\s+my\\s+(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i"));
+  if (includingSpeaker) return boundedParty(wordToNumber(includingSpeaker[1]) + 1);
+
   const digit =
-    cleaned.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:of\s+(?:my|our|the)\s+)?(?:friends|people|persons|guests)\b/i) ||
+    cleaned.match(new RegExp(`\\b(${COUNT_WORD})\\s+(?:of\\s+(?:my|our|the)\\s+)?(?:friends|people|persons|guests)\\b`, "i")) ||
     cleaned.match(/\b(?:party|group|family) of\s+(\d+)\b/i) ||
-    cleaned.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+of us\b/i) ||
-    cleaned.match(/\bfor\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?!\s*(?:dollars|bucks|everyone|the group))/i) ||
+    cleaned.match(new RegExp(`\\b(${COUNT_WORD})\\s+of us\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\bfor\\s+(${COUNT_WORD})\\b(?!\\s*(?:dollars|bucks|everyone|the group))`, "i")) ||
     cleaned.match(/^\s*(?:just|only|about|around|it's|its)?\s*(\d{1,2})\s*\.?\s*$/i);
   if (!digit) return null;
-  const raw = digit[1].toLowerCase();
-  const size = NUMBERS[raw] ?? Number(raw);
+  return boundedParty(wordToNumber(digit[1]));
+}
+
+function wordToNumber(raw: string) {
+  const value = raw.toLowerCase();
+  return NUMBERS[value] ?? Number(value);
+}
+
+function boundedParty(size: number) {
   if (!Number.isInteger(size) || size < 1 || size > 40) return null;
   return size;
 }

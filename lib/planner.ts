@@ -2,7 +2,7 @@ import { AVAILABILITY_CONFLICT_REPLY, planAvailability } from "@/lib/availabilit
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import OpenAI from "openai";
-import { MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
+import { CHAT_MODEL, MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
 import { composeFollowUp, type PlanningState } from "@/lib/planning-state";
 import { isPreference, preferenceQuestion } from "@/lib/question-bank";
 import { decideTurn, DISLIKE_QUESTION, type AskFor, type ChatTurn } from "@/lib/readiness";
@@ -15,6 +15,7 @@ import {
   proposalLead,
   type RecommendationCard,
 } from "@/lib/recommendations";
+import { lineupPrompt, loadLineups, withLineupNotes } from "@/lib/lineups";
 import { acceptLead } from "@/lib/reply-guard";
 import {
   chooseRecommendationVenues,
@@ -51,7 +52,7 @@ function questionGuide() {
 
 function getClient() {
   const apiKey = process.env.OPENAI_API_KEY;
-  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
+  const model = process.env.OPENAI_MODEL || CHAT_MODEL;
   if (!apiKey) throw new Error("MISSING_KEY");
   return { client: new OpenAI({ apiKey }), model };
 }
@@ -222,11 +223,13 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
   const candidates = [...eligible].sort((a, b) => a.name.localeCompare(b.name));
   const backupLead = proposalLead(state);
   const needed = Math.min(limit, eligible.length);
+  const lineups = await loadLineups(userText);
+  const lineupText = lineupPrompt(lineups, state.resolvedDate);
   try {
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
+      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}${lineupText ? `${lineupText}\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,
@@ -254,7 +257,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const parsed = JSON.parse(response.output_text) as { ids?: unknown; lead?: unknown; bridges?: unknown };
     const picked = resolveVenuePick(parsed.ids, eligible, needed);
     const venues = picked ?? fallback;
-    const cards = assembleRecommendations(venues, state, userText);
+    const cards = withLineupNotes(assembleRecommendations(venues, state, userText), lineups, state.resolvedDate);
     const spoken = typeof parsed.lead === "string" ? parsed.lead.trim() : "";
     const lead = acceptLead(spoken) ? spoken : backupLead;
     if (!picked) console.info(JSON.stringify({ event: "luna_fallback", reason: "pick_rejected" }));
@@ -272,7 +275,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     return {
       reply: null,
       lead: backupLead,
-      recommendations: assembleRecommendations(fallback, state, userText),
+      recommendations: withLineupNotes(assembleRecommendations(fallback, state, userText), lineups, state.resolvedDate),
       model: "venue-card",
       usage: null,
     };

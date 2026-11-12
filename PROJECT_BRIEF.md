@@ -61,6 +61,6 @@ One organizer controls the plan and enters everyone’s availability. Focus excl
 - Admin: the project owner (this user) is the sole admin. Prefer one person using the bot at a time (single active organizer session). If another visitor arrives while a session is active, show a brief busy state rather than merging conversations.
 - Access: public link preferred; do not require a pilot access code for v1 unless abuse appears.
 - Spend: $5 OpenAI credits now; may expand to $10 if exhausted. Prefer the lighter model. Treat search as the expensive path and keep it off until after grounded recommendations.
-- Model preference: `gpt-6-luna` (OpenAI). Standard API rates as of 2026-10-14 docs: $0.10 / 1M input, $0.50 / 1M output; cached input $0.01 / 1M. Confirm rates again at Stage 2 and store `OPENAI_MODEL` in env, not code. Tool/search fees are separate and must stay capped.
+- Model preference: `gpt-6.1-terra` (OpenAI). Standard API rates as of 2026-11-11 docs: $1 / 1M input, $5 / 1M output; cached input $0.05 / 1M. Store `OPENAI_MODEL` in env, not code. Tool/search fees are separate and must stay capped.
 - Search (after Stage 4): `MAX_SEARCH_CALLS_PER_SESSION=3`, `MAX_SEARCH_CALLS_TOTAL=50`.
 - Venues: organizer may add a larger Athens JSON later; do not block Stage 1 on coverage.

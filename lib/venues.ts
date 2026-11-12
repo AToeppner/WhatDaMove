@@ -1,5 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { lineupRequested, lineupVenueIds } from "@/lib/lineups";
 
 type Source = { url?: string; checked_on?: string; supports?: string };
 type Deal = {
@@ -144,7 +145,7 @@ export function eligibleVenues(userText: string, exclude: string[] = []): VenueC
   const available = pool.filter((venue) => !skipped.has(venue.name.toLowerCase()));
   const filtered = available.filter((venue) => passesRequest(text, venue));
   if (filtered.length > 0) return filtered;
-  if (hasHardRequest(text)) return [];
+  if (hasHardRequest(text) || lineupRequested(text)) return [];
   return available.filter((venue) => /restaurant|cafe|brewery|pub|bar/.test(venue.kind));
 }
 
@@ -188,7 +189,7 @@ export function chooseRecommendationVenues(
   const skipped = new Set((options.exclude ?? []).map((name) => name.toLowerCase()));
   const available = pool.filter((venue) => !skipped.has(venue.name.toLowerCase()));
   const filtered = available.filter((venue) => passesRequest(text, venue));
-  if (filtered.length === 0 && hasHardRequest(text)) return [];
+  if (filtered.length === 0 && (hasHardRequest(text) || lineupRequested(text))) return [];
 
   const allowed = new Set(filtered.map((venue) => venue.id));
   const rankedAllowed = ranked.filter((entry) => allowed.has(entry.venue.id));
@@ -210,6 +211,7 @@ function wantsFood(text: string) {
 }
 
 function passesRequest(text: string, venue: VenueCard) {
+  if (lineupRequested(text) && venue.kind !== "live_music_venue" && !lineupVenueIds().has(venue.id)) return false;
   if (wantsFood(text) && !servesFood(venue)) return false;
   if (/\bdowntown\b/.test(text) && areaOf(venue) !== "downtown") return false;
   if (/\bmilledge\b/.test(text) && areaOf(venue) !== "milledge") return false;

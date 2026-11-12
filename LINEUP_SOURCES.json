@@ -1,0 +1,24 @@
+{
+  "note": "Add a calendar by copying an entry. The reader has to be one this app already knows: 40-watt-schedule, georgia-theatre, or paloma-events. A new website needs a new reader before its link will load shows.",
+  "sources": [
+    {
+      "venueId": "40_watt",
+      "name": "40 Watt Club",
+      "url": "https://www.40watt.com/schedule/",
+      "reader": "40-watt-schedule"
+    },
+    {
+      "venueId": "georgia_theatre",
+      "name": "Georgia Theatre",
+      "url": "https://www.georgiatheatre.com/calendar/",
+      "feedUrl": "https://aegwebprod.blob.core.windows.net/json/events/210/events.json",
+      "reader": "georgia-theatre"
+    },
+    {
+      "venueId": "paloma_park",
+      "name": "Paloma Park",
+      "url": "https://www.palomapark.com/events",
+      "reader": "paloma-events"
+    }
+  ]
+}
