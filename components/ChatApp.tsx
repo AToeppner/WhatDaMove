@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { EventFinder, SharedTime } from "@/components/PlanningTools";
 import { Wordmark } from "@/components/Wordmark";
 import { INVITE_MESSAGE, MAX_MESSAGE_CHARS, OPENING_MESSAGE } from "@/lib/chat-limits";
 
@@ -70,10 +71,12 @@ function TypingIndicator() {
 }
 
 export function ChatApp() {
+  const [mode, setMode] = useState<"outing" | "events" | "time">("outing");
+  const [toolVersion, setToolVersion] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([OPENING]);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
-  const [typing, setTyping] = useState(false);
+  const [typing, setTyping] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [storageChoice, setStorageChoice] = useState<StorageChoice | null>(null);
   const [emailChoice, setEmailChoice] = useState<EmailChoice | null>(null);
@@ -94,15 +97,17 @@ export function ChatApp() {
   }, []);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved === "save" || saved === "skip") setStorageChoice(saved);
-    const email = sessionStorage.getItem(EMAIL_KEY);
-    if (email === "skip" || (email && cleanEmail(email))) setEmailChoice(email);
+    const timer = window.setTimeout(() => {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved === "save" || saved === "skip") setStorageChoice(saved);
+      const email = sessionStorage.getItem(EMAIL_KEY);
+      if (email === "skip" || (email && cleanEmail(email))) setEmailChoice(email);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     const session = sessionRef.current;
-    setTyping(true);
     introTimer.current = window.setTimeout(() => {
       if (sessionRef.current !== session) return;
       setTyping(false);
@@ -118,6 +123,8 @@ export function ChatApp() {
 
   async function resetSession() {
     sessionRef.current += 1;
+    setToolVersion((current) => current + 1);
+    setMode("outing");
     if (introTimer.current) window.clearTimeout(introTimer.current);
     const session = sessionRef.current;
     setMessages([{ ...OPENING, id: newId() }]);
@@ -318,6 +325,12 @@ export function ChatApp() {
     }
   }
 
+  function planFromTool(text: string) {
+    setDraft(text);
+    setMode("outing");
+    window.setTimeout(() => inputRef.current?.focus(), 0);
+  }
+
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
       <header className="relative flex shrink-0 items-center gap-3 border-b border-white/8 py-3 pl-4 pr-12 sm:pl-6">
@@ -339,9 +352,34 @@ export function ChatApp() {
         </button>
       </header>
 
+      <nav className="intent-nav" aria-label="Planning tools">
+        {([
+          ["outing", "Plan an outing"],
+          ["events", "Find an event"],
+          ["time", "Find a shared time"],
+        ] as const).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={`intent-tab ${mode === value ? "active" : ""}`}
+            aria-pressed={mode === value}
+            onClick={() => setMode(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <main className={mode === "events" ? "tool-scroll" : "hidden"}>
+        <EventFinder key={`events-${toolVersion}`} onPlan={planFromTool} />
+      </main>
+      <main className={mode === "time" ? "tool-scroll" : "hidden"}>
+        <SharedTime key={`time-${toolVersion}`} onPlan={planFromTool} />
+      </main>
+
       <div
         ref={listRef}
-        className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 sm:px-6"
+        className={`${mode === "outing" ? "flex" : "hidden"} mx-auto w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 sm:px-6`}
         role="log"
         aria-live="polite"
         aria-label="Conversation"
@@ -429,7 +467,7 @@ export function ChatApp() {
 
       <form
         onSubmit={onSubmit}
-        className="shrink-0 border-t border-white/8 bg-background px-4 py-4 sm:px-6"
+        className={`${mode === "outing" ? "block" : "hidden"} shrink-0 border-t border-white/8 bg-background px-4 py-4 sm:px-6`}
       >
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
           {storageChoice ? null : (

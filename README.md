@@ -2,6 +2,14 @@
 
 Make it out the group chat. Text-only Athens, GA outing planner.
 
+## Supported planning intents
+
+- Plan a local Athens outing with venue recommendations.
+- Compare participant availability and find a shared date and time.
+- Find a 2026 Athens event from the curated Akins Ford Arena, Georgia Theatre, and verified UGA home-event catalogs.
+
+Event listings are not live ticket inventory. Users should confirm times, prices, admission rules, and availability with the official venue or athletics source.
+
 Stage 2 sends each message to a local server route. The server calls `gpt-6-luna` with `OPENAI_API_KEY` from `.env.local`. The browser never receives the key. Demo replies are no longer used.
 
 ## Run locally

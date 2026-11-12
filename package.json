@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:features": "node scripts/feature-check.cjs",
+    "test:planning": "node --import tsx scripts/planning-check.ts",
+    "test:availability": "node --import tsx scripts/availability-check.ts",
+    "test:availability:extended": "node --import tsx scripts/availability-later-check.ts",
+    "test": "npm run test:features && npm run test:planning && npm run test:availability"
   },
   "dependencies": {
     "next": "16.4.1",
@@ -22,6 +27,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
