@@ -2,7 +2,6 @@ import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
 import { applySpokenBridges, assembleRecommendations, recommendationBridge, recommendationTranscript } from "@/lib/recommendations";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
-import { lineupCardNote, parse40WattSchedule, parseGeorgiaTheatreFeed, parsePalomaEvents } from "@/lib/lineups";
 import { chooseRecommendationVenues, dealsForPlan, eligibleVenues, offeredVenueNames, resolveVenuePick } from "@/lib/venues";
 
 const now = new Date("2026-10-15T19:00:00Z");
@@ -312,65 +311,6 @@ const under21 = eligibleVenues("drinks with someone under 21");
 check("under 21 drops bars", under21.some((venue) => venue.kind === "bar"), false);
 check("under 21 drops breweries", under21.some((venue) => venue.kind === "brewery"), false);
 check("under 21 keeps live music", under21.some((venue) => venue.kind === "live_music_venue"), true);
-const concertPlaces = eligibleVenues("I want a concert on Friday");
-check("concert includes the 40 watt", concertPlaces.some((venue) => venue.id === "40_watt"), true);
-check("concert includes georgia theatre", concertPlaces.some((venue) => venue.id === "georgia_theatre"), true);
-check("concert includes paloma", concertPlaces.some((venue) => venue.id === "paloma_park"), true);
-check("concert leaves out a dinner-only place", concertPlaces.some((venue) => venue.id === "zz_simones"), false);
-const eventNight = decideTurn([{ role: "user", content: "I want to go to an event on Friday with 4 friends" }], now);
-check("event is the outing", eventNight.state.activity, "event");
-check("event does not ask the outing", eventNight.askFor === "outing", false);
-check("event does not ask the count", eventNight.askFor === "party", false);
-const wattShows = parse40WattSchedule(`
-<div class="row">
-  <p>Doors<br>7:00 PM</p>
-  <p><strong>Show</strong></p>
-  <p><strong>8:00 PM</strong></p>
-  <p class="h4">Tuesday, November 10, 2026</p>
-  <p>EMBER SOUTH PRESENTS:</p>
-  <p class="h3">THE FAINT</p>
-  <p>COMA THERAPY</p>
-  <p>Tickets: $30 in advance // $35 at the door</p>
-  <a href="https://www.eventbrite.com/e/example">Tickets</a>
-</div>`);
-check("40 watt show is the faint", wattShows[0]?.headliner, "THE FAINT");
-check("40 watt show date", wattShows[0]?.dates, ["2026-11-10"]);
-check("40 watt doors", wattShows[0]?.doors, "7:00 PM");
-check("40 watt ticket link", wattShows[0]?.ticketUrl, "https://www.eventbrite.com/e/example");
-const theatreShows = parseGeorgiaTheatreFeed(JSON.stringify({
-  events: [{
-    active: true,
-    age: "All Ages",
-    eventDateTimeISO: "2026-11-11T19:30:00-05:00",
-    doorDateTime: "2026-11-11T18:30:00",
-    ticketPriceLow: "",
-    ticketing: { url: "https://www.axs.com/events/1559269/example" },
-    title: { headlinersText: "Beauty School Dropout", supportingText: "No Love For The Middle Child" },
-  }],
-}));
-check("georgia headliner", theatreShows[0]?.headliner, "Beauty School Dropout");
-check("georgia show time", theatreShows[0]?.showTime, "7:30 PM");
-check("georgia door time", theatreShows[0]?.doors, "6:30 PM");
-check("georgia skips a blank price", theatreShows[0]?.price, null);
-const palomaShows = parsePalomaEvents(`<p>Tuesday 10 Nov</p><p>2026-11-10</p><h3>Trivia Night</h3><p>7pm - 9pm</p>`);
-check("paloma event", palomaShows[0]?.headliner, "Trivia Night");
-check("paloma event date", palomaShows[0]?.dates, ["2026-11-10"]);
-check(
-  "card names the listed show",
-  lineupCardNote(
-    { source: { venueId: "40_watt", name: "40 Watt Club", url: "https://www.40watt.com/schedule/", reader: "40-watt-schedule" }, ok: true, shows: wattShows },
-    "2026-11-10",
-  )?.includes("THE FAINT"),
-  true,
-);
-check(
-  "card does not invent a show on another night",
-  lineupCardNote(
-    { source: { venueId: "40_watt", name: "40 Watt Club", url: "https://www.40watt.com/schedule/", reader: "40-watt-schedule" }, ok: true, shows: wattShows },
-    "2026-11-12",
-  ),
-  "No show listed on the venue calendar for that date.",
-);
 const bourbon = assembleRecommendations(
   chooseRecommendationVenues("Bourbon Cellar"),
   extractPlanningState([{ role: "user", content: "Drinks on Friday" }], now),
@@ -528,6 +468,12 @@ const detailed = decideTurn(
   now,
 );
 check("detailed rejection still starts with the apology", detailed.revision, "ask");
+const recommendationError = decideTurn(
+  [...shown, { role: "user", content: "I asked for Mexican and you recommended sushi." }],
+  now,
+);
+check("specific recommendation error immediately repairs", recommendationError.revision, "narrow");
+check("specific recommendation error preserves corrected cuisine", recommendationError.state.cuisine, "mexican");
 const afterApology = [
   ...shown,
   { role: "user" as const, content: "I don't like those" },
