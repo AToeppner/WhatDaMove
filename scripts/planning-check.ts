@@ -55,6 +55,29 @@ check("of my friends is drinks", ofMyFriends.activity, "drinks");
 const meAndFriends = decideTurn([{ role: "user", content: "Dinner Friday, me and my 3 friends" }], now);
 check("me and my 3 friends includes the organizer", meAndFriends.state.partySize, 4);
 check("me and my 3 friends does not ask the count", meAndFriends.askFor === "party", false);
+const naturalFriendsPrompt = decideTurn(
+  [{ role: "user", content: "I have 3 friends and we want to get drinks whats the move" }],
+  now,
+);
+check("I have 3 friends includes the organizer", naturalFriendsPrompt.state.partySize, 4);
+check("I have 3 friends detects drinks", naturalFriendsPrompt.state.activity, "drinks");
+check("I have 3 friends never re-asks the count", naturalFriendsPrompt.askFor === "party", false);
+check("I have 3 friends asks for the missing date", naturalFriendsPrompt.askFor, "date");
+check(
+  "generated party repeat is rejected",
+  acceptQuestion("Love it! How many people are going?", naturalFriendsPrompt.state, "date"),
+  false,
+);
+check(
+  "there are four of us is understood",
+  extractPlanningState([{ role: "user", content: "There are four of us looking for drinks Friday" }], now).partySize,
+  4,
+);
+check(
+  "group of four is understood",
+  extractPlanningState([{ role: "user", content: "We're a group of four looking for dinner Friday" }], now).partySize,
+  4,
+);
 const roommates = decideTurn(
   [{ role: "user", content: "I want to go out with my 5 roommates on Friday" }],
   now,
