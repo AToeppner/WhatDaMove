@@ -2,10 +2,18 @@ import { AVAILABILITY_CONFLICT_REPLY, planAvailability } from "@/lib/availabilit
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import OpenAI from "openai";
-import { MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
+import { CHAT_MODEL, MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
 import { composeFollowUp, extractPlanningState, type PlanningState } from "@/lib/planning-state";
 import { isPreference, preferenceQuestion } from "@/lib/question-bank";
-import { decideTurn, DISLIKE_QUESTION, expressesRecommendationError, type AskFor, type ChatTurn } from "@/lib/readiness";
+import {
+  BOT_REPAIR_DISCLOSURE,
+  decideTurn,
+  DISLIKE_QUESTION,
+  expressesFrustration,
+  expressesRecommendationError,
+  type AskFor,
+  type ChatTurn,
+} from "@/lib/readiness";
 
 export type { ChatTurn };
 import { estimateUsd, type TokenUsage } from "@/lib/usage-ledger";
@@ -15,6 +23,7 @@ import {
   proposalLead,
   type RecommendationCard,
 } from "@/lib/recommendations";
+import { lineupPrompt, loadLineups, withLineupNotes } from "@/lib/lineups";
 import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
 import {
   chooseRecommendationVenues,
@@ -30,7 +39,7 @@ const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a planning assistant for out
 
 const NARROW_INSTRUCTIONS = `You are WhatDaMove, a planning assistant for outings in Athens, Georgia. ${VOICE} The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. A place already recommended in this chat is omitted from the candidate list. Do not name it again. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short, lively lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
 
-const ERROR_REPAIR_INSTRUCTIONS = `The latest message points out that your recommendation contradicted what the organizer asked for. In the lead: acknowledge the specific mismatch, validate the frustration briefly, clearly say that you are a bot and can make mistakes, restate the corrected preference, and say you are fixing it with a better match. Keep this warm and concise. Do not make excuses, blame the organizer, or ask another question.`;
+const ERROR_REPAIR_INSTRUCTIONS = `The latest message identifies a recommendation error. Select a corrected match using the preference in that message. Do not ask the organizer to repeat information. The application adds the required bot disclosure, so use the lead only to briefly restate what you are correcting.`;
 
 function exampleFor(ask: AskFor, state: PlanningState) {
   if (ask === "availability") return AVAILABILITY_CONFLICT_REPLY;
@@ -55,7 +64,7 @@ function questionGuide() {
 
 function getClient() {
   const apiKey = process.env.OPENAI_API_KEY;
-  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
+  const model = process.env.OPENAI_MODEL || CHAT_MODEL;
   if (!apiKey) throw new Error("MISSING_KEY");
   return { client: new OpenAI({ apiKey }), model };
 }
@@ -89,13 +98,14 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
     );
   }
   if (decision.revision === "ask") {
-    return speakQuestion(
+    const response = await speakQuestion(
       messages,
       `You are WhatDaMove. The organizer did not like the recommendations. Say so and ask what they want changed, in your own words. The example shows the point. Phrase it freshly and do not copy it word for word: "${DISLIKE_QUESTION}"`,
       DISLIKE_QUESTION,
       ["dislike"],
       "dislike",
     );
+    return addBotRepairDisclosure(response, messages);
   }
   if (decision.revision === "probe") {
     const feedback = messages
@@ -103,13 +113,14 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
       .slice(-3)
       .map((message) => message.content)
       .join(" ");
-    return speakQuestion(
+    const response = await speakQuestion(
       messages,
       `You are WhatDaMove. The organizer did not like the recommendations. They said: ${feedback}. Ask one follow-up in your own words about a preference that would change the next place. The example shows the point. Phrase it freshly and do not copy it word for word: "What should the next place have that these did not?"\nKnown plan: ${JSON.stringify(decision.state)}.`,
       "What should the next place have that these did not?",
       ["revision"],
       "revision",
     );
+    return addBotRepairDisclosure(response, messages);
   }
   if (decision.revision === "keep") {
     return {
@@ -232,15 +243,15 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
   }
   const fallback = chooseRecommendationVenues(userText, { limit, exclude });
   const candidates = [...eligible].sort((a, b) => a.name.localeCompare(b.name));
-  const backupLead = repairingError
-    ? `You're right—that recommendation missed what you asked for, and I get why that's frustrating. I'm a bot, so I can make mistakes. Let me correct it with a better match for ${state.cuisine ?? "what you requested"}.`
-    : proposalLead(state);
+  const backupLead = repairingError ? repairLead(state) : proposalLead(state);
   const needed = Math.min(limit, eligible.length);
+  const lineups = await loadLineups(userText);
+  const lineupText = lineupPrompt(lineups, state.resolvedDate);
   try {
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${repairingError ? `${ERROR_REPAIR_INSTRUCTIONS}\n` : ""}${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
+      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${repairingError ? `${ERROR_REPAIR_INSTRUCTIONS}\n` : ""}${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}${lineupText ? `${lineupText}\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,
@@ -268,9 +279,9 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const parsed = JSON.parse(response.output_text) as { ids?: unknown; lead?: unknown; bridges?: unknown };
     const picked = resolveVenuePick(parsed.ids, eligible, needed);
     const venues = picked ?? fallback;
-    const cards = assembleRecommendations(venues, state, userText);
+    const cards = withLineupNotes(assembleRecommendations(venues, state, userText), lineups, state.resolvedDate);
     const spoken = typeof parsed.lead === "string" ? parsed.lead.trim() : "";
-    const lead = acceptLead(spoken) ? spoken : backupLead;
+    const lead = repairingError ? repairLead(state) : acceptLead(spoken) ? spoken : backupLead;
     if (!picked) console.info(JSON.stringify({ event: "luna_fallback", reason: "pick_rejected" }));
     if (!acceptLead(spoken)) console.info(JSON.stringify({ event: "luna_fallback", reason: "lead_rejected" }));
     return {
@@ -286,11 +297,25 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     return {
       reply: null,
       lead: backupLead,
-      recommendations: assembleRecommendations(fallback, state, userText),
+      recommendations: withLineupNotes(assembleRecommendations(fallback, state, userText), lineups, state.resolvedDate),
       model: "venue-card",
       usage: null,
     };
   }
+}
+
+function addBotRepairDisclosure<T extends { reply: string | null }>(response: T, messages: ChatTurn[]): T {
+  const latestUserText = [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
+  if (!expressesFrustration(latestUserText) && !expressesRecommendationError(latestUserText)) return response;
+  const next = response.reply ?? "Tell me what missed the mark, and I’ll look for something that fits better.";
+  return { ...response, reply: `${BOT_REPAIR_DISCLOSURE} ${next}` };
+}
+
+function repairLead(state: PlanningState) {
+  const correction = state.cuisine
+    ? `You asked for ${state.cuisine}, so I’m looking for a better match now.`
+    : "I’m looking for something that better fits what you asked for now.";
+  return `${BOT_REPAIR_DISCLOSURE} ${correction}`;
 }
 
 export function costOf(usage: TokenUsage | null) {

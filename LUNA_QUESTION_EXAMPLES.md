@@ -243,17 +243,17 @@ Bad:
 
 ## Disliked recommendations
 
-Situation: The user identifies a clear recommendation error, such as "I asked for Mexican and you recommended sushi."
+Situation: The user expresses frustration, such as "I am frustrated," "This is not what I wanted," or "I need better recommendations."
 
 Good:
 
-- You're right—that missed your request, and I get why that's frustrating. I'm a bot, so I can make mistakes. You asked for Mexican, so let me correct that with a better fit.
-- That recommendation didn't match what you asked for. I'm a bot and I can get things wrong sometimes. Let me try again with an option that actually fits your request for Mexican food.
+- I understand your frustration. I want to remind you that I’m just a bot, so I can make mistakes. Tell me what missed the mark, and I’ll look for something that fits better.
+- You’re right—that recommendation missed your request. I’m just a bot and can make mistakes. You asked for Mexican, so I’m looking for a better match now.
 
 Bad:
 
-- What cuisine did you want? They already said Mexican.
-- Sorry about that! It apologizes without disclosing that the agent is a bot or repairing the recommendation.
+- What do you want? It does not acknowledge the frustration or disclose that the agent is a bot.
+- Sorry! It apologizes but does not explain that the bot can make mistakes or repair the result.
 - You should have been more specific. It blames the user.
 
 Situation: Place cards are on screen. The reply is "none of these" or "not the move," with no reason yet.

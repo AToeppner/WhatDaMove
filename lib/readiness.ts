@@ -16,6 +16,9 @@ export type Revision = "ask" | "probe" | "narrow" | "keep" | null;
 export const DISLIKE_QUESTION =
   "I'm sorry to hear that, let me know what don't you like about my recommendations and I can recommend you something else.";
 
+export const BOT_REPAIR_DISCLOSURE =
+  "I understand your frustration. I want to remind you that I’m just a bot, so I can make mistakes.";
+
 export type TurnDecision = {
   mode: "propose" | "ask";
   userTurns: number;
@@ -100,7 +103,7 @@ function nextRevision(messages: ChatTurn[]): Revision {
     (message) => message.role === "assistant" && (message.topic === "dislike" || message.content.includes(DISLIKE_QUESTION)),
   );
   if (!asked && expressesRecommendationError(text)) return "narrow";
-  if (!asked && expressesDislike(text)) return "ask";
+  if (!asked && (expressesDislike(text) || expressesFrustration(text))) return "ask";
   if (!asked) return null;
   const quota = hasNarrowingDetail(feedbackText(messages)) ? 1 : 2;
   if (revisionQuestionsAsked(messages) < quota) return "probe";
@@ -134,9 +137,17 @@ function expressesDislike(text: string) {
   );
 }
 
+export function expressesFrustration(text: string) {
+  return /\b(frustrat(?:ed|ing)|annoyed|disappointed|not what (?:i|we) wanted|need better recommendations?|better recommendations?|do better|bad recommendations?|not listening)\b/i.test(
+    text,
+  );
+}
+
 export function expressesRecommendationError(text: string) {
-  return /\b(?:asked|wanted|said|looking)\b[\s\S]{0,80}\b(?:but|instead|not|gave|recommended|suggested)\b/i.test(text)
-    || /\b(?:wrong|incorrect|mismatch|doesn'?t match|didn'?t match|ignored)\b/i.test(text);
+  return (
+    /\b(?:asked|wanted|said|looking)\b[\s\S]{0,80}\b(?:but|instead|not|gave|recommended|suggested)\b/i.test(text) ||
+    /\b(?:wrong|incorrect|mismatch|doesn'?t match|didn'?t match|ignored)\b/i.test(text)
+  );
 }
 
 function proposalMessage(content: string) {
