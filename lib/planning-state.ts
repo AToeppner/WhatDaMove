@@ -139,12 +139,16 @@ function partySizeFrom(text: string) {
   const cleaned = text.replace(/\b21\s*\+\s*friends\b/gi, "friends");
   const includingSpeaker =
     cleaned.match(new RegExp(`\\b(?:me|i)\\s+and\\s+(?:my\\s+)?(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i")) ||
-    cleaned.match(new RegExp(`\\bwith\\s+my\\s+(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i"));
+    cleaned.match(new RegExp(`\\bwith\\s+my\\s+(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\bi\\s+have\\s+(${COUNT_WORD})\\s+(?:${COMPANIONS})\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\bmy\\s+(${COUNT_WORD})\\s+(?:${COMPANIONS})\\s+and\\s+i\\b`, "i"));
   if (includingSpeaker) return boundedParty(wordToNumber(includingSpeaker[1]) + 1);
 
   const digit =
     cleaned.match(new RegExp(`\\b(${COUNT_WORD})\\s+(?:of\\s+(?:my|our|the)\\s+)?(?:friends|people|persons|guests)\\b`, "i")) ||
-    cleaned.match(/\b(?:party|group|family) of\s+(\d+)\b/i) ||
+    cleaned.match(new RegExp(`\\b(?:party|group|family)\\s+of\\s+(${COUNT_WORD})\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\b(?:there\\s+are|there'?s|we(?:'re| are))\\s+(${COUNT_WORD})\\s+(?:of\\s+us|people)\\b`, "i")) ||
+    cleaned.match(new RegExp(`\\b(?:the|just)\\s+(${COUNT_WORD})\\s+of\\s+us\\b`, "i")) ||
     cleaned.match(new RegExp(`\\b(${COUNT_WORD})\\s+of us\\b`, "i")) ||
     cleaned.match(new RegExp(`\\bfor\\s+(${COUNT_WORD})\\b(?!\\s*(?:dollars|bucks|everyone|the group))`, "i")) ||
     cleaned.match(/^\s*(?:just|only|about|around|it's|its)?\s*(\d{1,2})\s*\.?\s*$/i);
@@ -270,7 +274,13 @@ export function heardPhrase(state: PlanningState) {
   return chunks.length > 0 ? chunks.join(" ") : null;
 }
 
-export const ACKNOWLEDGEMENTS = ["Ok", "Got it", "Sounds good", "Perfect", "Noted"] as const;
+export const ACKNOWLEDGEMENTS = [
+  "Love it",
+  "Okay, this already sounds fun",
+  "Now we're talking",
+  "That sounds like a move",
+  "I like where this is going",
+] as const;
 
 function acknowledgement(heard: string, turn: number) {
   let hash = 0;

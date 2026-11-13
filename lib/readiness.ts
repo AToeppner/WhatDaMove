@@ -99,6 +99,7 @@ function nextRevision(messages: ChatTurn[]): Revision {
   const asked = messages.some(
     (message) => message.role === "assistant" && (message.topic === "dislike" || message.content.includes(DISLIKE_QUESTION)),
   );
+  if (!asked && expressesRecommendationError(text)) return "narrow";
   if (!asked && expressesDislike(text)) return "ask";
   if (!asked) return null;
   const quota = hasNarrowingDetail(feedbackText(messages)) ? 1 : 2;
@@ -131,6 +132,11 @@ function expressesDislike(text: string) {
       text,
     ) || /^(no|nah|nope)\b/i.test(text.trim())
   );
+}
+
+export function expressesRecommendationError(text: string) {
+  return /\b(?:asked|wanted|said|looking)\b[\s\S]{0,80}\b(?:but|instead|not|gave|recommended|suggested)\b/i.test(text)
+    || /\b(?:wrong|incorrect|mismatch|doesn'?t match|didn'?t match|ignored)\b/i.test(text);
 }
 
 function proposalMessage(content: string) {

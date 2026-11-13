@@ -2,10 +2,10 @@ import { AVAILABILITY_CONFLICT_REPLY, planAvailability } from "@/lib/availabilit
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import OpenAI from "openai";
-import { CHAT_MODEL, MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
-import { composeFollowUp, type PlanningState } from "@/lib/planning-state";
+import { MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
+import { composeFollowUp, extractPlanningState, type PlanningState } from "@/lib/planning-state";
 import { isPreference, preferenceQuestion } from "@/lib/question-bank";
-import { decideTurn, DISLIKE_QUESTION, type AskFor, type ChatTurn } from "@/lib/readiness";
+import { decideTurn, DISLIKE_QUESTION, expressesRecommendationError, type AskFor, type ChatTurn } from "@/lib/readiness";
 
 export type { ChatTurn };
 import { estimateUsd, type TokenUsage } from "@/lib/usage-ledger";
@@ -15,8 +15,7 @@ import {
   proposalLead,
   type RecommendationCard,
 } from "@/lib/recommendations";
-import { lineupPrompt, loadLineups, withLineupNotes } from "@/lib/lineups";
-import { acceptLead } from "@/lib/reply-guard";
+import { acceptLead, acceptQuestion } from "@/lib/reply-guard";
 import {
   chooseRecommendationVenues,
   eligibleVenues,
@@ -25,9 +24,13 @@ import {
   venuePromptRecord,
 } from "@/lib/venues";
 
-const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. A place already recommended in this chat is omitted from the candidate list. Do not name it again. If the list is shorter because those places were removed, the lead can say so. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a short lead with no question mark. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+const VOICE = `Sound like the upbeat friend helping the group make the plan happen: warm, bubbly, confident, and conversational. React naturally to what the organizer said before moving the plan forward. Use contractions and light playful language when it fits. Do not sound like a survey, customer-service script, or checklist. Do not overdo slang, exclamation points, emojis, or fake personal stories. Never ask for a detail that appears in Known plan.`;
 
-const NARROW_INSTRUCTIONS = `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. A place already recommended in this chat is omitted from the candidate list. Do not name it again. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+const RECOMMEND_INSTRUCTIONS = `You are WhatDaMove, a planning assistant for outings in Athens, Georgia. ${VOICE} You choose the venues. Pick 3 ids from the candidate list when it has at least 3 places that fit the plan and the preferences the organizer stated, such as location, price level, drinks, cuisine, and party size. If fewer than 3 candidates fit, pick every remaining candidate. A place already recommended in this chat is omitted from the candidate list. Do not name it again. If the list is shorter because those places were removed, the lead can say so. Copy each id exactly. Do not pick a place because its notes are longer. Longer text is not a better match. Use sourced_prices when comparing expensive and budget options. sourced_deals are specials posted for the plan's day; when the plan is about drinks, a deal that fits is a reason to pick a place. organizer_notes are impressions, not verified prices. If a sourced price is missing, do not invent one and do not treat a long note as cheap or expensive. Write a lively, short lead with no question mark that connects the picks to the group's plan. Then write one bridge sentence for each venue after the first. A bridge names the previous place and the next place, in the spirit of "If {previous} doesn’t sound like the move to you, try {next}." Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+
+const NARROW_INSTRUCTIONS = `You are WhatDaMove, a planning assistant for outings in Athens, Georgia. ${VOICE} The organizer already rejected the earlier options. Pick exactly 1 id, the single best remaining place for the complaint in the latest message. A place already recommended in this chat is omitted from the candidate list. Do not name it again. Copy the id exactly. Do not pick a place because its notes are longer. Use sourced_prices when the complaint is about price. organizer_notes are impressions, not verified prices. Write a short, lively lead with no question mark. Return an empty bridges array. Do not mention bookings, reservations, calling, or availability. Do not name a venue that is not in the candidate list.`;
+
+const ERROR_REPAIR_INSTRUCTIONS = `The latest message points out that your recommendation contradicted what the organizer asked for. In the lead: acknowledge the specific mismatch, validate the frustration briefly, clearly say that you are a bot and can make mistakes, restate the corrected preference, and say you are fixing it with a better match. Keep this warm and concise. Do not make excuses, blame the organizer, or ask another question.`;
 
 function exampleFor(ask: AskFor, state: PlanningState) {
   if (ask === "availability") return AVAILABILITY_CONFLICT_REPLY;
@@ -43,7 +46,7 @@ function exampleFor(ask: AskFor, state: PlanningState) {
 
 function choiceInstructions(state: PlanningState, allowed: AskFor[]) {
   const lines = allowed.map((ask) => `${ask}: ${exampleFor(ask, state)}`);
-  return `You are WhatDaMove, a friendly planning assistant for outings in Athens, Georgia. Choose one allowed topic and ask about it in your own words. The question guide is the source for the point and the choices. A short line under Allowed topics is only a reminder. Phrase it freshly. A short acknowledgement such as "Ok" or "Got it" is fine. Do not repeat the organizer's plan back to them. Put the topic id in questionId and your question in reply.\nAllowed topics:\n${lines.join("\n")}\nKnown plan: ${JSON.stringify(state)}.`;
+  return `You are WhatDaMove, a planning assistant for outings in Athens, Georgia. ${VOICE} Choose exactly one allowed topic and ask about it in your own words. First give a brief, genuine reaction to the latest message, then flow into the one useful question. The question guide is the source for the point and choices. Do not recite the whole plan, stack questions, or use generic filler such as "Got it" every turn. Put the topic id in questionId and your question in reply.\nAllowed topics:\n${lines.join("\n")}\nKnown plan: ${JSON.stringify(state)}.`;
 }
 
 function questionGuide() {
@@ -52,7 +55,7 @@ function questionGuide() {
 
 function getClient() {
   const apiKey = process.env.OPENAI_API_KEY;
-  const model = process.env.OPENAI_MODEL || CHAT_MODEL;
+  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
   if (!apiKey) throw new Error("MISSING_KEY");
   return { client: new OpenAI({ apiKey }), model };
 }
@@ -139,6 +142,7 @@ async function speakQuestion(
   allowed: string[],
   fallbackTopic: string,
 ) {
+  const state = extractPlanningState(messages);
   const canned = {
     reply: fallback,
     lead: null,
@@ -182,13 +186,18 @@ async function speakQuestion(
       return { ...canned, model, usage };
     }
     const questionId = typeof parsed.questionId === "string" ? parsed.questionId : "";
+    const validatedTopic = allowed.includes(questionId) ? (questionId as AskFor) : (fallbackTopic as AskFor);
+    if (!acceptQuestion(reply, state, validatedTopic)) {
+      console.info(JSON.stringify({ event: "luna_fallback", reason: "question_rejected" }));
+      return { ...canned, model, usage };
+    }
     return {
       reply,
       lead: null,
       recommendations: [],
       model,
       usage,
-      topic: allowed.includes(questionId) ? questionId : fallbackTopic,
+      topic: validatedTopic,
     };
   } catch (error) {
     if (error instanceof Error && error.message === "MISSING_KEY") throw error;
@@ -204,6 +213,8 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     .map((message) => message.content)
     .join("\n");
   const alreadyShown = offeredVenueNames(messages);
+  const latestUserText = [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
+  const repairingError = narrow && expressesRecommendationError(latestUserText);
   const exclude = alreadyShown;
   const limit = narrow ? 1 : 3;
   const eligible = eligibleVenues(userText, exclude);
@@ -221,15 +232,15 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
   }
   const fallback = chooseRecommendationVenues(userText, { limit, exclude });
   const candidates = [...eligible].sort((a, b) => a.name.localeCompare(b.name));
-  const backupLead = proposalLead(state);
+  const backupLead = repairingError
+    ? `You're right—that recommendation missed what you asked for, and I get why that's frustrating. I'm a bot, so I can make mistakes. Let me correct it with a better match for ${state.cuisine ?? "what you requested"}.`
+    : proposalLead(state);
   const needed = Math.min(limit, eligible.length);
-  const lineups = await loadLineups(userText);
-  const lineupText = lineupPrompt(lineups, state.resolvedDate);
   try {
     const { client, model } = getClient();
     const response = await client.responses.create({
       model,
-      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}${lineupText ? `${lineupText}\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
+      instructions: `${narrow ? NARROW_INSTRUCTIONS : RECOMMEND_INSTRUCTIONS}\n${repairingError ? `${ERROR_REPAIR_INSTRUCTIONS}\n` : ""}${alreadyShown.length > 0 ? `Already recommended, so they are not candidates: ${alreadyShown.join(", ")}.\n` : ""}Plan: ${JSON.stringify(state)}. Candidates:\n${JSON.stringify(candidates.map((card) => venuePromptRecord(card, state.resolvedDate, userText)))}`,
       input: messages.map((message) => ({ role: message.role, content: message.content })),
       max_output_tokens: MAX_OUTPUT_TOKENS,
       store: false,
@@ -257,7 +268,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     const parsed = JSON.parse(response.output_text) as { ids?: unknown; lead?: unknown; bridges?: unknown };
     const picked = resolveVenuePick(parsed.ids, eligible, needed);
     const venues = picked ?? fallback;
-    const cards = withLineupNotes(assembleRecommendations(venues, state, userText), lineups, state.resolvedDate);
+    const cards = assembleRecommendations(venues, state, userText);
     const spoken = typeof parsed.lead === "string" ? parsed.lead.trim() : "";
     const lead = acceptLead(spoken) ? spoken : backupLead;
     if (!picked) console.info(JSON.stringify({ event: "luna_fallback", reason: "pick_rejected" }));
@@ -275,7 +286,7 @@ async function recommendLuna(messages: ChatTurn[], state: PlanningState, narrow 
     return {
       reply: null,
       lead: backupLead,
-      recommendations: withLineupNotes(assembleRecommendations(fallback, state, userText), lineups, state.resolvedDate),
+      recommendations: assembleRecommendations(fallback, state, userText),
       model: "venue-card",
       usage: null,
     };
