@@ -1,8 +1,8 @@
 export const OPENING_MESSAGE =
-  "Hi, I’m WhatDaMove, a chatbot specially designed to help your plans make it out of the group chat.";
+  "Welcome to WhatDaMove! I’m your personalized AI chatbot, here to help turn the plans in your group chat into reality.";
 
 export const INVITE_MESSAGE =
-  "I help plan outings in Athens, GA. Tell me the day, who’s going, and whether you want dinner, drinks, or something else.";
+  "How can I help today—are you looking for drinks, food, maybe both, or something else?";
 
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_MESSAGES = 16;
