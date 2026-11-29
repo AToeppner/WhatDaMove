@@ -46,6 +46,24 @@ export function preferenceQuestion(ask: PreferenceAsk, company: string | null) {
   return "Do you want just the meal, or somewhere with something to do, like pool, darts, watching a big sports game, board games or live music?";
 }
 
+const ANSWER_CHOICES: Record<string, readonly string[]> = {
+  location: ["Downtown", "Milledge", "Normaltown", "Five Points", "Campus", "Anywhere in Athens"],
+  price: ["Budget meal", "Mid-range meal", "Upscale meal", "No preference"],
+  cuisine: ["Mexican", "Sushi", "Southern food", "Pizza", "American", "No preference"],
+  service: ["Sit-down dinner", "Somewhere casual", "No preference"],
+  room: ["Quiet enough to talk", "A lively spot", "No preference"],
+  drinks: ["Upscale cocktails", "Cheap beer and wells", "No preference"],
+  patio: ["Patio", "Indoors", "No preference"],
+  activity: ["Just the meal", "Pool", "Darts", "A big sports game", "Board games", "Live music"],
+  outing: ["Dinner", "Drinks", "Something else"],
+};
+
+export function answerChoices(topic: string | null, dateText: string | null) {
+  if (topic === "date") return dateText && /weekend/i.test(dateText) ? ["Saturday", "Sunday"] : [];
+  const choices = topic ? ANSWER_CHOICES[topic] : undefined;
+  return choices ? [...choices] : [];
+}
+
 export function replyMatchesPreference(ask: PreferenceAsk, text: string) {
   if (ask === "location") return /location preference/i.test(text) && /anywhere in athens/i.test(text);
   if (ask === "price") return /budget meal/i.test(text) && /mid-range meal/i.test(text) && /upscale meal/i.test(text);

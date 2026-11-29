@@ -96,7 +96,11 @@ export async function POST(request: Request) {
       }),
     );
     const responseBody = result.reply
-      ? { reply: result.reply, ...(result.topic ? { topic: result.topic } : {}) }
+      ? {
+          reply: result.reply,
+          ...(result.topic ? { topic: result.topic } : {}),
+          ...(result.choices.length > 0 ? { choices: result.choices } : {}),
+        }
       : {
           lead: result.lead,
           recommendations: result.recommendations.map((card) => ({

@@ -12,6 +12,7 @@ type ChatMessage = {
   role: Role;
   content: string;
   topic?: string;
+  choices?: string[];
   kind?: "recommendation";
   name?: string;
   bridge?: string | null;
@@ -148,8 +149,8 @@ export function ChatApp() {
     inputRef.current?.focus();
   }
 
-  async function sendMessage() {
-    const text = draft.trim();
+  async function sendMessage(choice?: string) {
+    const text = (choice ?? draft).trim();
     if (!text || sendingRef.current) return;
     if (!storageChoice) {
       setError("Choose whether this chat is saved before you send.");
@@ -202,6 +203,7 @@ export function ChatApp() {
         reply?: unknown;
         lead?: unknown;
         topic?: unknown;
+        choices?: unknown;
         error?: unknown;
         recommendations?: unknown;
       } | null;
@@ -209,6 +211,9 @@ export function ChatApp() {
       const lead = typeof payload?.lead === "string" ? payload.lead.trim() : "";
       const reply = typeof payload?.reply === "string" ? payload.reply.trim() : "";
       const topic = typeof payload?.topic === "string" ? payload.topic : undefined;
+      const choices = Array.isArray(payload?.choices)
+        ? payload.choices.filter((choice): choice is string => typeof choice === "string" && choice.trim().length > 0)
+        : [];
       if (!response.ok || (recommendations.length === 0 && !reply)) {
         const message =
           payload && typeof payload.error === "string"
@@ -218,7 +223,15 @@ export function ChatApp() {
       }
       const next: ChatMessage[] = [];
       if (lead) next.push({ id: newId(), role: "assistant", content: lead });
-      if (reply) next.push({ id: newId(), role: "assistant", content: reply, ...(topic ? { topic } : {}) });
+      if (reply) {
+        next.push({
+          id: newId(),
+          role: "assistant",
+          content: reply,
+          ...(topic ? { topic } : {}),
+          ...(choices.length > 0 ? { choices } : {}),
+        });
+      }
       next.push(...recommendations);
       for (const message of next) {
         if (sessionRef.current !== session) return;
@@ -394,8 +407,14 @@ export function ChatApp() {
         aria-live="polite"
         aria-label="Conversation"
       >
-        {messages.map((message) =>
-          message.kind === "recommendation" ? (
+        {messages.map((message) => {
+          const offerChoices =
+            message.role === "assistant" &&
+            Boolean(message.choices?.length) &&
+            message.id === messages[messages.length - 1]?.id &&
+            !sending &&
+            !typing;
+          return message.kind === "recommendation" ? (
             <article
               key={message.id}
               className="w-full rounded-xl border border-accent/50 bg-panel px-4 py-4 text-sm leading-6"
@@ -469,9 +488,23 @@ export function ChatApp() {
                 {message.role === "user" ? "You" : "WhatDaMove"}
               </p>
               <p className="whitespace-pre-wrap">{message.content}</p>
+              {offerChoices ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {message.choices?.map((choice) => (
+                    <button
+                      key={choice}
+                      type="button"
+                      onClick={() => void sendMessage(choice)}
+                      className="rounded-lg border border-accent bg-panel px-2.5 py-1.5 text-xs font-medium text-foreground sm:text-sm"
+                    >
+                      {choice}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </article>
-          ),
-        )}
+          );
+        })}
         {typing ? <TypingIndicator /> : null}
       </div>
 

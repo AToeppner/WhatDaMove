@@ -1,3 +1,4 @@
+import { answerChoices } from "@/lib/question-bank";
 import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
 import { applySpokenBridges, assembleRecommendations, recommendationBridge, recommendationTranscript } from "@/lib/recommendations";
@@ -580,6 +581,17 @@ check(
   "narrow",
 );
 check("a liked plan stays", decideTurn([...shown, { role: "user", content: "Sounds good" }], now).revision, "keep");
+
+check("weekend day offers Saturday and Sunday", answerChoices("date", weekend.state.dateText), ["Saturday", "Sunday"]);
+check("a named day has no day buttons", answerChoices("date", "Friday"), []);
+check("patio offers the three choices", answerChoices("patio", null), ["Patio", "Indoors", "No preference"]);
+check("outing offers dinner, drinks, or something else", answerChoices("outing", null), [
+  "Dinner",
+  "Drinks",
+  "Something else",
+]);
+check("party size stays typed", answerChoices("party", weekend.state.dateText), []);
+check("a recommendation has no buttons", answerChoices(null, weekend.state.dateText), []);
 
 if (failures.length > 0) {
   console.error(failures.join("\n\n"));

@@ -4,7 +4,7 @@ import path from "node:path";
 import OpenAI from "openai";
 import { CHAT_MODEL, MAX_OUTPUT_TOKENS } from "@/lib/chat-limits";
 import { composeFollowUp, extractPlanningState, type PlanningState } from "@/lib/planning-state";
-import { isPreference, preferenceQuestion } from "@/lib/question-bank";
+import { answerChoices, isPreference, preferenceQuestion } from "@/lib/question-bank";
 import {
   BOT_REPAIR_DISCLOSURE,
   decideTurn,
@@ -85,26 +85,31 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
   model: string;
   usage: TokenUsage | null;
   topic: string | null;
+  choices: string[];
 }> {
   const decision = decideTurn(messages);
+  const attach = <T extends { topic: string | null }>(result: T) => ({
+    ...result,
+    choices: answerChoices(result.topic, decision.state.dateText),
+  });
   if (decision.askFor === "availability" || decision.state.scheduleConflict) {
     const availability = planAvailability(messages);
-    return speakQuestion(
+    return attach(await speakQuestion(
       messages,
       `You are WhatDaMove. The organizer already listed free time, and there is no span everyone shares. A usable window requires the latest start to be earlier than the earliest end. A shared endpoint, such as one person ending at 9pm and another starting at 9pm, is not enough. Ask in your own words about changing the hours so everyone overlaps. If you already asked, follow up from what they just said. The example shows the point. Phrase it freshly and do not copy it word for word: "${AVAILABILITY_CONFLICT_REPLY}"\nParsed availability: ${JSON.stringify({ participants: availability.participants, windows: availability.windows })}`,
       AVAILABILITY_CONFLICT_REPLY,
       ["availability"],
       "availability",
-    );
+    ));
   }
   if (decision.revision === "ask") {
-    const response = await speakQuestion(
+    const response = attach(await speakQuestion(
       messages,
       `You are WhatDaMove. The organizer did not like the recommendations. Say so and ask what they want changed, in your own words. The example shows the point. Phrase it freshly and do not copy it word for word: "${DISLIKE_QUESTION}"`,
       DISLIKE_QUESTION,
       ["dislike"],
       "dislike",
-    );
+    ));
     return addBotRepairDisclosure(response, messages);
   }
   if (decision.revision === "probe") {
@@ -113,37 +118,37 @@ export async function createPlannerReply(messages: ChatTurn[]): Promise<{
       .slice(-3)
       .map((message) => message.content)
       .join(" ");
-    const response = await speakQuestion(
+    const response = attach(await speakQuestion(
       messages,
       `You are WhatDaMove. The organizer did not like the recommendations. They said: ${feedback}. Ask one follow-up in your own words about a preference that would change the next place. The example shows the point. Phrase it freshly and do not copy it word for word: "What should the next place have that these did not?"\nKnown plan: ${JSON.stringify(decision.state)}.`,
       "What should the next place have that these did not?",
       ["revision"],
       "revision",
-    );
+    ));
     return addBotRepairDisclosure(response, messages);
   }
   if (decision.revision === "keep") {
-    return {
+    return attach({
       reply: "Sounds good. I'll keep that plan.",
       lead: null,
       recommendations: [],
       model: "planning-state",
       usage: null,
       topic: null,
-    };
+    });
   }
   if (decision.mode === "ask" && decision.askFor) {
     const allowed = decision.choices.length > 0 ? decision.choices : [decision.askFor];
-    return speakQuestion(
+    return attach(await speakQuestion(
       messages,
       choiceInstructions(decision.state, allowed),
       composeFollowUp(decision.state, decision.askFor, decision.userTurns),
       allowed,
       decision.askFor,
-    );
+    ));
   }
   const recommendation = await recommendLuna(messages, decision.state, decision.revision === "narrow");
-  return { ...recommendation, topic: null };
+  return attach({ ...recommendation, topic: null });
 }
 
 async function speakQuestion(
