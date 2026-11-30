@@ -1,3 +1,4 @@
+import { directionsUrl, missingMoveFields, moveMessage, startMove, uberDropoffUrl } from "@/lib/move-plan";
 import { answerChoices } from "@/lib/question-bank";
 import { decideTurn, DISLIKE_QUESTION } from "@/lib/readiness";
 import { ACKNOWLEDGEMENTS, composeFollowUp, extractPlanningState } from "@/lib/planning-state";
@@ -592,6 +593,65 @@ check("outing offers dinner, drinks, or something else", answerChoices("outing",
 ]);
 check("party size stays typed", answerChoices("party", weekend.state.dateText), []);
 check("a recommendation has no buttons", answerChoices(null, weekend.state.dateText), []);
+
+const dinnerMove = startMove(
+  { id: "card-dinner", name: "Five & Ten", address: "1073 S Milledge Ave, Athens, GA 30605" },
+  [{ role: "user", content: "Dinner on Friday at 7pm" }],
+  now,
+);
+check("dinner move keeps the place", dinnerMove.venueName, "Five & Ten");
+check("dinner move date is Friday", dinnerMove.date, "2026-10-16");
+check("dinner move time", dinnerMove.time, "7 PM");
+check("dinner move activity", dinnerMove.activity, "dinner");
+check(
+  "dinner message names the calendar date",
+  moveMessage(dinnerMove)?.includes("Friday, October 16, 2026, at 7 PM for dinner."),
+  true,
+);
+const drinksMove = startMove(
+  { id: "card-drinks", name: "Allgood Lounge", address: "256 E Clayton St, Athens, GA 30601" },
+  [{ role: "user", content: "Drinks on Friday at 9pm" }],
+  now,
+);
+check("drinks message says drinks", moveMessage(drinksMove)?.includes("for drinks."), true);
+const musicMove = startMove(
+  { id: "card-music", name: "40 Watt Club", address: "285 W Washington St, Athens, GA 30601" },
+  [{ role: "user", content: "Live music on Friday at 8pm" }],
+  now,
+);
+check("live music message says live music", moveMessage(musicMove)?.includes("for live music."), true);
+const noTime = startMove(
+  { id: "card-time", name: "Five & Ten", address: "1073 S Milledge Ave, Athens, GA 30605" },
+  [{ role: "user", content: "Dinner on Friday" }],
+  now,
+);
+check("missing time blocks the message", moveMessage(noTime), null);
+check("missing time is named", missingMoveFields(noTime).includes("time"), true);
+const weekendOnly = startMove(
+  { id: "card-weekend", name: "Five & Ten", address: "1073 S Milledge Ave, Athens, GA 30605" },
+  [{ role: "user", content: "Dinner this weekend at 7pm" }],
+  now,
+);
+check("a weekend without a day stays blank", weekendOnly.date, "");
+check("a blank date is not invented", moveMessage(weekendOnly), null);
+const noAddress = startMove(
+  { id: "card-address", name: "Mystery Room", address: null },
+  [{ role: "user", content: "Dinner on Friday at 7pm" }],
+  now,
+);
+check("missing address has no ride link", uberDropoffUrl(noAddress.venueName, noAddress.address), null);
+check("missing address has no directions", directionsUrl(noAddress.address), null);
+const edited = { ...dinnerMove, time: "8:30 PM", activity: "dinner and drinks" };
+check("edited plan uses the new time", moveMessage(edited)?.includes("at 8:30 PM for dinner and drinks."), true);
+const ride = uberDropoffUrl("Five & Ten", "1073 S Milledge Ave, Athens, GA 30605");
+check("uber link leaves pickup to Uber", ride?.includes("pickup=my_location"), true);
+check("uber link prefills the address", ride?.includes(encodeURIComponent("1073 S Milledge Ave, Athens, GA 30605")), true);
+check("uber link does not book a product", ride?.includes("product_id"), false);
+check(
+  "directions use the address",
+  directionsUrl("1073 S Milledge Ave, Athens, GA 30605")?.includes(encodeURIComponent("1073 S Milledge Ave, Athens, GA 30605")),
+  true,
+);
 
 if (failures.length > 0) {
   console.error(failures.join("\n\n"));

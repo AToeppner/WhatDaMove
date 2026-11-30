@@ -1,9 +1,11 @@
 "use client";
 
-import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, Fragment, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { MovePlanCard } from "@/components/MovePlanCard";
 import { EventFinder, SharedTime } from "@/components/PlanningTools";
 import { Wordmark } from "@/components/Wordmark";
 import { INVITE_MESSAGE, MAX_MESSAGE_CHARS, OPENING_MESSAGE } from "@/lib/chat-limits";
+import { startMove, type MoveDraft } from "@/lib/move-plan";
 
 type Role = "assistant" | "user";
 
@@ -82,6 +84,7 @@ export function ChatApp() {
   const [storageChoice, setStorageChoice] = useState<StorageChoice | null>(null);
   const [emailChoice, setEmailChoice] = useState<EmailChoice | null>(null);
   const [emailDraft, setEmailDraft] = useState("");
+  const [move, setMove] = useState<MoveDraft | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const sendingRef = useRef(false);
@@ -91,7 +94,7 @@ export function ChatApp() {
     const node = listRef.current;
     if (!node) return;
     node.scrollTop = node.scrollHeight;
-  }, [messages, sending, typing]);
+  }, [messages, sending, typing, move]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -134,6 +137,7 @@ export function ChatApp() {
     setStorageChoice(null);
     setEmailChoice(null);
     setEmailDraft("");
+    setMove(null);
     sessionStorage.removeItem(STORAGE_KEY);
     sessionStorage.removeItem(EMAIL_KEY);
     setSending(false);
@@ -415,9 +419,9 @@ export function ChatApp() {
             !sending &&
             !typing;
           return message.kind === "recommendation" ? (
+            <Fragment key={message.id}>
             <article
-              key={message.id}
-              className="w-full rounded-xl border border-accent/50 bg-panel px-4 py-4 text-sm leading-6"
+              className={`w-full rounded-xl border bg-panel px-4 py-4 text-sm leading-6 ${move?.cardId === message.id ? "border-2 border-accent" : "border-accent/50"}`}
             >
               {message.bridge ? <p className="mb-3 text-foreground">{message.bridge}</p> : null}
               <h2 className="text-base font-medium text-accent">{message.name}</h2>
@@ -440,14 +444,35 @@ export function ChatApp() {
               {message.ageLine && !message.ageLine.includes("to enter") ? (
                 <p className="mt-3 text-[11px] text-muted">{message.ageLine}</p>
               ) : null}
-              {message.menuHref || message.reservationHref || message.href ? (
-                <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="min-h-11 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
+                    aria-pressed={move?.cardId === message.id}
+                    onClick={() => {
+                      if (!message.name) return;
+                      const name = message.name;
+                      const address = message.address;
+                      const id = message.id;
+                      setMove((current) => {
+                        if (current?.cardId === id) return current;
+                        return startMove(
+                          { id, name, address },
+                          messages.map((item) => ({ role: item.role, content: item.content, topic: item.topic })),
+                        );
+                      });
+                    }}
+                  >
+                    Make It the Move
+                  </button>
+                  {message.menuHref || message.reservationHref || message.href ? (
+                <>
                   {message.menuHref ? (
                     <a
                       href={message.menuHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
+                      className="inline-flex min-h-11 items-center rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Menu
                     </a>
@@ -457,7 +482,7 @@ export function ChatApp() {
                       href={message.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
+                      className="inline-flex min-h-11 items-center rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Website
                     </a>
@@ -467,14 +492,24 @@ export function ChatApp() {
                       href={message.reservationHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
+                      className="inline-flex min-h-11 items-center rounded-xl bg-accent px-3 py-2 text-sm font-medium text-on-accent"
                     >
                       Make a reservation
                     </a>
                   ) : null}
+                </>
+                  ) : null}
                 </div>
-              ) : null}
             </article>
+            {move?.cardId === message.id ? (
+              <MovePlanCard
+                draft={move}
+                onChange={setMove}
+                onFinalize={() => setMove((current) => (current ? { ...current, finalized: true } : current))}
+                onEdit={() => setMove((current) => (current ? { ...current, finalized: false } : current))}
+              />
+            ) : null}
+            </Fragment>
           ) : (
             <article
               key={message.id}

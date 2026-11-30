@@ -1019,9 +1019,9 @@
       "verified_facts": {
         "address": "1073 S Milledge Ave, Athens, GA 30605",
         "menu_url": "https://www.fiveandten.com/menu",
-        "reservation_url": "https://www.fiveandten.com/",
+        "reservation_url": "https://resy.com/cities/athens-ga/venues/5and10?date=",
         "reservation_provider": "Resy",
-        "reservation_note": "Use official website handoff; outbound Resy URL redirected to a New York city path during research, so verify venue identity.",
+        "reservation_note": "Reservations use the Athens Resy listing.",
         "features": [
           "dinner",
           "Lunch",
@@ -1114,7 +1114,7 @@
       "events": [],
       "lodging": null,
       "research_gaps": [
-        "Seasonal menu subject to change. Confirm Resy destination before booking."
+        "Seasonal menu subject to change."
       ],
       "requires_confirmation": [
         "Date-specific opening and availability",
